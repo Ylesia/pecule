@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM login_attempts a USING login_attempts chosen\n         WHERE chosen.id = $1\n           AND (a.account_key = chosen.account_key OR a.address = chosen.address)\n         RETURNING chosen.address",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_attempts",
+            "name": "address"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8659bcc28cdfa50a2c9e059f1f1d3394caeeafb9f0953b0cba445727ae1e6213"
+}

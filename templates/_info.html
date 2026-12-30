@@ -1,0 +1,5 @@
+{# "i": an explanation that opens with a click, a touch or the keyboard. app.js puts it next to
+   the button; without JavaScript, it opens in the middle of the screen. #}
+{% macro info(page, id, label, text) %}
+<button type="button" class="info-dot" popovertarget="info-{{ id }}" aria-label="{{ label }}">{{ page.icon("info") }}</button><span popover class="info-box" id="info-{{ id }}">{{ text }}</span>
+{% endmacro %}

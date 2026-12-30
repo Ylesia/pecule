@@ -1,0 +1,91 @@
+{
+  "function": "rental::theoretical_rents",
+  "reference": "locatif.calculs.loyers_theoriques",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "monthly_rent": "1799.15"
+      },
+      "expected": "21589.80"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "monthly_rent": "1218.91"
+      },
+      "expected": "14626.92"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "monthly_rent": "1994.94"
+      },
+      "expected": "23939.28"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "monthly_rent": "2077.99"
+      },
+      "expected": "24935.88"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "monthly_rent": "1562.35"
+      },
+      "expected": "18748.20"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "monthly_rent": "562.77"
+      },
+      "expected": "6753.24"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "monthly_rent": "808.68"
+      },
+      "expected": "9704.16"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "monthly_rent": "1847.5"
+      },
+      "expected": "22170.0"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "monthly_rent": "1905.26"
+      },
+      "expected": "22863.12"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "monthly_rent": "925.44"
+      },
+      "expected": "11105.28"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "monthly_rent": "579.91"
+      },
+      "expected": "6958.92"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "monthly_rent": "1379.9"
+      },
+      "expected": "16558.8"
+    }
+  ]
+}

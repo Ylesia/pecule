@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT currency, date AS \"date: SqlDate\", rate, source = 'manual' AS \"is_manual!\"\n           FROM exchange_rates WHERE $1 = '' OR currency = $1\n           ORDER BY date DESC, currency LIMIT $2 OFFSET $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "currency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "exchange_rates",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "exchange_rates",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "rate",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "exchange_rates",
+            "name": "rate"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "is_manual!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "964eb9f51662abb7f121cb301c5f8927d0daa52bcaf9ce44f779a9952b58df6f"
+}

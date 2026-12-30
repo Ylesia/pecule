@@ -1,0 +1,70 @@
+{# Replaced as a whole by HTMX: after an action on an entry, and when the month changes. #}
+<section id="month-entries" hx-target="#month-entries" hx-swap="outerHTML" hx-vals='{"shown_month": "{{ page.month_code(list.month) }}"}' hx-include="#entry-form [name=editing]">
+  {% if is_part %}{% include "_messages.html" %}{% endif %}
+  {% if !list.expected.is_empty() %}
+  <div class="panel to-confirm">
+    <h2 class="section-title">{{ page.with("budget.entry.to_confirm", "month", page.month_year(list.month)) }}</h2>
+    <ul class="rows">
+      {% for entry in list.expected %}
+      {% let entry_id = entry.reference() %}
+      {% let refusal = list.refusal(entry) %}
+      <li class="expected-entry{% if list.is_editing(entry) %} row-being-edited{% endif %}" id="expected-{{ entry_id }}">
+        <div class="entry-row">
+          <span class="swatch part-{{ list.colors.of(entry.group_id) }}" aria-hidden="true"></span>
+          <div class="row-text">
+            <div>{{ entry.category_name }}</div>
+            {% call budget::entry_text(page, entry) %}{% endcall %}
+          </div>
+          <span class="row-amount amount">{{ page.signed_money(entry.effect()) }}</span>
+        </div>
+        <div class="expected-actions">
+          <form method="post" action="/budget/entries/{{ entry_id }}/confirm" hx-post="/budget/entries/{{ entry_id }}/confirm">
+            <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+            <button type="submit" class="button" aria-label="{{ page.with("budget.entry.confirm_label", "category", entry.category_name) }}">{{ page.t("budget.action.confirm") }}</button>
+          </form>
+          <button type="button" class="button text-button" data-toggle="adjust-{{ entry_id }}" aria-controls="adjust-{{ entry_id }}" aria-expanded="{{ refusal.is_some() }}" aria-label="{{ page.with("budget.entry.adjust_label", "category", entry.category_name) }}">{{ page.t("budget.action.adjust") }}</button>
+          <form method="post" action="/budget/entries/{{ entry_id }}/skip" hx-post="/budget/entries/{{ entry_id }}/skip">
+            <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+            <button type="submit" class="button text-button" aria-label="{{ page.with("budget.entry.skip_label", "category", entry.category_name) }}">{{ page.t("budget.action.not_this_month") }}</button>
+          </form>
+        </div>
+        <form method="post" action="/budget/entries/{{ entry_id }}/adjust" hx-post="/budget/entries/{{ entry_id }}/adjust" class="adjust-form" id="adjust-{{ entry_id }}"{% if refusal.is_none() %} hidden{% endif %} novalidate>
+          <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+          <div class="field">
+            <label for="amount-{{ entry_id }}">{{ page.t("budget.field.actual_amount") }}</label>
+            <div class="field-input">
+              <button type="button" class="button round-button" data-reverse="amount-{{ entry_id }}" title="{{ page.t("budget.action.reverse") }}" aria-label="{{ page.t("budget.action.reverse") }}">±</button>
+              <input type="text" name="amount" id="amount-{{ entry_id }}" class="form-control amount-input" inputmode="decimal" autocomplete="off" value="{% if let Some(refusal) = refusal %}{{ refusal.typed }}{% else %}{{ page.typed_amount(entry.amount) }}{% endif %}">
+              <button type="submit" class="button button-primary">{{ page.t("budget.action.apply") }}</button>
+            </div>
+            {% if let Some(refusal) = refusal %}<div class="error-text">{{ refusal.error }}</div>{% endif %}
+          </div>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <h2 class="section-title">{{ page.lang.of_month("budget.entry.list_title", list.month) }}</h2>
+  {% if list.actual.is_empty() %}
+  <p class="empty-row">{{ page.with("budget.entry.none", "month", page.month_year(list.month)) }}</p>
+  {% else %}
+  <ul class="rows">
+    {% for entry in list.actual %}
+    <li class="entry-row{% if list.is_editing(entry) %} row-being-edited{% endif %}">
+      <span class="swatch part-{{ list.colors.of(entry.group_id) }}" aria-hidden="true"></span>
+      <div class="row-text">
+        <div>{{ entry.category_name }}</div>
+        {% call budget::entry_text(page, entry) %}{% endcall %}
+      </div>
+      <div class="row-end">
+        {# The sign is the effect on the budget: 257 taken back from savings shows +257. #}
+        <span class="row-amount amount{% if entry.is_gain() %} text-success{% endif %}">{{ page.signed_money(entry.effect()) }}</span>
+        <div class="row-buttons">{% call budget::entry_buttons(page, entry, "") %}{% endcall %}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>

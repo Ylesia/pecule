@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("login_security.codes") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <h1 class="page-title">{{ page.t("login_security.codes") }}</h1>
+  {% if is_new_factor %}<div class="alert alert-success py-2" role="status">{{ page.t("login_security.started") }}</div>{% endif %}
+  <div class="panel stacked-form">
+    <p class="mb-0"><strong>{{ page.t("login_security.copy_now") }}</strong> {{ page.t("login_security.codes_help") }}</p>
+    <ul class="recovery-codes">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+    <p class="muted-text mb-0">{{ page.t("login_security.do_not_reload") }}</p>
+    <div class="form-actions"><a href="/account" class="button button-primary">{{ page.t("login_security.copied") }}</a></div>
+  </div>
+</div>
+{% endblock %}

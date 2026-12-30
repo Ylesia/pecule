@@ -1,0 +1,1927 @@
+{
+  "function": "rental::energy_class_calendar",
+  "reference": "locatif.calculs.calendrier_dpe",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "class": null,
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "class": null,
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "class": "A",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "class": "A",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "class": "B",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "class": "B",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "class": "C",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "class": "C",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "class": "D",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "class": "D",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "class": "E",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "class": "E",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2031,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2032,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2033,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2034,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2035,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2036,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": true,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2037,
+          "ban_year": 2036,
+          "rent_freeze_year": 0,
+          "is_banned": true,
+          "is_rent_frozen": false
+        }
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "class": "F",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "class": "F",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": false,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2031,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2032,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2033,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2034,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2035,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2036,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2037,
+          "ban_year": 2031,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        }
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "class": "G",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2030": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          },
+          "2033": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2034,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": false,
+              "stock_last_year": 2035,
+              "cap_includes_furniture": true
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "class": "G",
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037
+        ],
+        "parameters": {
+          "2028": {
+            "rental_income_social_rate": "0.163",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "0",
+            "year": 2030,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0",
+              "household_cap": "0",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": null,
+            "energy_class": {
+              "g_ban": 0,
+              "f_ban": 0,
+              "e_ban": 0,
+              "fg_rent_freeze": 0
+            }
+          },
+          "2030": {
+            "rental_income_social_rate": "0.171",
+            "micro_foncier_allowance": "0.28",
+            "micro_foncier_ceiling": "14200",
+            "micro_bic_allowance": "0.47",
+            "micro_bic_ceiling": "18300",
+            "rental_deficit_income_cap": "9400",
+            "rental_deficit_carry_years": 4,
+            "furnished_deficit_carry_years": 3,
+            "foncier_flat_management_fee": "23",
+            "lmp_revenue_threshold": "21500",
+            "year": 2032,
+            "furnished_social_rate": "0.181",
+            "depreciation": {
+              "max_rate": "0.021",
+              "household_cap": "5200",
+              "is_carry_allowed": true,
+              "stock_last_year": 0,
+              "cap_includes_furniture": false
+            },
+            "property_gain": {
+              "income_tax_rate": "0.185",
+              "social_rate": "0.167",
+              "flat_purchase_costs": "0.071",
+              "flat_works": "0.143"
+            },
+            "energy_class": {
+              "g_ban": 2027,
+              "f_ban": 2031,
+              "e_ban": 2036,
+              "fg_rent_freeze": 2025
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2029,
+          "ban_year": 0,
+          "rent_freeze_year": 0,
+          "is_banned": false,
+          "is_rent_frozen": false
+        },
+        {
+          "year": 2030,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2031,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2032,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2033,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2034,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2035,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2036,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        },
+        {
+          "year": 2037,
+          "ban_year": 2027,
+          "rent_freeze_year": 2025,
+          "is_banned": true,
+          "is_rent_frozen": true
+        }
+      ]
+    }
+  ]
+}

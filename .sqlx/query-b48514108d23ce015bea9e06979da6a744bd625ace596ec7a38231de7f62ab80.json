@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM daily_prices WHERE asset_id = $1 AND date = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b48514108d23ce015bea9e06979da6a744bd625ace596ec7a38231de7f62ab80"
+}

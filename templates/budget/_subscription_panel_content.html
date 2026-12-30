@@ -1,0 +1,38 @@
+{% if panel.hidden_count > 0 %}
+<div class="alert alert-info hidden-notice" role="status">
+  <span><strong>{{ page.count("budget.subscription.hidden", panel.hidden_count) }}</strong>{{ page.with("budget.subscription.saving", "amount", page.money(panel.saving)) }}</span>
+  <button type="button" class="button" data-show-all hx-get="{{ filter.address("/panel") }}">{{ page.t("budget.eye.show_all") }}</button>
+</div>
+{% endif %}
+
+<section class="subscriptions-top" aria-label="{{ page.t("budget.subscription.cost") }}">
+  <div>
+    <div class="muted-text">{{ page.t("budget.subscription.average_per_month") }}</div>
+    <div class="main-figure{% if panel.is_monthly_changed %} is-changed{% endif %}"><span class="text-nowrap">{{ page.money(panel.totals.per_month) }}</span></div>
+  </div>
+  <div class="subscription-figures">
+    <div>
+      <div class="muted-text">{{ page.t("budget.subscription.per_year") }}</div>
+      <div class="figure{% if panel.is_yearly_changed %} is-changed{% endif %}"><span class="text-nowrap">{{ page.money(panel.totals.per_year) }}</span></div>
+    </div>
+    <div>
+      <div class="muted-text">{{ page.t("budget.subscription.within_30_days") }}</div>
+      <div class="figure{% if panel.is_soon_changed %} is-changed{% endif %}"><span class="text-nowrap">{{ page.money(panel.totals.within_30_days) }}</span></div>
+    </div>
+    <div>
+      <div class="muted-text">{{ page.t("budget.subscription.active_count") }}</div>
+      <div class="figure"><span>{{ panel.active_count }}</span></div>
+    </div>
+  </div>
+</section>
+
+{% if panel.active.is_empty() %}
+<p class="empty-row">{% if let Some(member) = filter.member %}{{ page.with("budget.subscription.none_for", "member", page.member(member.name)) }}{% else %}{{ page.t("budget.subscription.none") }}{% endif %}</p>
+{% else %}
+<section class="subscriptions-block">
+  <h2 class="section-title">{{ page.t("budget.subscription.next_payments") }}</h2>
+  <ul class="rows">
+    {% for card in panel.active %}{% include "budget/_subscription_row.html" %}{% endfor %}
+  </ul>
+</section>
+{% endif %}

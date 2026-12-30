@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE assets SET name = $2, isin = $3, symbol = $4, kind = $5, currency = $6,\n             price_source = $7, asset_class = $8, region = $9, sector = $10\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "57762d1f22bd0152d808ee539e1e1461a9cb88f1d3c20eda980bcad4566e21f5"
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "admin/_macros.html" as admin %}
+{% block title %}{{ page.subject_name(list.subject) }} · {{ page.t("admin.title") }}{% endblock %}
+{% block content %}
+{% call admin::back(page) %}{% endcall %}
+<div class="admin-head">
+  <h1 class="page-title">{{ page.subject_name(list.subject) }}</h1>
+  {% if let Some(address) = &list.new_address %}<a class="button button-primary" href="{{ address }}">{{ page.icon("plus") }} {{ page.t("wealth.action.add") }}</a>{% endif %}
+</div>
+{% let about = self.about() %}
+{% if !about.is_empty() %}<p class="muted-text">{{ about }}</p>{% endif %}
+{% include "admin/_list_body.html" %}
+{% endblock %}

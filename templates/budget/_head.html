@@ -1,0 +1,7 @@
+{# Top of the four tabs. The page gives "tab". #}
+<p class="page-title budget-title">{{ page.t("module.budget") }}</p>
+<nav class="budget-tabs" aria-label="{{ page.t("budget.tab.label") }}">
+  {% for item in Tab::ALL %}
+  <a class="choice-pill" href="{{ item.address() }}"{% if item == tab %} aria-current="page"{% endif %}>{{ page.t(item.name_key()) }}</a>
+  {% endfor %}
+</nav>

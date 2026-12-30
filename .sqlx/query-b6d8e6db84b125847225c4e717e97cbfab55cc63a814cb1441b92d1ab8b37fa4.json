@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT month AS \"month: SqlDate\" FROM budget_entries WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "month"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b6d8e6db84b125847225c4e717e97cbfab55cc63a814cb1441b92d1ab8b37fa4"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM members WHERE id = $1 AND kind = 'partner'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "79d2990a2c2deac5b748000f5854ed3db3e21dbbb8aae73865fdd79a98bd4f39"
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="error-page">
+  <h1 class="page-title">{{ title }}</h1>
+  <p>{{ text }}</p>
+  <a class="button button-primary" href="/">{{ page.t("error.back_home") }}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+# Dev: `docker compose up --build`, then http://localhost:8000
+# The key and the database password below protect nothing: dev only, with invented data.
+name: pecule-rs-dev
+
+x-app: &app
+  build: .
+  image: pecule-rs-dev-web
+  init: true
+  environment:
+    PECULE_ENV: dev
+    PECULE_SECRET_KEY: dev-only-key-that-prod-refuses
+    PECULE_ALLOWED_HOSTS: ${PECULE_ALLOWED_HOSTS:-}
+    PECULE_LOG: ${PECULE_LOG:-info}
+    COINMARKETCAP_API_KEY: ${COINMARKETCAP_API_KEY:-}
+    PECULE_YAHOO_PRICES: ${PECULE_YAHOO_PRICES:-false}
+    PECULE_URL: ${PECULE_URL:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-}
+    SMTP_TLS: ${SMTP_TLS:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    MAIL_FROM: ${MAIL_FROM:-}
+    MAIL_ALERTS_TO: ${MAIL_ALERTS_TO:-}
+    DATABASE_URL: postgres://pecule:dev@db:5432/pecule
+    TZ: ${TZ:-Europe/Paris}
+    AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pecule
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: pecule
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pecule -d pecule"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    <<: *app
+    ports:
+      - "${PECULE_BIND:-127.0.0.1}:${PECULE_PORT:-8000}:8000"
+
+  # Prices, history and mails, at fixed hours.
+  worker:
+    <<: *app
+    command: ["worker"]
+    healthcheck:
+      disable: true
+
+  # Server for AI agents. Off unless COMPOSE_PROFILES=agent: see docs/agent.md.
+  # Its database role cannot write in the data of the household.
+  mcp:
+    <<: *app
+    profiles: [agent]
+    command: ["mcp"]
+    environment:
+      AGENT_ALLOWED_HOSTS: ${AGENT_ALLOWED_HOSTS:-localhost}
+      PECULE_LOG: ${PECULE_LOG:-info}
+      DATABASE_URL: postgres://pecule_agent:${AGENT_DB_PASSWORD:-}@db:5432/pecule
+      TZ: ${TZ:-Europe/Paris}
+    ports:
+      - "${PECULE_BIND:-127.0.0.1}:${PECULE_MCP_PORT:-8001}:8000"
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  db:

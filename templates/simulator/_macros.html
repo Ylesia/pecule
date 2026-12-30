@@ -1,0 +1,105 @@
+{# Parts of the three simulators. #}
+{% import "_info.html" as parts %}
+
+{# A field: label and "i", control with its unit on the right, help, mistake. app.js writes there
+   the mistakes received with the results, and hides the fields that are not of use. #}
+{% macro field(page, f) %}
+<div class="field{% if f.control == "checkbox" %} checkbox-field{% endif %}"{% if !f.visible_if.is_empty() %} data-visible-if="{{ f.visible_if }}"{% endif %}{% if let Some(rank) = f.child %} data-child="{{ rank }}"{% endif %}>
+  {% if f.control == "checkbox" %}
+  <div class="checkbox-line">
+    <input type="checkbox" class="form-check-input" id="{{ f.name }}" name="{{ f.name }}" value="on"{% if !f.value.is_empty() %} checked{% endif %}>
+    <label for="{{ f.name }}">{{ f.label }}</label>
+    {% if !f.info.is_empty() %}{% call parts::info(page, f.name, page.t("simulator.about_field"), f.info) %}{% endcall %}{% endif %}
+  </div>
+  {% else %}
+  <div class="field-label"><label for="{{ f.name }}">{{ f.label }}</label>{% if !f.info.is_empty() %} {% call parts::info(page, f.name, page.t("simulator.about_field"), f.info) %}{% endcall %}{% endif %}</div>
+  <div class="field-input{% if !f.unit.is_empty() || f.attached.is_some() %} has-unit{% endif %}">
+    {% call control(f) %}{% endcall %}
+    {% if let Some(other) = &f.attached %}<label for="{{ other.name }}" class="visually-hidden">{{ other.label }}</label>{% call control(other) %}{% endcall %}
+    {% else if !f.unit.is_empty() %}<span class="unit">{{ f.unit }}</span>{% endif %}
+  </div>
+  {% endif %}
+  <div class="field-notes">
+    {% if !f.help.is_empty() %}<div class="muted-text" id="{{ f.name }}_help">{{ f.help }}</div>{% endif %}
+    {% if !f.without_js.is_empty() %}<noscript><div class="muted-text">{{ f.without_js }}</div></noscript>{% endif %}
+    <div class="error-text" id="{{ f.name }}_error" data-mistake-of="{{ f.name }}">{{ f.error }}</div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro control(f) %}
+{% if f.control == "select" %}
+<select class="form-select" id="{{ f.name }}" name="{{ f.name }}"{% if !f.form_id.is_empty() %} form="{{ f.form_id }}"{% endif %}{% if !f.error.is_empty() %} aria-invalid="true"{% endif %}>
+  {% for (value, label) in &f.options %}<option value="{{ value }}"{% if *value == f.value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+</select>
+{% else if f.control == "date" %}
+<input type="date" class="form-control" id="{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}"{% if !f.error.is_empty() %} aria-invalid="true"{% endif %}{% if !f.help.is_empty() %} aria-describedby="{{ f.name }}_help"{% endif %}>
+{% else if f.control == "number" %}
+<input type="text" class="form-control" id="{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}" inputmode="{{ f.keyboard }}" autocomplete="off"{% if !f.error.is_empty() %} aria-invalid="true"{% endif %}{% if !f.help.is_empty() %} aria-describedby="{{ f.name }}_help"{% endif %}>
+{% else %}
+<input type="text" class="form-control" id="{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}" maxlength="{{ f.max_chars }}" autocomplete="off"{% if !f.error.is_empty() %} aria-invalid="true"{% endif %}>
+{% endif %}
+{% endmacro %}
+
+{% macro fields(page, list) %}
+<div class="two-fields">{% for f in list.iter() %}{% call field(page, f) %}{% endcall %}{% endfor %}</div>
+{% endmacro %}
+
+{# Two or three buttons instead of a list. #}
+{% macro buttons(f) %}
+<div class="segments" role="group" aria-label="{{ f.label }}">
+  {% for (value, label) in &f.options %}<input type="radio" class="btn-check" name="{{ f.name }}" value="{{ value }}" id="{{ f.name }}-{{ value }}"{% if *value == f.value %} checked{% endif %}><label class="segment" for="{{ f.name }}-{{ value }}">{{ label }}</label>{% endfor %}
+</div>
+{% endmacro %}
+
+{# A folded section, in a form or in the results. With an id, app.js keeps it open after a new
+   calculation. `remember`: hidden field of the form that says whether it is open. #}
+{% macro fold(id, title, summary, is_open, remember) %}
+<details class="simulator-section" id="{{ id }}"{% if !remember.is_empty() %} data-remember="{{ remember }}"{% endif %}{% if is_open %} open{% endif %}>
+  <summary><h2 class="section-title">{{ title }}</h2>{% if !summary.is_empty() %} <span class="muted-text">{{ summary }}</span>{% endif %}</summary>
+  <div class="section-content">{{ caller() }}</div>
+</details>
+{% endmacro %}
+
+{# Button that shows a panel, and hides the others of its group (simulator.js). `remember`: hidden
+   field of the form that keeps the choice. #}
+{% macro tab(group, code, label, is_chosen, remember) %}
+<button type="button" class="choice-pill" role="tab" id="tab-{{ group }}-{{ code }}" aria-controls="{{ group }}-{{ code }}" aria-selected="{% if is_chosen %}true{% else %}false{% endif %}"{% if !remember.is_empty() %} data-remember="{{ remember }}" data-value="{{ code }}"{% endif %}>{{ label }}{{ caller() }}</button>
+{% endmacro %}
+
+{# What prevents the calculation. #}
+{% macro mistakes(page, instructions, mistakes) %}
+<div class="alert alert-danger" role="alert">
+  <p class="mb-1">{{ instructions }}</p>
+  <ul class="mb-0">
+    {% for (label, message) in &mistakes.listed %}<li>{% if !label.is_empty() %}{{ page.with("simulator.mistake_of", "field", label) }}{% endif %}{{ message }}</li>{% endfor %}
+  </ul>
+</div>
+<script type="application/json" id="field-mistakes">{{ mistakes.by_field }}</script>
+{% endmacro %}
+
+{% macro notices(list) %}
+{% for notice in list.iter() %}<div class="{{ notice.class }}">{{ notice.text }}</div>{% endfor %}
+{% endmacro %}
+
+{# One column per regime. The best one is written by the page, not only coloured. #}
+{% macro figure_table(table) %}
+<div class="table-frame" tabindex="0" role="region" aria-label="{{ table.name }}">
+  <table class="figures-table">
+    <thead><tr><td></td>{% for column in &table.columns %}<th scope="col"{% if table.is_best(loop.index0) %} class="best-regime"{% endif %}>{{ column }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in &table.rows %}
+      <tr class="{{ row.class }}"><th scope="row">{{ row.label }}</th>{% for value in &row.values %}<td{% if table.is_best(loop.index0) %} class="best-regime"{% endif %}>{{ value }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{# The same column alone, as a list: label on the left, value on the right. `rank` must be a
+   variable: `loop.index0` would count the rows here. #}
+{% macro figure_lines(table, rank) %}
+<dl class="detail-lines">
+  {% for row in &table.rows %}<div class="{{ row.class }}"><dt>{{ row.label }}</dt><dd>{{ row.value(rank) }}</dd></div>{% endfor %}
+</dl>
+{% endmacro %}

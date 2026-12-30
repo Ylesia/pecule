@@ -1,0 +1,357 @@
+{
+  "function": "budget::first_payment",
+  "reference": "budget.calculs.premier_prelevement",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "schedule": {
+          "amount": "12.99",
+          "step_months": 1,
+          "start_month": "2026-01-01",
+          "day_of_month": 31,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2026-01-31"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "schedule": {
+          "amount": "71.35",
+          "step_months": 12,
+          "start_month": "2026-02-01",
+          "day_of_month": 29,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2026-02-28"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "schedule": {
+          "amount": "33.10",
+          "step_months": 3,
+          "start_month": "2026-11-01",
+          "day_of_month": 3,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2026-11-03"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "schedule": {
+          "amount": "58",
+          "step_months": 6,
+          "start_month": "2025-06-01",
+          "day_of_month": 15,
+          "end_month": "2027-01-01",
+          "is_active": true
+        }
+      },
+      "expected": "2025-06-15"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "schedule": {
+          "amount": "9.01",
+          "step_months": 1,
+          "start_month": "2026-12-01",
+          "day_of_month": 29,
+          "end_month": "2026-12-01",
+          "is_active": true
+        }
+      },
+      "expected": "2026-12-29"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "schedule": {
+          "amount": "9.01",
+          "step_months": 1,
+          "start_month": "2026-12-01",
+          "day_of_month": 30,
+          "end_month": "2027-01-01",
+          "is_active": true
+        }
+      },
+      "expected": "2026-12-30"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "schedule": {
+          "amount": "41.70",
+          "step_months": 12,
+          "start_month": "2027-01-01",
+          "day_of_month": 14,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2027-01-14"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "schedule": {
+          "amount": "5.55",
+          "step_months": 1,
+          "start_month": "2024-01-01",
+          "day_of_month": 1,
+          "end_month": null,
+          "is_active": false
+        }
+      },
+      "expected": "2024-01-01"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "schedule": {
+          "amount": "0.05",
+          "step_months": 12,
+          "start_month": "2020-02-01",
+          "day_of_month": 30,
+          "end_month": "2028-02-01",
+          "is_active": true
+        }
+      },
+      "expected": "2020-02-29"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "schedule": {
+          "amount": "0.49",
+          "step_months": 3,
+          "start_month": "2026-04-01",
+          "day_of_month": 25,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2026-04-25"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "schedule": {
+          "amount": "121.07",
+          "step_months": 3,
+          "start_month": "2027-07-01",
+          "day_of_month": 1,
+          "end_month": "2030-05-01",
+          "is_active": true
+        }
+      },
+      "expected": "2027-07-01"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "schedule": {
+          "amount": "82.28",
+          "step_months": 3,
+          "start_month": "2027-04-01",
+          "day_of_month": 17,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2027-04-17"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "schedule": {
+          "amount": "161.43",
+          "step_months": 12,
+          "start_month": "2028-02-01",
+          "day_of_month": 26,
+          "end_month": "2028-08-01",
+          "is_active": true
+        }
+      },
+      "expected": "2028-02-26"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "schedule": {
+          "amount": "92.63",
+          "step_months": 12,
+          "start_month": "2025-11-01",
+          "day_of_month": 8,
+          "end_month": "2028-01-01",
+          "is_active": false
+        }
+      },
+      "expected": "2025-11-08"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "schedule": {
+          "amount": "57.04",
+          "step_months": 6,
+          "start_month": "2025-04-01",
+          "day_of_month": 19,
+          "end_month": "2025-09-01",
+          "is_active": true
+        }
+      },
+      "expected": "2025-04-19"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "schedule": {
+          "amount": "122.79",
+          "step_months": 3,
+          "start_month": "2024-06-01",
+          "day_of_month": 25,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2024-06-25"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "schedule": {
+          "amount": "174.53",
+          "step_months": 6,
+          "start_month": "2028-10-01",
+          "day_of_month": 21,
+          "end_month": "2030-06-01",
+          "is_active": true
+        }
+      },
+      "expected": "2028-10-21"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "schedule": {
+          "amount": "160.38",
+          "step_months": 6,
+          "start_month": "2024-09-01",
+          "day_of_month": 20,
+          "end_month": "2025-12-01",
+          "is_active": true
+        }
+      },
+      "expected": "2024-09-20"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "schedule": {
+          "amount": "6.08",
+          "step_months": 1,
+          "start_month": "2026-10-01",
+          "day_of_month": 11,
+          "end_month": "2027-08-01",
+          "is_active": true
+        }
+      },
+      "expected": "2026-10-11"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "schedule": {
+          "amount": "45.65",
+          "step_months": 1,
+          "start_month": "2024-04-01",
+          "day_of_month": 23,
+          "end_month": "2024-06-01",
+          "is_active": true
+        }
+      },
+      "expected": "2024-04-23"
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "schedule": {
+          "amount": "91.14",
+          "step_months": 12,
+          "start_month": "2028-04-01",
+          "day_of_month": 21,
+          "end_month": "2030-11-01",
+          "is_active": true
+        }
+      },
+      "expected": "2028-04-21"
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "schedule": {
+          "amount": "8.28",
+          "step_months": 12,
+          "start_month": "2024-08-01",
+          "day_of_month": 21,
+          "end_month": "2026-06-01",
+          "is_active": true
+        }
+      },
+      "expected": "2024-08-21"
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "schedule": {
+          "amount": "74.2",
+          "step_months": 3,
+          "start_month": "2027-09-01",
+          "day_of_month": 8,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2027-09-08"
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "schedule": {
+          "amount": "135.48",
+          "step_months": 6,
+          "start_month": "2028-05-01",
+          "day_of_month": 31,
+          "end_month": "2030-10-01",
+          "is_active": true
+        }
+      },
+      "expected": "2028-05-31"
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "schedule": {
+          "amount": "170.23",
+          "step_months": 3,
+          "start_month": "2028-04-01",
+          "day_of_month": 3,
+          "end_month": null,
+          "is_active": true
+        }
+      },
+      "expected": "2028-04-03"
+    }
+  ]
+}

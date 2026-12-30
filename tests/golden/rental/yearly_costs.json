@@ -1,0 +1,343 @@
+{
+  "function": "rental::yearly_costs",
+  "reference": "locatif.calculs.charges_annuelles",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "collected_rents": "4925.54",
+        "condo_fees": "1358.51",
+        "property_tax": "1925.76",
+        "landlord_insurance": "2443.22",
+        "management_rate": "0.0213",
+        "rent_guarantee_rate": "0.0202",
+        "maintenance_rate": "0.0423",
+        "yearly_maintenance": "613.86",
+        "cfe": "359.42",
+        "accountant_fee": "508.24",
+        "recoverable_charges": "758.4"
+      },
+      "expected": {
+        "condo_fees": "1358.51",
+        "property_tax": "1925.76",
+        "landlord_insurance": "2443.22",
+        "management": "104.914002",
+        "rent_guarantee": "99.495908",
+        "maintenance": "822.210342",
+        "cfe": "359.42",
+        "accountant_fee": "508.24",
+        "recoverable_charges": "758.4",
+        "total": "8380.170252"
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "collected_rents": "8089.97",
+        "condo_fees": "739.5",
+        "property_tax": "4752.78",
+        "landlord_insurance": "6219.17",
+        "management_rate": "0.0601",
+        "rent_guarantee_rate": "0.0732",
+        "maintenance_rate": "0.0064",
+        "yearly_maintenance": "159.48",
+        "cfe": "170.49",
+        "accountant_fee": "594.33",
+        "recoverable_charges": "577.06"
+      },
+      "expected": {
+        "condo_fees": "739.5",
+        "property_tax": "4752.78",
+        "landlord_insurance": "6219.17",
+        "management": "486.207197",
+        "rent_guarantee": "592.185804",
+        "maintenance": "211.255808",
+        "cfe": "170.49",
+        "accountant_fee": "594.33",
+        "recoverable_charges": "577.06",
+        "total": "14342.978809"
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "collected_rents": "908.69",
+        "condo_fees": "3961.38",
+        "property_tax": "1725.55",
+        "landlord_insurance": "5911.48",
+        "management_rate": "0.0506",
+        "rent_guarantee_rate": "0.0804",
+        "maintenance_rate": "0.0703",
+        "yearly_maintenance": "726.16",
+        "cfe": "607.91",
+        "accountant_fee": "383.92",
+        "recoverable_charges": "725.29"
+      },
+      "expected": {
+        "condo_fees": "3961.38",
+        "property_tax": "1725.55",
+        "landlord_insurance": "5911.48",
+        "management": "45.979714",
+        "rent_guarantee": "73.058676",
+        "maintenance": "790.040907",
+        "cfe": "607.91",
+        "accountant_fee": "383.92",
+        "recoverable_charges": "725.29",
+        "total": "14224.609297"
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "collected_rents": "6252.71",
+        "condo_fees": "6254.87",
+        "property_tax": "6057.75",
+        "landlord_insurance": "8203.49",
+        "management_rate": "0.0154",
+        "rent_guarantee_rate": "0.0625",
+        "maintenance_rate": "0.0808",
+        "yearly_maintenance": "542.77",
+        "cfe": "440.1",
+        "accountant_fee": "661.65",
+        "recoverable_charges": "507.12"
+      },
+      "expected": {
+        "condo_fees": "6254.87",
+        "property_tax": "6057.75",
+        "landlord_insurance": "8203.49",
+        "management": "96.291734",
+        "rent_guarantee": "390.794375",
+        "maintenance": "1047.988968",
+        "cfe": "440.1",
+        "accountant_fee": "661.65",
+        "recoverable_charges": "507.12",
+        "total": "23660.055077"
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "collected_rents": "4777.43",
+        "condo_fees": "4059.73",
+        "property_tax": "2619.3",
+        "landlord_insurance": "952.24",
+        "management_rate": "0.0684",
+        "rent_guarantee_rate": "0.0865",
+        "maintenance_rate": "0.0701",
+        "yearly_maintenance": "310.64",
+        "cfe": "601.85",
+        "accountant_fee": "774.45",
+        "recoverable_charges": "337.3"
+      },
+      "expected": {
+        "condo_fees": "4059.73",
+        "property_tax": "2619.3",
+        "landlord_insurance": "952.24",
+        "management": "326.776212",
+        "rent_guarantee": "413.247695",
+        "maintenance": "645.537843",
+        "cfe": "601.85",
+        "accountant_fee": "774.45",
+        "recoverable_charges": "337.3",
+        "total": "10730.431750"
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "collected_rents": "2645.7",
+        "condo_fees": "1947.01",
+        "property_tax": "561.96",
+        "landlord_insurance": "721.41",
+        "management_rate": "0.001",
+        "rent_guarantee_rate": "0.0586",
+        "maintenance_rate": "0.061",
+        "yearly_maintenance": "154.37",
+        "cfe": "167.28",
+        "accountant_fee": "313.92",
+        "recoverable_charges": "568.9"
+      },
+      "expected": {
+        "condo_fees": "1947.01",
+        "property_tax": "561.96",
+        "landlord_insurance": "721.41",
+        "management": "2.6457",
+        "rent_guarantee": "155.03802",
+        "maintenance": "315.7577",
+        "cfe": "167.28",
+        "accountant_fee": "313.92",
+        "recoverable_charges": "568.9",
+        "total": "4753.92142"
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "collected_rents": "4540.93",
+        "condo_fees": "7217.93",
+        "property_tax": "1764.66",
+        "landlord_insurance": "268.79",
+        "management_rate": "0.0206",
+        "rent_guarantee_rate": "0.0237",
+        "maintenance_rate": "0.0449",
+        "yearly_maintenance": "738.99",
+        "cfe": "285.23",
+        "accountant_fee": "786.46",
+        "recoverable_charges": "95.51"
+      },
+      "expected": {
+        "condo_fees": "7217.93",
+        "property_tax": "1764.66",
+        "landlord_insurance": "268.79",
+        "management": "93.543158",
+        "rent_guarantee": "107.620041",
+        "maintenance": "942.877757",
+        "cfe": "285.23",
+        "accountant_fee": "786.46",
+        "recoverable_charges": "95.51",
+        "total": "11562.620956"
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "collected_rents": "6988.1",
+        "condo_fees": "7181.45",
+        "property_tax": "7481.02",
+        "landlord_insurance": "6419.21",
+        "management_rate": "0.0875",
+        "rent_guarantee_rate": "0.01",
+        "maintenance_rate": "0.0062",
+        "yearly_maintenance": "154.81",
+        "cfe": "667.38",
+        "accountant_fee": "601.67",
+        "recoverable_charges": "709.93"
+      },
+      "expected": {
+        "condo_fees": "7181.45",
+        "property_tax": "7481.02",
+        "landlord_insurance": "6419.21",
+        "management": "611.45875",
+        "rent_guarantee": "69.881",
+        "maintenance": "198.13622",
+        "cfe": "667.38",
+        "accountant_fee": "601.67",
+        "recoverable_charges": "709.93",
+        "total": "23940.13597"
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "collected_rents": "8218.97",
+        "condo_fees": "3445.2",
+        "property_tax": "7628.3",
+        "landlord_insurance": "8795.7",
+        "management_rate": "0.0783",
+        "rent_guarantee_rate": "0.0686",
+        "maintenance_rate": "0.0747",
+        "yearly_maintenance": "482.02",
+        "cfe": "208.93",
+        "accountant_fee": "140.91",
+        "recoverable_charges": "350.99"
+      },
+      "expected": {
+        "condo_fees": "3445.2",
+        "property_tax": "7628.3",
+        "landlord_insurance": "8795.7",
+        "management": "643.545351",
+        "rent_guarantee": "563.821342",
+        "maintenance": "1095.977059",
+        "cfe": "208.93",
+        "accountant_fee": "140.91",
+        "recoverable_charges": "350.99",
+        "total": "22873.373752"
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "collected_rents": "3737.5",
+        "condo_fees": "6507.95",
+        "property_tax": "6812.97",
+        "landlord_insurance": "7767.04",
+        "management_rate": "0.0796",
+        "rent_guarantee_rate": "0.0002",
+        "maintenance_rate": "0.0885",
+        "yearly_maintenance": "328.04",
+        "cfe": "353.86",
+        "accountant_fee": "633.14",
+        "recoverable_charges": "444.16"
+      },
+      "expected": {
+        "condo_fees": "6507.95",
+        "property_tax": "6812.97",
+        "landlord_insurance": "7767.04",
+        "management": "297.50500",
+        "rent_guarantee": "0.74750",
+        "maintenance": "658.80875",
+        "cfe": "353.86",
+        "accountant_fee": "633.14",
+        "recoverable_charges": "444.16",
+        "total": "23476.18125"
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "collected_rents": "8011.44",
+        "condo_fees": "537.68",
+        "property_tax": "3918.82",
+        "landlord_insurance": "2473.31",
+        "management_rate": "0.0002",
+        "rent_guarantee_rate": "0.0467",
+        "maintenance_rate": "0.0149",
+        "yearly_maintenance": "511.2",
+        "cfe": "208",
+        "accountant_fee": "66.79",
+        "recoverable_charges": "798.46"
+      },
+      "expected": {
+        "condo_fees": "537.68",
+        "property_tax": "3918.82",
+        "landlord_insurance": "2473.31",
+        "management": "1.602288",
+        "rent_guarantee": "374.134248",
+        "maintenance": "630.570456",
+        "cfe": "208",
+        "accountant_fee": "66.79",
+        "recoverable_charges": "798.46",
+        "total": "9009.366992"
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "collected_rents": "833.13",
+        "condo_fees": "394.76",
+        "property_tax": "5907.28",
+        "landlord_insurance": "4890.84",
+        "management_rate": "0.0779",
+        "rent_guarantee_rate": "0.0619",
+        "maintenance_rate": "0.0036",
+        "yearly_maintenance": "98.44",
+        "cfe": "799.67",
+        "accountant_fee": "218.08",
+        "recoverable_charges": "536.39"
+      },
+      "expected": {
+        "condo_fees": "394.76",
+        "property_tax": "5907.28",
+        "landlord_insurance": "4890.84",
+        "management": "64.900827",
+        "rent_guarantee": "51.570747",
+        "maintenance": "101.439268",
+        "cfe": "799.67",
+        "accountant_fee": "218.08",
+        "recoverable_charges": "536.39",
+        "total": "12964.930842"
+      }
+    }
+  ]
+}

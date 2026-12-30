@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.t("budget.tab.subscriptions") }} · {{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="subscriptions">
+<h1 class="visually-hidden">{{ page.t("budget.tab.subscriptions") }}</h1>
+<div class="subscriptions-bar">
+  {# Simple links: the choice stays in the address. #}
+  <nav class="member-filter" aria-label="{{ page.t("budget.subscription.filter") }}">
+    <a class="choice-pill" href="/budget/subscriptions"{% if filter.member.is_none() %} aria-current="true"{% endif %}>{{ page.t("budget.subscription.everybody") }}</a>
+    {% for member in members %}<a class="choice-pill" href="/budget/subscriptions?filter={{ member.id }}"{% if filter.is(member) %} aria-current="true"{% endif %}>{{ page.member(member.name) }}</a>
+    {% endfor %}
+  </nav>
+  <a class="button button-primary" href="{{ filter.address("/new") }}">{{ page.t("budget.subscription.add") }}</a>
+</div>
+
+{# Calculated again by the server when a subscription is hidden, as on the month page. #}
+<div id="subscription-panel" data-hiding-zone hx-target="this" hx-swap="innerHTML" hx-sync="this:replace" hx-include="#subscription-panel [name=hidden]">
+{% include "budget/_subscription_panel_content.html" %}
+</div>
+
+{% if !trackable.is_empty() %}
+<section class="subscriptions-block">
+  <h2 class="section-title">{{ page.t("budget.subscription.trackable") }} <small class="muted-text">{{ page.t("budget.subscription.trackable_help") }}</small></h2>
+  <ul class="rows">
+    {% for recurring in trackable %}
+    <li class="entry-row">
+      <div class="row-text">
+        <div>{{ recurring.category_name }}</div>
+        <div class="muted-text"><span class="swatch part-{{ panel.colors.of(recurring.group_id) }}" aria-hidden="true"></span> {{ page.member(recurring.member_name) }} · {{ page.money(recurring.amount) }} {{ page.period(recurring.frequency) }}{% if !recurring.note.is_empty() %} · {{ recurring.note }}{% endif %}</div>
+      </div>
+      <a class="button" href="{{ filter.address(&format!("/track/{}", recurring.id)) }}" aria-label="{{ page.with("budget.subscription.track_label", "name", recurring.category_name) }}{% if !recurring.note.is_empty() %}, {{ recurring.note }}{% endif %}">{{ page.t("budget.subscription.track") }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% for section in sections %}
+<details class="folded-section">
+  <summary>{{ page.t(section.title_key) }} ({{ section.cards.len() }})</summary>
+  <ul class="rows">
+    {% for card in section.cards %}{% include "budget/_subscription_row.html" %}{% endfor %}
+  </ul>
+</details>
+{% endfor %}
+</div>
+{% endblock %}

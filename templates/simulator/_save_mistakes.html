@@ -1,0 +1,6 @@
+<div class="alert alert-danger" role="alert">
+  <p class="mb-1">{{ page.t("scenario.not_saved") }}</p>
+  <ul class="mb-0">
+    {% for (label, message) in &mistakes %}<li>{% if !label.is_empty() %}{{ page.with("simulator.mistake_of", "field", label) }}{% endif %}{{ message }}</li>{% endfor %}
+  </ul>
+</div>

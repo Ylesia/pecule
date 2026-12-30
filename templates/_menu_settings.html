@@ -1,0 +1,23 @@
+{# Shown twice by _menu.html, on PC and on phone: the CSS shows only one. #}
+<button type="button" class="setting-link" data-toggle-theme>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <span class="if-dark">{{ page.t("menu.light_theme") }}</span><span class="if-light">{{ page.t("menu.dark_theme") }}</span>
+</button>
+{% if page.is_admin() %}
+<a class="setting-link" href="/admin"{% if page.path == "/export" || page.path.starts_with("/admin") %} aria-current="page"{% endif %}>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M19 8h2M3 16h2M11 16h10"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg>
+  {{ page.t("menu.admin") }}
+  {% if let Some(count) = page.waiting_proposals %}{% if *count > 0 %}<span class="counter" title="{{ page.t("agent.menu_count") }}">{{ count }}<span class="visually-hidden"> {{ page.t("agent.menu_count") }}</span></span>{% endif %}{% endif %}
+</a>
+{% endif %}
+<a class="setting-link" href="/account"{% if page.path == "/account" %} aria-current="page"{% endif %}>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+  {{ page.t("menu.security") }}
+</a>
+<form method="post" action="/logout" class="m-0">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <button type="submit" class="setting-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>
+    {{ page.t("menu.logout") }}
+  </button>
+</form>

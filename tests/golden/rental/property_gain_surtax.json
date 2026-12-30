@@ -1,0 +1,518 @@
+{
+  "function": "rental::property_gain_surtax",
+  "reference": "locatif.calculs.surtaxe_plus_value",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "net_gain": "45000"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "net_gain": "50000"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "net_gain": "55000"
+      },
+      "expected": "850.00"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "net_gain": "60000"
+      },
+      "expected": "1200.00"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "net_gain": "65000"
+      },
+      "expected": "1300.00"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "net_gain": "70000"
+      },
+      "expected": "1400.00"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "net_gain": "75000"
+      },
+      "expected": "1500.00"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "net_gain": "80000"
+      },
+      "expected": "1600.00"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "net_gain": "85000"
+      },
+      "expected": "1700.00"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "net_gain": "90000"
+      },
+      "expected": "1800.00"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "net_gain": "95000"
+      },
+      "expected": "1900.00"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "net_gain": "100000"
+      },
+      "expected": "2000.00"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "net_gain": "105000"
+      },
+      "expected": "2650.00"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "net_gain": "110000"
+      },
+      "expected": "3300.00"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "net_gain": "115000"
+      },
+      "expected": "3450.00"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "net_gain": "120000"
+      },
+      "expected": "3600.00"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "net_gain": "125000"
+      },
+      "expected": "3750.00"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "net_gain": "130000"
+      },
+      "expected": "3900.00"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "net_gain": "135000"
+      },
+      "expected": "4050.00"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "net_gain": "140000"
+      },
+      "expected": "4200.00"
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "net_gain": "145000"
+      },
+      "expected": "4350.00"
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "net_gain": "150000"
+      },
+      "expected": "4500.00"
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "net_gain": "155000"
+      },
+      "expected": "5450.00"
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "net_gain": "160000"
+      },
+      "expected": "6400.00"
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "net_gain": "165000"
+      },
+      "expected": "6600.00"
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "net_gain": "170000"
+      },
+      "expected": "6800.00"
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "net_gain": "175000"
+      },
+      "expected": "7000.00"
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "net_gain": "180000"
+      },
+      "expected": "7200.00"
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "net_gain": "185000"
+      },
+      "expected": "7400.00"
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "net_gain": "190000"
+      },
+      "expected": "7600.00"
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "net_gain": "195000"
+      },
+      "expected": "7800.00"
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "net_gain": "200000"
+      },
+      "expected": "8000.00"
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "net_gain": "205000"
+      },
+      "expected": "9250.00"
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "net_gain": "210000"
+      },
+      "expected": "10500.00"
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "net_gain": "215000"
+      },
+      "expected": "10750.00"
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "net_gain": "220000"
+      },
+      "expected": "11000.00"
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "net_gain": "225000"
+      },
+      "expected": "11250.00"
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "net_gain": "230000"
+      },
+      "expected": "11500.00"
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "net_gain": "235000"
+      },
+      "expected": "11750.00"
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "net_gain": "240000"
+      },
+      "expected": "12000.00"
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "net_gain": "245000"
+      },
+      "expected": "12250.00"
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "net_gain": "250000"
+      },
+      "expected": "12500.00"
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "net_gain": "255000"
+      },
+      "expected": "14050.00"
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "net_gain": "260000"
+      },
+      "expected": "15600.00"
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "net_gain": "265000"
+      },
+      "expected": "15900.00"
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "net_gain": "270000"
+      },
+      "expected": "16200.00"
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "net_gain": "275000"
+      },
+      "expected": "16500.00"
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "net_gain": "280000"
+      },
+      "expected": "16800.00"
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "net_gain": "285000"
+      },
+      "expected": "17100.00"
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "net_gain": "50000.01"
+      },
+      "expected": "500.0007"
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "net_gain": "60000.01"
+      },
+      "expected": "1200.0002"
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "net_gain": "70000.01"
+      },
+      "expected": "1400.0002"
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "net_gain": "80000.01"
+      },
+      "expected": "1600.0002"
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "net_gain": "90000.01"
+      },
+      "expected": "1800.0002"
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "net_gain": "100000.01"
+      },
+      "expected": "2000.0013"
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "net_gain": "110000.01"
+      },
+      "expected": "3300.0003"
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "net_gain": "120000.01"
+      },
+      "expected": "3600.0003"
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "net_gain": "130000.01"
+      },
+      "expected": "3900.0003"
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "net_gain": "140000.01"
+      },
+      "expected": "4200.0003"
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "net_gain": "150000.01"
+      },
+      "expected": "4500.0019"
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "net_gain": "160000.01"
+      },
+      "expected": "6400.0004"
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "net_gain": "170000.01"
+      },
+      "expected": "6800.0004"
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "net_gain": "180000.01"
+      },
+      "expected": "7200.0004"
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "net_gain": "190000.01"
+      },
+      "expected": "7600.0004"
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "net_gain": "200000.01"
+      },
+      "expected": "8000.0025"
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "net_gain": "210000.01"
+      },
+      "expected": "10500.0005"
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "net_gain": "220000.01"
+      },
+      "expected": "11000.0005"
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "net_gain": "230000.01"
+      },
+      "expected": "11500.0005"
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "net_gain": "240000.01"
+      },
+      "expected": "12000.0005"
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "net_gain": "250000.01"
+      },
+      "expected": "12500.0031"
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "net_gain": "260000.01"
+      },
+      "expected": "15600.0006"
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "net_gain": "0"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "net_gain": "-4"
+      },
+      "expected": "0"
+    }
+  ]
+}

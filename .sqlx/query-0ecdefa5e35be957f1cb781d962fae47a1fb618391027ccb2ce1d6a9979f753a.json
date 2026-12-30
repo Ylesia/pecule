@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) FILTER (WHERE account_key = $1 AND address = $2) AS \"both!\",\n                  count(*) FILTER (WHERE account_key = $1) AS \"account!\",\n                  count(*) FILTER (WHERE account_key = $1 AND is_code) AS \"codes!\",\n                  count(*) FILTER (WHERE address = $2) AS \"address!\"\n           FROM login_attempts\n           WHERE (account_key = $1 OR address = $2)\n             AND attempted_at > now() - interval '15 minutes'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "both!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "account!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "codes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "address!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0ecdefa5e35be957f1cb781d962fae47a1fb618391027ccb2ce1d6a9979f753a"
+}

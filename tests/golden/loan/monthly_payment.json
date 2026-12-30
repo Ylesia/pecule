@@ -1,0 +1,2293 @@
+{
+  "function": "loan::monthly_payment",
+  "reference": "locatif.calculs.mensualite",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "principal": "14152",
+        "rate": "0",
+        "months": 139
+      },
+      "expected": "101.8129496402877697841726619"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "principal": "2143",
+        "rate": "0.03158",
+        "months": 17
+      },
+      "expected": "129.0654515455504679418646662"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "principal": "42972",
+        "rate": "0.0845",
+        "months": 79
+      },
+      "expected": "711.0668690174931057533979450"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "principal": "272663",
+        "rate": "0.0447",
+        "months": 18
+      },
+      "expected": "15689.63893330229410642811935"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "principal": "186859",
+        "rate": "0",
+        "months": 184
+      },
+      "expected": "1015.538043478260869565217391"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "principal": "3951",
+        "rate": "0",
+        "months": 373
+      },
+      "expected": "10.59249329758713136729222520"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "principal": "30902",
+        "rate": "0",
+        "months": 66
+      },
+      "expected": "468.2121212121212121212121212"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "principal": "556147",
+        "rate": "0.00799",
+        "months": 5
+      },
+      "expected": "111451.6793172180324744663469"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "principal": "369287",
+        "rate": "0",
+        "months": 370
+      },
+      "expected": "998.0729729729729729729729730"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "principal": "536046",
+        "rate": "0.0132",
+        "months": 327
+      },
+      "expected": "1952.638273224443960599931942"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "principal": "167015",
+        "rate": "0.0168",
+        "months": 101
+      },
+      "expected": "1774.433969376354689994819138"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "principal": "46765",
+        "rate": "0.0359",
+        "months": 389
+      },
+      "expected": "203.6032247373922380848115893"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "principal": "1037",
+        "rate": "0",
+        "months": 21
+      },
+      "expected": "49.38095238095238095238095238"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "principal": "134094",
+        "rate": "0",
+        "months": 14
+      },
+      "expected": "9578.142857142857142857142857"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "principal": "492703",
+        "rate": "0.12689",
+        "months": 37
+      },
+      "expected": "16160.08592170701345483253219"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "principal": "4686",
+        "rate": "0.1228",
+        "months": 181
+      },
+      "expected": "56.97682924468490617342632750"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "principal": "13335",
+        "rate": "0.016",
+        "months": 188
+      },
+      "expected": "80.23889726793085779546111135"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "principal": "21938",
+        "rate": "0.0308",
+        "months": 99
+      },
+      "expected": "251.2234945643605281439657289"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "principal": "2512",
+        "rate": "0",
+        "months": 401
+      },
+      "expected": "6.264339152119700748129675810"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "principal": "4160",
+        "rate": "0.0347",
+        "months": 63
+      },
+      "expected": "72.32409394193197319838083864"
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "principal": "2409",
+        "rate": "0.0369",
+        "months": 180
+      },
+      "expected": "17.44716785656850134353962361"
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "principal": "1160",
+        "rate": "0.044",
+        "months": 300
+      },
+      "expected": "6.381991928094744147818993830"
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "principal": "50030",
+        "rate": "0",
+        "months": 355
+      },
+      "expected": "140.9295774647887323943661972"
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "principal": "204123",
+        "rate": "0.01122",
+        "months": 91
+      },
+      "expected": "2340.938329384594526264225712"
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "principal": "746",
+        "rate": "0.0157",
+        "months": 56
+      },
+      "expected": "13.82410413738412624101273798"
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "principal": "4133",
+        "rate": "0.0513",
+        "months": 191
+      },
+      "expected": "31.70585702578655776020870618"
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "principal": "1167",
+        "rate": "0.0242",
+        "months": 140
+      },
+      "expected": "9.576084130467415350891864398"
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "principal": "45181",
+        "rate": "0.0461",
+        "months": 261
+      },
+      "expected": "274.4638537859493440080191531"
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "principal": "535449",
+        "rate": "0",
+        "months": 308
+      },
+      "expected": "1738.470779220779220779220779"
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "principal": "779949",
+        "rate": "0.18442",
+        "months": 303
+      },
+      "expected": "12105.64941704676419928870877"
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "principal": "3457",
+        "rate": "0.0268",
+        "months": 90
+      },
+      "expected": "42.44339394858421682748828397"
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "principal": "890187",
+        "rate": "0.068",
+        "months": 238
+      },
+      "expected": "6822.059590031038971879465114"
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "principal": "539816",
+        "rate": "0.015",
+        "months": 368
+      },
+      "expected": "1830.952356084632233871169296"
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "principal": "128708",
+        "rate": "0",
+        "months": 378
+      },
+      "expected": "340.4973544973544973544973545"
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "principal": "606114",
+        "rate": "0.0467",
+        "months": 128
+      },
+      "expected": "6021.196397200696506940691258"
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "principal": "20738",
+        "rate": "0.0266",
+        "months": 148
+      },
+      "expected": "164.5145982197996305398409853"
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "principal": "59972",
+        "rate": "0.0352",
+        "months": 77
+      },
+      "expected": "871.2613610040002668082558274"
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "principal": "3632",
+        "rate": "0.0173",
+        "months": 184
+      },
+      "expected": "22.48695136344259653042861564"
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "principal": "56625",
+        "rate": "0.0536",
+        "months": 96
+      },
+      "expected": "726.6129254679774196952483802"
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "principal": "3641",
+        "rate": "0",
+        "months": 148
+      },
+      "expected": "24.60135135135135135135135135"
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "principal": "635018",
+        "rate": "0.0352",
+        "months": 36
+      },
+      "expected": "18612.97200068865634976623877"
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "principal": "822855",
+        "rate": "0.0619",
+        "months": 249
+      },
+      "expected": "5876.654738994934466642915376"
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "principal": "26680",
+        "rate": "0.12988",
+        "months": 182
+      },
+      "expected": "336.1511755861184086944117615"
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "principal": "22747",
+        "rate": "0.0798",
+        "months": 282
+      },
+      "expected": "178.8589905381176459885255913"
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "principal": "577211",
+        "rate": "0",
+        "months": 266
+      },
+      "expected": "2169.966165413533834586466165"
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "principal": "247947",
+        "rate": "0.0256",
+        "months": 177
+      },
+      "expected": "1683.388380958557780547622708"
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "principal": "355210",
+        "rate": "0",
+        "months": 240
+      },
+      "expected": "1480.041666666666666666666667"
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "principal": "2437",
+        "rate": "0.0547",
+        "months": 324
+      },
+      "expected": "14.41021141341686538736653197"
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "principal": "265",
+        "rate": "0.0675",
+        "months": 261
+      },
+      "expected": "1.939167080680407585049626671"
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "principal": "33823",
+        "rate": "0",
+        "months": 359
+      },
+      "expected": "94.21448467966573816155988858"
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "principal": "426044",
+        "rate": "0.08048",
+        "months": 230
+      },
+      "expected": "3639.651726103972413002075684"
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "principal": "3005",
+        "rate": "0.0333",
+        "months": 124
+      },
+      "expected": "28.67523490976452551526792530"
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "principal": "45016",
+        "rate": "0.0378",
+        "months": 330
+      },
+      "expected": "219.5765346334887516747602746"
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "principal": "206752",
+        "rate": "0",
+        "months": 400
+      },
+      "expected": "516.88"
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "principal": "18553",
+        "rate": "0",
+        "months": 103
+      },
+      "expected": "180.1262135922330097087378641"
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "principal": "710358",
+        "rate": "0.0493",
+        "months": 338
+      },
+      "expected": "3891.861089311550905225486546"
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "principal": "380509",
+        "rate": "0.0063",
+        "months": 406
+      },
+      "expected": "1040.888647794556305308659396"
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "principal": "49934",
+        "rate": "0.05453",
+        "months": 38
+      },
+      "expected": "1433.746395472099007639371726"
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "principal": "177904",
+        "rate": "0.01473",
+        "months": 7
+      },
+      "expected": "25539.79717328106929159986339"
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "principal": "3844",
+        "rate": "0",
+        "months": 222
+      },
+      "expected": "17.31531531531531531531531532"
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "principal": "21463",
+        "rate": "0.21102",
+        "months": 79
+      },
+      "expected": "504.7829181485604342598796951"
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "principal": "1132",
+        "rate": "0",
+        "months": 197
+      },
+      "expected": "5.746192893401015228426395939"
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "principal": "178524",
+        "rate": "0.0656",
+        "months": 30
+      },
+      "expected": "6468.311816572444901809926122"
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "principal": "4212",
+        "rate": "0",
+        "months": 384
+      },
+      "expected": "10.96875"
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "principal": "3545",
+        "rate": "0.0355",
+        "months": 326
+      },
+      "expected": "16.96282784598256618318221344"
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "principal": "400834",
+        "rate": "0.0767",
+        "months": 309
+      },
+      "expected": "2977.794832019413316994523032"
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "principal": "40580",
+        "rate": "0",
+        "months": 401
+      },
+      "expected": "101.1970074812967581047381546"
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "principal": "1968",
+        "rate": "0",
+        "months": 180
+      },
+      "expected": "10.93333333333333333333333333"
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "principal": "482989",
+        "rate": "0",
+        "months": 167
+      },
+      "expected": "2892.149700598802395209580838"
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "principal": "157844",
+        "rate": "0.15972",
+        "months": 237
+      },
+      "expected": "2196.582420668013999360887491"
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "principal": "199980",
+        "rate": "0.06635",
+        "months": 60
+      },
+      "expected": "3925.496225452516590779012656"
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "principal": "3620",
+        "rate": "0.0278",
+        "months": 146
+      },
+      "expected": "29.25205327619126436046298985"
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "principal": "48498",
+        "rate": "0",
+        "months": 51
+      },
+      "expected": "950.9411764705882352941176471"
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "principal": "462250",
+        "rate": "0.0442",
+        "months": 239
+      },
+      "expected": "2912.069503127053688276992930"
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "principal": "657511",
+        "rate": "0.17918",
+        "months": 26
+      },
+      "expected": "30700.58567522727043919635892"
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "principal": "605160",
+        "rate": "0.0321",
+        "months": 325
+      },
+      "expected": "2789.598431278743610670295219"
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "principal": "70140",
+        "rate": "0.0534",
+        "months": 357
+      },
+      "expected": "392.5690466219149841141210672"
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "principal": "44538",
+        "rate": "0",
+        "months": 376
+      },
+      "expected": "118.4521276595744680851063830"
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "principal": "40071",
+        "rate": "0.0226",
+        "months": 123
+      },
+      "expected": "365.2748540071488954118592722"
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "principal": "4668",
+        "rate": "0",
+        "months": 182
+      },
+      "expected": "25.64835164835164835164835165"
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "principal": "30131",
+        "rate": "0.0284",
+        "months": 273
+      },
+      "expected": "149.9640910004245091125090040"
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "principal": "1739",
+        "rate": "0.026",
+        "months": 166
+      },
+      "expected": "12.48373131087669675697691756"
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "principal": "4709",
+        "rate": "0.0581",
+        "months": 406
+      },
+      "expected": "26.53319665621969132654220728"
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "principal": "29495",
+        "rate": "0.0479",
+        "months": 358
+      },
+      "expected": "154.9596579638905693615315086"
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "principal": "45226",
+        "rate": "0.0128",
+        "months": 31
+      },
+      "expected": "1483.934560282912394301092351"
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "principal": "324681",
+        "rate": "0.0333",
+        "months": 391
+      },
+      "expected": "1361.837631444641585830466312"
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "principal": "90079",
+        "rate": "0.0785",
+        "months": 141
+      },
+      "expected": "980.1016624393321452408507054"
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "principal": "887",
+        "rate": "0",
+        "months": 65
+      },
+      "expected": "13.64615384615384615384615385"
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "principal": "496958",
+        "rate": "0",
+        "months": 339
+      },
+      "expected": "1465.952802359882005899705015"
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "principal": "636354",
+        "rate": "0.0057",
+        "months": 276
+      },
+      "expected": "2460.612604276696089678339166"
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "principal": "36585",
+        "rate": "0",
+        "months": 148
+      },
+      "expected": "247.1959459459459459459459459"
+    },
+    {
+      "name": "case_091",
+      "input": {
+        "principal": "2997",
+        "rate": "0",
+        "months": 226
+      },
+      "expected": "13.26106194690265486725663717"
+    },
+    {
+      "name": "case_092",
+      "input": {
+        "principal": "855496",
+        "rate": "0.20305",
+        "months": 157
+      },
+      "expected": "15594.88669902563461128094598"
+    },
+    {
+      "name": "case_093",
+      "input": {
+        "principal": "26658",
+        "rate": "0.0085",
+        "months": 395
+      },
+      "expected": "77.39342305514194665008650301"
+    },
+    {
+      "name": "case_094",
+      "input": {
+        "principal": "42007",
+        "rate": "0.0587",
+        "months": 56
+      },
+      "expected": "859.3738091434685461827683810"
+    },
+    {
+      "name": "case_095",
+      "input": {
+        "principal": "423",
+        "rate": "0.16834",
+        "months": 71
+      },
+      "expected": "9.447740905105852108547674623"
+    },
+    {
+      "name": "case_096",
+      "input": {
+        "principal": "495374",
+        "rate": "0.0026",
+        "months": 331
+      },
+      "expected": "1551.067157146944759373561329"
+    },
+    {
+      "name": "case_097",
+      "input": {
+        "principal": "899340",
+        "rate": "0.0426",
+        "months": 294
+      },
+      "expected": "4933.035755685522157827350626"
+    },
+    {
+      "name": "case_098",
+      "input": {
+        "principal": "3548",
+        "rate": "0",
+        "months": 309
+      },
+      "expected": "11.48220064724919093851132686"
+    },
+    {
+      "name": "case_099",
+      "input": {
+        "principal": "860",
+        "rate": "0.12885",
+        "months": 45
+      },
+      "expected": "24.19908102535223584142841526"
+    },
+    {
+      "name": "case_100",
+      "input": {
+        "principal": "58679",
+        "rate": "0.07806",
+        "months": 211
+      },
+      "expected": "512.0748324291789105712213169"
+    },
+    {
+      "name": "case_101",
+      "input": {
+        "principal": "29611",
+        "rate": "0.21184",
+        "months": 356
+      },
+      "expected": "523.7646311720698991079944477"
+    },
+    {
+      "name": "case_102",
+      "input": {
+        "principal": "32700",
+        "rate": "0.039",
+        "months": 237
+      },
+      "expected": "198.0805437979315980381851953"
+    },
+    {
+      "name": "case_103",
+      "input": {
+        "principal": "25537",
+        "rate": "0.11546",
+        "months": 410
+      },
+      "expected": "250.6518298430994122752375705"
+    },
+    {
+      "name": "case_104",
+      "input": {
+        "principal": "3864",
+        "rate": "0",
+        "months": 405
+      },
+      "expected": "9.540740740740740740740740741"
+    },
+    {
+      "name": "case_105",
+      "input": {
+        "principal": "3722",
+        "rate": "0.05024",
+        "months": 234
+      },
+      "expected": "24.98039145753061061250631700"
+    },
+    {
+      "name": "case_106",
+      "input": {
+        "principal": "638437",
+        "rate": "0",
+        "months": 112
+      },
+      "expected": "5700.330357142857142857142857"
+    },
+    {
+      "name": "case_107",
+      "input": {
+        "principal": "616187",
+        "rate": "0.18784",
+        "months": 304
+      },
+      "expected": "9731.990946833739867720382285"
+    },
+    {
+      "name": "case_108",
+      "input": {
+        "principal": "45622",
+        "rate": "0.0342",
+        "months": 155
+      },
+      "expected": "364.5302862495487846413067243"
+    },
+    {
+      "name": "case_109",
+      "input": {
+        "principal": "44035",
+        "rate": "0.0053",
+        "months": 255
+      },
+      "expected": "182.6312585858306658565477309"
+    },
+    {
+      "name": "case_110",
+      "input": {
+        "principal": "3218",
+        "rate": "0.0195",
+        "months": 282
+      },
+      "expected": "14.23407790229272641992560789"
+    },
+    {
+      "name": "case_111",
+      "input": {
+        "principal": "468286",
+        "rate": "0",
+        "months": 56
+      },
+      "expected": "8362.25"
+    },
+    {
+      "name": "case_112",
+      "input": {
+        "principal": "41718",
+        "rate": "0",
+        "months": 169
+      },
+      "expected": "246.8520710059171597633136095"
+    },
+    {
+      "name": "case_113",
+      "input": {
+        "principal": "1558",
+        "rate": "0.0654",
+        "months": 70
+      },
+      "expected": "26.83185464912192546069390577"
+    },
+    {
+      "name": "case_114",
+      "input": {
+        "principal": "40986",
+        "rate": "0",
+        "months": 303
+      },
+      "expected": "135.2673267326732673267326733"
+    },
+    {
+      "name": "case_115",
+      "input": {
+        "principal": "41583",
+        "rate": "0.0334",
+        "months": 363
+      },
+      "expected": "182.1527755292425994269924939"
+    },
+    {
+      "name": "case_116",
+      "input": {
+        "principal": "18373",
+        "rate": "0.00048",
+        "months": 103
+      },
+      "expected": "178.7499206431468578203827996"
+    },
+    {
+      "name": "case_117",
+      "input": {
+        "principal": "177326",
+        "rate": "0.0126",
+        "months": 8
+      },
+      "expected": "22270.61139941931728920566119"
+    },
+    {
+      "name": "case_118",
+      "input": {
+        "principal": "703452",
+        "rate": "0",
+        "months": 74
+      },
+      "expected": "9506.108108108108108108108108"
+    },
+    {
+      "name": "case_119",
+      "input": {
+        "principal": "2514",
+        "rate": "0.07989",
+        "months": 153
+      },
+      "expected": "26.24672068206249145325513147"
+    },
+    {
+      "name": "case_120",
+      "input": {
+        "principal": "415870",
+        "rate": "0.047",
+        "months": 146
+      },
+      "expected": "3745.460360876995450711407048"
+    },
+    {
+      "name": "case_121",
+      "input": {
+        "principal": "32871",
+        "rate": "0.0202",
+        "months": 344
+      },
+      "expected": "125.9551661950442475135810181"
+    },
+    {
+      "name": "case_122",
+      "input": {
+        "principal": "1723",
+        "rate": "0.0222",
+        "months": 339
+      },
+      "expected": "6.846427313475929836980086317"
+    },
+    {
+      "name": "case_123",
+      "input": {
+        "principal": "4497",
+        "rate": "0.0133",
+        "months": 25
+      },
+      "expected": "182.4832546749753527757384152"
+    },
+    {
+      "name": "case_124",
+      "input": {
+        "principal": "870394",
+        "rate": "0.0373",
+        "months": 213
+      },
+      "expected": "5593.404884107728975958092366"
+    },
+    {
+      "name": "case_125",
+      "input": {
+        "principal": "50774",
+        "rate": "0.0212",
+        "months": 193
+      },
+      "expected": "310.7019898376138246186630952"
+    },
+    {
+      "name": "case_126",
+      "input": {
+        "principal": "507560",
+        "rate": "0.0393",
+        "months": 344
+      },
+      "expected": "2461.623645783201052935024101"
+    },
+    {
+      "name": "case_127",
+      "input": {
+        "principal": "697713",
+        "rate": "0.13719",
+        "months": 338
+      },
+      "expected": "8151.410965729772680597195846"
+    },
+    {
+      "name": "case_128",
+      "input": {
+        "principal": "782818",
+        "rate": "0.0298",
+        "months": 3
+      },
+      "expected": "262236.4034901809074619331590"
+    },
+    {
+      "name": "case_129",
+      "input": {
+        "principal": "32071",
+        "rate": "0.0612",
+        "months": 303
+      },
+      "expected": "208.1173091530752539110081163"
+    },
+    {
+      "name": "case_130",
+      "input": {
+        "principal": "2818",
+        "rate": "0.0439",
+        "months": 29
+      },
+      "expected": "102.5956017161915595219937885"
+    },
+    {
+      "name": "case_131",
+      "input": {
+        "principal": "14922",
+        "rate": "0.0377",
+        "months": 346
+      },
+      "expected": "70.79383339272476889082020778"
+    },
+    {
+      "name": "case_132",
+      "input": {
+        "principal": "11872",
+        "rate": "0.0358",
+        "months": 138
+      },
+      "expected": "105.0762394751374019048893264"
+    },
+    {
+      "name": "case_133",
+      "input": {
+        "principal": "120375",
+        "rate": "0.16058",
+        "months": 187
+      },
+      "expected": "1757.117233154393641940282499"
+    },
+    {
+      "name": "case_134",
+      "input": {
+        "principal": "22612",
+        "rate": "0.00515",
+        "months": 207
+      },
+      "expected": "114.1841294269798465661911667"
+    },
+    {
+      "name": "case_135",
+      "input": {
+        "principal": "83222",
+        "rate": "0.062",
+        "months": 247
+      },
+      "expected": "597.2145243890966037824978120"
+    },
+    {
+      "name": "case_136",
+      "input": {
+        "principal": "14107",
+        "rate": "0.0623",
+        "months": 217
+      },
+      "expected": "108.5151971945423572478482569"
+    },
+    {
+      "name": "case_137",
+      "input": {
+        "principal": "1873",
+        "rate": "0.0291",
+        "months": 242
+      },
+      "expected": "10.24065750158119079381654093"
+    },
+    {
+      "name": "case_138",
+      "input": {
+        "principal": "4392",
+        "rate": "0.0125",
+        "months": 28
+      },
+      "expected": "159.2374389564062970842011369"
+    },
+    {
+      "name": "case_139",
+      "input": {
+        "principal": "1015",
+        "rate": "0.0315",
+        "months": 274
+      },
+      "expected": "5.199558816481950388793458198"
+    },
+    {
+      "name": "case_140",
+      "input": {
+        "principal": "26591",
+        "rate": "0.18552",
+        "months": 402
+      },
+      "expected": "411.9606372645155794469268711"
+    },
+    {
+      "name": "case_141",
+      "input": {
+        "principal": "469162",
+        "rate": "0.0557",
+        "months": 287
+      },
+      "expected": "2961.727077910783783863747270"
+    },
+    {
+      "name": "case_142",
+      "input": {
+        "principal": "2301",
+        "rate": "0.20844",
+        "months": 334
+      },
+      "expected": "40.09576043017744831904950307"
+    },
+    {
+      "name": "case_143",
+      "input": {
+        "principal": "1875",
+        "rate": "0.0528",
+        "months": 168
+      },
+      "expected": "15.81279611561799141121313336"
+    },
+    {
+      "name": "case_144",
+      "input": {
+        "principal": "492302",
+        "rate": "0.009",
+        "months": 391
+      },
+      "expected": "1453.176445947769827337835631"
+    },
+    {
+      "name": "case_145",
+      "input": {
+        "principal": "204651",
+        "rate": "0.0032",
+        "months": 266
+      },
+      "expected": "797.0765596212703915931444859"
+    },
+    {
+      "name": "case_146",
+      "input": {
+        "principal": "53336",
+        "rate": "0.0082",
+        "months": 338
+      },
+      "expected": "176.7764859251363141734922977"
+    },
+    {
+      "name": "case_147",
+      "input": {
+        "principal": "594423",
+        "rate": "0.0899",
+        "months": 5
+      },
+      "expected": "121569.8261377508791264293851"
+    },
+    {
+      "name": "case_148",
+      "input": {
+        "principal": "53920",
+        "rate": "0.0851",
+        "months": 191
+      },
+      "expected": "516.2524986929274377930722262"
+    },
+    {
+      "name": "case_149",
+      "input": {
+        "principal": "274052",
+        "rate": "0",
+        "months": 303
+      },
+      "expected": "904.4620462046204620462046205"
+    },
+    {
+      "name": "case_150",
+      "input": {
+        "principal": "209049",
+        "rate": "0",
+        "months": 200
+      },
+      "expected": "1045.245"
+    },
+    {
+      "name": "case_151",
+      "input": {
+        "principal": "57317",
+        "rate": "0.07148",
+        "months": 306
+      },
+      "expected": "407.6433951660325347296721070"
+    },
+    {
+      "name": "case_152",
+      "input": {
+        "principal": "314962",
+        "rate": "0.0271",
+        "months": 105
+      },
+      "expected": "3372.694918653077506733525582"
+    },
+    {
+      "name": "case_153",
+      "input": {
+        "principal": "762972",
+        "rate": "0.2177",
+        "months": 360
+      },
+      "expected": "13863.00774706749173496534544"
+    },
+    {
+      "name": "case_154",
+      "input": {
+        "principal": "280123",
+        "rate": "0",
+        "months": 200
+      },
+      "expected": "1400.615"
+    },
+    {
+      "name": "case_155",
+      "input": {
+        "principal": "4985",
+        "rate": "0",
+        "months": 33
+      },
+      "expected": "151.0606060606060606060606061"
+    },
+    {
+      "name": "case_156",
+      "input": {
+        "principal": "50747",
+        "rate": "0",
+        "months": 189
+      },
+      "expected": "268.5026455026455026455026455"
+    },
+    {
+      "name": "case_157",
+      "input": {
+        "principal": "1844",
+        "rate": "0",
+        "months": 74
+      },
+      "expected": "24.91891891891891891891891892"
+    },
+    {
+      "name": "case_158",
+      "input": {
+        "principal": "10746",
+        "rate": "0",
+        "months": 405
+      },
+      "expected": "26.53333333333333333333333333"
+    },
+    {
+      "name": "case_159",
+      "input": {
+        "principal": "409571",
+        "rate": "0.0036",
+        "months": 243
+      },
+      "expected": "1747.912090347331639789814965"
+    },
+    {
+      "name": "case_160",
+      "input": {
+        "principal": "56997",
+        "rate": "0.021",
+        "months": 327
+      },
+      "expected": "229.0543256566787367501436911"
+    },
+    {
+      "name": "case_161",
+      "input": {
+        "principal": "2018",
+        "rate": "0.0235",
+        "months": 145
+      },
+      "expected": "16.00012102893484351089577971"
+    },
+    {
+      "name": "case_162",
+      "input": {
+        "principal": "9837",
+        "rate": "0.0188",
+        "months": 176
+      },
+      "expected": "63.99485959883403626544046354"
+    },
+    {
+      "name": "case_163",
+      "input": {
+        "principal": "59459",
+        "rate": "0.0384",
+        "months": 248
+      },
+      "expected": "347.7053394792467381327076297"
+    },
+    {
+      "name": "case_164",
+      "input": {
+        "principal": "322302",
+        "rate": "0.0266",
+        "months": 86
+      },
+      "expected": "4120.398094909023695796930074"
+    },
+    {
+      "name": "case_165",
+      "input": {
+        "principal": "51984",
+        "rate": "0.061",
+        "months": 253
+      },
+      "expected": "365.6216142550504375205865130"
+    },
+    {
+      "name": "case_166",
+      "input": {
+        "principal": "86720",
+        "rate": "0",
+        "months": 61
+      },
+      "expected": "1421.639344262295081967213115"
+    },
+    {
+      "name": "case_167",
+      "input": {
+        "principal": "11615",
+        "rate": "0.0377",
+        "months": 2
+      },
+      "expected": "5834.882151382169120451068651"
+    },
+    {
+      "name": "case_168",
+      "input": {
+        "principal": "20424",
+        "rate": "0",
+        "months": 401
+      },
+      "expected": "50.93266832917705735660847880"
+    },
+    {
+      "name": "case_169",
+      "input": {
+        "principal": "557",
+        "rate": "0",
+        "months": 245
+      },
+      "expected": "2.273469387755102040816326531"
+    },
+    {
+      "name": "case_170",
+      "input": {
+        "principal": "12642",
+        "rate": "0.05",
+        "months": 385
+      },
+      "expected": "65.98629898156296116453196637"
+    },
+    {
+      "name": "case_171",
+      "input": {
+        "principal": "360425",
+        "rate": "0.0245",
+        "months": 349
+      },
+      "expected": "1445.010072627393900719190895"
+    },
+    {
+      "name": "case_172",
+      "input": {
+        "principal": "965",
+        "rate": "0",
+        "months": 390
+      },
+      "expected": "2.474358974358974358974358974"
+    },
+    {
+      "name": "case_173",
+      "input": {
+        "principal": "131681",
+        "rate": "0.0419",
+        "months": 85
+      },
+      "expected": "1793.119712720164875965511414"
+    },
+    {
+      "name": "case_174",
+      "input": {
+        "principal": "4002",
+        "rate": "0",
+        "months": 268
+      },
+      "expected": "14.93283582089552238805970149"
+    },
+    {
+      "name": "case_175",
+      "input": {
+        "principal": "47381",
+        "rate": "0",
+        "months": 11
+      },
+      "expected": "4307.363636363636363636363636"
+    },
+    {
+      "name": "case_176",
+      "input": {
+        "principal": "2050",
+        "rate": "0.0487",
+        "months": 260
+      },
+      "expected": "12.77731471444811573047064350"
+    },
+    {
+      "name": "case_177",
+      "input": {
+        "principal": "320332",
+        "rate": "0.15141",
+        "months": 353
+      },
+      "expected": "4090.717658582963354494096625"
+    },
+    {
+      "name": "case_178",
+      "input": {
+        "principal": "146129",
+        "rate": "0.035",
+        "months": 390
+      },
+      "expected": "627.8413637475998818575466453"
+    },
+    {
+      "name": "case_179",
+      "input": {
+        "principal": "3346",
+        "rate": "0.0717",
+        "months": 1
+      },
+      "expected": "3365.992350000000000000000008"
+    },
+    {
+      "name": "case_180",
+      "input": {
+        "principal": "2627",
+        "rate": "0",
+        "months": 224
+      },
+      "expected": "11.72767857142857142857142857"
+    },
+    {
+      "name": "case_181",
+      "input": {
+        "principal": "4035",
+        "rate": "0.0406",
+        "months": 261
+      },
+      "expected": "23.30193143470805774298219578"
+    },
+    {
+      "name": "case_182",
+      "input": {
+        "principal": "82638",
+        "rate": "0.0297",
+        "months": 216
+      },
+      "expected": "494.3786722299364712542142041"
+    },
+    {
+      "name": "case_183",
+      "input": {
+        "principal": "43603",
+        "rate": "0.0216",
+        "months": 359
+      },
+      "expected": "165.0023956118276940830913109"
+    },
+    {
+      "name": "case_184",
+      "input": {
+        "principal": "2426",
+        "rate": "0.18773",
+        "months": 129
+      },
+      "expected": "43.87605071231313108279914995"
+    },
+    {
+      "name": "case_185",
+      "input": {
+        "principal": "724331",
+        "rate": "0.0139",
+        "months": 154
+      },
+      "expected": "5138.138378433388577335918656"
+    },
+    {
+      "name": "case_186",
+      "input": {
+        "principal": "327150",
+        "rate": "0.09089",
+        "months": 239
+      },
+      "expected": "2966.597037481473336728847962"
+    },
+    {
+      "name": "case_187",
+      "input": {
+        "principal": "607974",
+        "rate": "0.0438",
+        "months": 83
+      },
+      "expected": "8503.736607504214241007898134"
+    },
+    {
+      "name": "case_188",
+      "input": {
+        "principal": "54560",
+        "rate": "0.0583",
+        "months": 196
+      },
+      "expected": "432.2525548388672898509091914"
+    },
+    {
+      "name": "case_189",
+      "input": {
+        "principal": "242253",
+        "rate": "0",
+        "months": 378
+      },
+      "expected": "640.8809523809523809523809524"
+    },
+    {
+      "name": "case_190",
+      "input": {
+        "principal": "214468",
+        "rate": "0.0173",
+        "months": 362
+      },
+      "expected": "760.8522976180949132143121192"
+    },
+    {
+      "name": "case_191",
+      "input": {
+        "principal": "656954",
+        "rate": "0",
+        "months": 260
+      },
+      "expected": "2526.746153846153846153846154"
+    },
+    {
+      "name": "case_192",
+      "input": {
+        "principal": "751",
+        "rate": "0.11837",
+        "months": 251
+      },
+      "expected": "8.097163995729657880988668795"
+    },
+    {
+      "name": "case_193",
+      "input": {
+        "principal": "3518",
+        "rate": "0.10258",
+        "months": 135
+      },
+      "expected": "44.02534681268714916778105927"
+    },
+    {
+      "name": "case_194",
+      "input": {
+        "principal": "53971",
+        "rate": "0.0143",
+        "months": 195
+      },
+      "expected": "310.3405412825641617841577806"
+    },
+    {
+      "name": "case_195",
+      "input": {
+        "principal": "209147",
+        "rate": "0.1854",
+        "months": 53
+      },
+      "expected": "5808.677153774767972662557179"
+    },
+    {
+      "name": "case_196",
+      "input": {
+        "principal": "851",
+        "rate": "0.0349",
+        "months": 322
+      },
+      "expected": "4.074309329378083971168502723"
+    },
+    {
+      "name": "case_197",
+      "input": {
+        "principal": "30144",
+        "rate": "0.045",
+        "months": 331
+      },
+      "expected": "159.1427849669567118118201133"
+    },
+    {
+      "name": "case_198",
+      "input": {
+        "principal": "4459",
+        "rate": "0.0432",
+        "months": 7
+      },
+      "expected": "646.2057624278119944867559549"
+    },
+    {
+      "name": "case_199",
+      "input": {
+        "principal": "13693",
+        "rate": "0.01316",
+        "months": 254
+      },
+      "expected": "61.79527020492050078708467320"
+    },
+    {
+      "name": "case_200",
+      "input": {
+        "principal": "3212",
+        "rate": "0",
+        "months": 159
+      },
+      "expected": "20.20125786163522012578616352"
+    },
+    {
+      "name": "case_201",
+      "input": {
+        "principal": "525105",
+        "rate": "0.0201",
+        "months": 196
+      },
+      "expected": "3145.125615379447778395410637"
+    },
+    {
+      "name": "case_202",
+      "input": {
+        "principal": "2003",
+        "rate": "0.0391",
+        "months": 38
+      },
+      "expected": "56.12678842390557669465315832"
+    },
+    {
+      "name": "case_203",
+      "input": {
+        "principal": "46815",
+        "rate": "0.1801",
+        "months": 109
+      },
+      "expected": "875.1590783037557976774659218"
+    },
+    {
+      "name": "case_204",
+      "input": {
+        "principal": "26373",
+        "rate": "0.19104",
+        "months": 184
+      },
+      "expected": "444.1452302113636675337974958"
+    },
+    {
+      "name": "case_205",
+      "input": {
+        "principal": "51329",
+        "rate": "0.04114",
+        "months": 125
+      },
+      "expected": "505.5764604928784149196149225"
+    },
+    {
+      "name": "case_206",
+      "input": {
+        "principal": "28941",
+        "rate": "0",
+        "months": 338
+      },
+      "expected": "85.62426035502958579881656805"
+    },
+    {
+      "name": "case_207",
+      "input": {
+        "principal": "39777",
+        "rate": "0.023",
+        "months": 86
+      },
+      "expected": "502.1317467460714932476083684"
+    },
+    {
+      "name": "case_208",
+      "input": {
+        "principal": "289778",
+        "rate": "0.00803",
+        "months": 195
+      },
+      "expected": "1585.600328073745598272758327"
+    },
+    {
+      "name": "case_209",
+      "input": {
+        "principal": "2005",
+        "rate": "0.0361",
+        "months": 388
+      },
+      "expected": "8.764121458196752080263957200"
+    },
+    {
+      "name": "case_210",
+      "input": {
+        "principal": "513562",
+        "rate": "0.0444",
+        "months": 246
+      },
+      "expected": "3183.521524068577873633516847"
+    },
+    {
+      "name": "case_211",
+      "input": {
+        "principal": "806991",
+        "rate": "0.11079",
+        "months": 117
+      },
+      "expected": "11309.50005536786972604380331"
+    },
+    {
+      "name": "case_212",
+      "input": {
+        "principal": "21799",
+        "rate": "0.0575",
+        "months": 62
+      },
+      "expected": "407.2412471238195606420229219"
+    },
+    {
+      "name": "case_213",
+      "input": {
+        "principal": "4978",
+        "rate": "0",
+        "months": 100
+      },
+      "expected": "49.78"
+    },
+    {
+      "name": "case_214",
+      "input": {
+        "principal": "48240",
+        "rate": "0.0253",
+        "months": 201
+      },
+      "expected": "294.6831644104621632706414458"
+    },
+    {
+      "name": "case_215",
+      "input": {
+        "principal": "49234",
+        "rate": "0.21211",
+        "months": 341
+      },
+      "expected": "872.4697867667961973599150743"
+    },
+    {
+      "name": "case_216",
+      "input": {
+        "principal": "279694",
+        "rate": "0.0398",
+        "months": 95
+      },
+      "expected": "3437.129924312161678593720252"
+    },
+    {
+      "name": "case_217",
+      "input": {
+        "principal": "211785",
+        "rate": "0.1537",
+        "months": 158
+      },
+      "expected": "3131.886987214359048121133808"
+    },
+    {
+      "name": "case_218",
+      "input": {
+        "principal": "745362",
+        "rate": "0",
+        "months": 60
+      },
+      "expected": "12422.7"
+    },
+    {
+      "name": "case_219",
+      "input": {
+        "principal": "57945",
+        "rate": "0",
+        "months": 272
+      },
+      "expected": "213.0330882352941176470588235"
+    },
+    {
+      "name": "case_220",
+      "input": {
+        "principal": "170206",
+        "rate": "0.0278",
+        "months": 178
+      },
+      "expected": "1167.972211270977588155420601"
+    },
+    {
+      "name": "case_221",
+      "input": {
+        "principal": "32890",
+        "rate": "0.0302",
+        "months": 56
+      },
+      "expected": "630.4173316385375132811928938"
+    },
+    {
+      "name": "case_222",
+      "input": {
+        "principal": "100430",
+        "rate": "0.00809",
+        "months": 52
+      },
+      "expected": "1966.048110982780840609523014"
+    },
+    {
+      "name": "case_223",
+      "input": {
+        "principal": "38177",
+        "rate": "0.0253",
+        "months": 82
+      },
+      "expected": "507.4665275497303964840584549"
+    },
+    {
+      "name": "case_224",
+      "input": {
+        "principal": "51441",
+        "rate": "0.19706",
+        "months": 137
+      },
+      "expected": "946.3549332135296150964758624"
+    },
+    {
+      "name": "case_225",
+      "input": {
+        "principal": "18143",
+        "rate": "0",
+        "months": 228
+      },
+      "expected": "79.57456140350877192982456140"
+    },
+    {
+      "name": "case_226",
+      "input": {
+        "principal": "20918",
+        "rate": "0.0079",
+        "months": 420
+      },
+      "expected": "57.02346210010832340046558958"
+    },
+    {
+      "name": "case_227",
+      "input": {
+        "principal": "377466",
+        "rate": "0",
+        "months": 266
+      },
+      "expected": "1419.045112781954887218045113"
+    },
+    {
+      "name": "case_228",
+      "input": {
+        "principal": "25509",
+        "rate": "0.0664",
+        "months": 262
+      },
+      "expected": "184.6476934546540668827937546"
+    },
+    {
+      "name": "case_229",
+      "input": {
+        "principal": "49701",
+        "rate": "0.0368",
+        "months": 140
+      },
+      "expected": "437.1875818261971578302065883"
+    },
+    {
+      "name": "case_230",
+      "input": {
+        "principal": "4324",
+        "rate": "0.14058",
+        "months": 110
+      },
+      "expected": "70.13250191900858790929385352"
+    },
+    {
+      "name": "case_231",
+      "input": {
+        "principal": "2782",
+        "rate": "0.0346",
+        "months": 194
+      },
+      "expected": "18.74303174042794692335541246"
+    },
+    {
+      "name": "case_232",
+      "input": {
+        "principal": "11780",
+        "rate": "0.16568",
+        "months": 79
+      },
+      "expected": "245.8649557234825075467662232"
+    },
+    {
+      "name": "case_233",
+      "input": {
+        "principal": "5561",
+        "rate": "0.012",
+        "months": 53
+      },
+      "expected": "107.7820294896001390981530072"
+    },
+    {
+      "name": "case_234",
+      "input": {
+        "principal": "3335",
+        "rate": "0",
+        "months": 248
+      },
+      "expected": "13.44758064516129032258064516"
+    },
+    {
+      "name": "case_235",
+      "input": {
+        "principal": "202097",
+        "rate": "0.0521",
+        "months": 286
+      },
+      "expected": "1235.245733326688239128094835"
+    },
+    {
+      "name": "case_236",
+      "input": {
+        "principal": "886739",
+        "rate": "0.0496",
+        "months": 203
+      },
+      "expected": "6462.598040648743750749409109"
+    },
+    {
+      "name": "case_237",
+      "input": {
+        "principal": "816108",
+        "rate": "0.0742",
+        "months": 325
+      },
+      "expected": "5833.002683821377764479723405"
+    },
+    {
+      "name": "case_238",
+      "input": {
+        "principal": "249472",
+        "rate": "0.0213",
+        "months": 144
+      },
+      "expected": "1964.801259316231341141539038"
+    },
+    {
+      "name": "case_239",
+      "input": {
+        "principal": "235",
+        "rate": "0.18868",
+        "months": 116
+      },
+      "expected": "4.418254071130840003321845552"
+    },
+    {
+      "name": "case_240",
+      "input": {
+        "principal": "101741",
+        "rate": "0.0373",
+        "months": 152
+      },
+      "expected": "840.8969854633695765129098872"
+    },
+    {
+      "name": "case_241",
+      "input": {
+        "principal": "927",
+        "rate": "0",
+        "months": 143
+      },
+      "expected": "6.482517482517482517482517483"
+    },
+    {
+      "name": "case_242",
+      "input": {
+        "principal": "41521",
+        "rate": "0",
+        "months": 418
+      },
+      "expected": "99.33253588516746411483253589"
+    },
+    {
+      "name": "case_243",
+      "input": {
+        "principal": "457718",
+        "rate": "0.0433",
+        "months": 64
+      },
+      "expected": "8022.237518685430274906359496"
+    },
+    {
+      "name": "case_244",
+      "input": {
+        "principal": "26900",
+        "rate": "0.0272",
+        "months": 263
+      },
+      "expected": "135.8917724504758262100998816"
+    },
+    {
+      "name": "case_245",
+      "input": {
+        "principal": "1628",
+        "rate": "0",
+        "months": 205
+      },
+      "expected": "7.941463414634146341463414634"
+    },
+    {
+      "name": "case_246",
+      "input": {
+        "principal": "4085",
+        "rate": "0.18537",
+        "months": 132
+      },
+      "expected": "72.71564471847727192563133000"
+    },
+    {
+      "name": "case_247",
+      "input": {
+        "principal": "22451",
+        "rate": "0.01926",
+        "months": 48
+      },
+      "expected": "486.3524755703253975536008988"
+    },
+    {
+      "name": "case_248",
+      "input": {
+        "principal": "9197",
+        "rate": "0.08632",
+        "months": 68
+      },
+      "expected": "171.4908894591311102823808316"
+    },
+    {
+      "name": "case_249",
+      "input": {
+        "principal": "3778",
+        "rate": "0",
+        "months": 263
+      },
+      "expected": "14.36501901140684410646387833"
+    },
+    {
+      "name": "case_250",
+      "input": {
+        "principal": "0",
+        "rate": "0.03",
+        "months": 12
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_251",
+      "input": {
+        "principal": "-5",
+        "rate": "0.03",
+        "months": 12
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_252",
+      "input": {
+        "principal": "1000",
+        "rate": "0.03",
+        "months": 0
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_253",
+      "input": {
+        "principal": "1",
+        "rate": "0.5",
+        "months": 420
+      },
+      "expected": "0.04166666815845309038661833755"
+    }
+  ]
+}

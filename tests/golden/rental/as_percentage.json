@@ -1,0 +1,49 @@
+{
+  "function": "rental::as_percentage",
+  "reference": "locatif.calculs.en_pourcentage",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "fraction": "0.05234"
+      },
+      "expected": "5.23"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "fraction": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "fraction": "-0.031249"
+      },
+      "expected": "-3.12"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "fraction": "1.5"
+      },
+      "expected": "150.00"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "fraction": "0.000049"
+      },
+      "expected": "0.00"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "fraction": "0.00005"
+      },
+      "expected": "0.01"
+    }
+  ]
+}

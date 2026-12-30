@@ -1,0 +1,3867 @@
+{
+  "function": "budget::is_due",
+  "reference": "budget.calculs.est_echeance",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "step_months": 1,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "step_months": 1,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "step_months": 1,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_091",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_092",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_093",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_094",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_095",
+      "input": {
+        "step_months": 1,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_096",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_097",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_098",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_099",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_100",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_101",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_102",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_103",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_104",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_105",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_106",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_107",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_108",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_109",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_110",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_111",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_112",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_113",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_114",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_115",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_116",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_117",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_118",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_119",
+      "input": {
+        "step_months": 3,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_120",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_121",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_122",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_123",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_124",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_125",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_126",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_127",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_128",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_129",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_130",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_131",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_132",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_133",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_134",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_135",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_136",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_137",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_138",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_139",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_140",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_141",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_142",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_143",
+      "input": {
+        "step_months": 3,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_144",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_145",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_146",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_147",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_148",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_149",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_150",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_151",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_152",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_153",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_154",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_155",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_156",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_157",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_158",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_159",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_160",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_161",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_162",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_163",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_164",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_165",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_166",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_167",
+      "input": {
+        "step_months": 3,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_168",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_169",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_170",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_171",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_172",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_173",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_174",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_175",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_176",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_177",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_178",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_179",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_180",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_181",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_182",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_183",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_184",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_185",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_186",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_187",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_188",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_189",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_190",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_191",
+      "input": {
+        "step_months": 3,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_192",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_193",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_194",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_195",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_196",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_197",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_198",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_199",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_200",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_201",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_202",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_203",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_204",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_205",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_206",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_207",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_208",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_209",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_210",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_211",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_212",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_213",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_214",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_215",
+      "input": {
+        "step_months": 6,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_216",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_217",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_218",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_219",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_220",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_221",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_222",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_223",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_224",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_225",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_226",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_227",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_228",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_229",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_230",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_231",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_232",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_233",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_234",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_235",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_236",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_237",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_238",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_239",
+      "input": {
+        "step_months": 6,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_240",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_241",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_242",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_243",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_244",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_245",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_246",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_247",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_248",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_249",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_250",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_251",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_252",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_253",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_254",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_255",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_256",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_257",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_258",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_259",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_260",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_261",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_262",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_263",
+      "input": {
+        "step_months": 6,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_264",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_265",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_266",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_267",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_268",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_269",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_270",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_271",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_272",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_273",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_274",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_275",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_276",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_277",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_278",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_279",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_280",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_281",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_282",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_283",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_284",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_285",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_286",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_287",
+      "input": {
+        "step_months": 6,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_288",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_289",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_290",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_291",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_292",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_293",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_294",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_295",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_296",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_297",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_298",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_299",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_300",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_301",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_302",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_303",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_304",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_305",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_306",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_307",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_308",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_309",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_310",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_311",
+      "input": {
+        "step_months": 12,
+        "start": "2025-11-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_312",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_313",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_314",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_315",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_316",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_317",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_318",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_319",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_320",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_321",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_322",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_323",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_324",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_325",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_326",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_327",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_328",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_329",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_330",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_331",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_332",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_333",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_334",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_335",
+      "input": {
+        "step_months": 12,
+        "start": "2026-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_336",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_337",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_338",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_339",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_340",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_341",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_342",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_343",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_344",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_345",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_346",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_347",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_348",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_349",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_350",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_351",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_352",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_353",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_354",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_355",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_356",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_357",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_358",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_359",
+      "input": {
+        "step_months": 12,
+        "start": "2026-05-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_360",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_361",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_362",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_363",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_364",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_365",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_366",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_367",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_368",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_369",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_370",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_371",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": null,
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_372",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_373",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-02-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_374",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_375",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-04-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_376",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-05-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_377",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-06-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_378",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-07-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_379",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-08-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_380",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-09-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_381",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-10-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_382",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-11-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_383",
+      "input": {
+        "step_months": 12,
+        "start": "2027-01-01",
+        "end": "2026-07-01",
+        "month": "2026-12-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "no_step",
+      "input": {
+        "step_months": 0,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "negative_step",
+      "input": {
+        "step_months": -1,
+        "start": "2025-11-01",
+        "end": null,
+        "month": "2026-01-01"
+      },
+      "error": "ValueError"
+    }
+  ]
+}

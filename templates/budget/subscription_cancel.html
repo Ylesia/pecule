@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.with("budget.subscription.cancel_title", "name", subscription.name) }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="narrow-page">
+  <form method="post" class="panel stacked-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call budget::filter_field(filter) %}{% endcall %}
+    <h1 class="page-title">{{ page.with("budget.subscription.cancel_title", "name", subscription.name) }}</h1>
+    <p class="mb-0">{{ page.t("budget.subscription.cancel_help") }}</p>
+    {% call fields::field("last_month", page.t("budget.field.last_month"), page.with("budget.subscription.cancel_before", "month", page.month_year(subscription.recurring.start_month)), error) %}
+    <input type="month" class="form-control" id="last_month" name="last_month" value="{{ page.month_code(last_month) }}">
+    {% endcall %}
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">{{ page.t("budget.subscription.cancel") }}</button>
+      <a href="{{ filter.item(subscription.id, "") }}" class="button">{{ page.t("budget.action.back") }}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

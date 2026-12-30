@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("budget.entry.delete_title") }} · {{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <form method="post" action="/budget/entries/{{ entry.reference() }}/delete" class="panel stacked-form">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% if let Some(month) = return_month %}<input type="hidden" name="return_month" value="{{ page.month_code(*month) }}">{% endif %}
+    <h1 class="page-title">{% if entry.is_expected() %}{{ page.t("budget.entry.ask_skip") }}{% else %}{{ page.t("budget.entry.ask_delete") }}{% endif %}</h1>
+    <p class="mb-0">{{ entry.category_name }}, <span class="amount">{{ page.signed_money(entry.effect()) }}</span> ({{ page.month_year(entry.month) }}){% if !entry.note.is_empty() %} · {{ entry.note }}{% endif %}</p>
+    <div class="form-actions">
+      <button type="submit" class="button danger-button">{% if entry.is_expected() %}{{ page.t("budget.action.not_this_month") }}{% else %}{{ page.t("budget.action.delete") }}{% endif %}</button>
+      <a href="{{ cancel_address }}" class="button">{{ page.t("budget.action.back") }}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

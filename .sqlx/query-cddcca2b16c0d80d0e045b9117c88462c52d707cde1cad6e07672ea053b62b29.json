@@ -1,0 +1,146 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.name AS account, s.name AS asset, s.isin, s.symbol, h.quantity, h.average_cost,\n                  s.currency, s.last_price, s.last_price_at AS \"last_price_at: SqlTimestamp\",\n                  s.icon_choice, s.pictogram\n           FROM holdings h JOIN accounts a ON a.id = h.account_id JOIN assets s ON s.id = h.asset_id\n           ORDER BY a.name, s.name, h.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "account",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "asset",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "isin",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "isin"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "symbol",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "symbol"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "quantity",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "quantity"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "average_cost",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "average_cost"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "currency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "last_price",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "last_price"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "last_price_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "last_price_at"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "icon_choice",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "icon_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "pictogram"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "cddcca2b16c0d80d0e045b9117c88462c52d707cde1cad6e07672ea053b62b29"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM logos l\n         WHERE NOT EXISTS (SELECT 1 FROM accounts WHERE logo_hash = l.hash)\n           AND NOT EXISTS (SELECT 1 FROM assets WHERE logo_hash = l.hash)\n           AND NOT EXISTS (SELECT 1 FROM subscriptions WHERE logo_hash = l.hash)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "bf236dd759b7bf695fb25ffdbeeadbd950b9bd9f27373a3db9e5b6f9749ebe47"
+}

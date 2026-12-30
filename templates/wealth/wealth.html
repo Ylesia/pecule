@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_info.html" as info %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{{ page.t("module.wealth") }}{% endblock %}
+{% block scripts %}{% include "wealth/_scripts.html" %}{% endblock %}
+{% block content %}
+{% include "wealth/_dashboard.html" %}
+{% include "wealth/_overlay.html" %}
+<p class="muted-text page-foot">{{ board.prices_note(page) }}
+  {% if let Some(date) = board.wealth.rates_date %}{{ page.with("wealth.dashboard.rates_of", "date", page.date(date)) }}{% else %}{{ page.t("wealth.dashboard.no_rates") }}{% endif %}</p>
+{% endblock %}

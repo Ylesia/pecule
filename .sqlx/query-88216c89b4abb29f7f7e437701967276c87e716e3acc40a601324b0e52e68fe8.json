@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH shown AS (\n               SELECT id FROM accounts\n               WHERE ($1::bigint IS NULL OR owner_id = $1) AND ($2::bigint IS NULL OR id = $2)\n           )\n           SELECT date AS \"date: SqlDate\", SUM(value_eur) AS \"value!\",\n                  bool_and(is_complete) AS \"is_complete!\"\n           FROM snapshots\n           WHERE account_id IN (SELECT id FROM shown)\n             AND date >= COALESCE((SELECT MAX(date) FROM snapshots\n                                   WHERE account_id IN (SELECT id FROM shown) AND date <= $3),\n                                  '-infinity')\n           GROUP BY date ORDER BY date",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "value!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_complete!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "88216c89b4abb29f7f7e437701967276c87e716e3acc40a601324b0e52e68fe8"
+}

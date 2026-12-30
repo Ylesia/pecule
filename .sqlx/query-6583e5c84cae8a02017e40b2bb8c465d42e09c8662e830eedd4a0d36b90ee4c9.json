@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE categories SET name = $2, direction = $3, kind = $4, is_fixed_cost = $5,\n             is_off_account = $6, group_id = $7, sort_order = $8, is_active = $9\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Bool",
+        "Int8",
+        "Int4",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6583e5c84cae8a02017e40b2bb8c465d42e09c8662e830eedd4a0d36b90ee4c9"
+}

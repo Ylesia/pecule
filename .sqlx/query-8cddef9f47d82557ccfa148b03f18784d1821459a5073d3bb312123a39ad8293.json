@@ -1,0 +1,208 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id, a.name, a.isin, a.symbol, a.kind AS \"kind: AssetKind\", a.currency,\n                  a.price_source AS \"price_source: PriceSource\",\n                  a.asset_class AS \"asset_class: AssetClass\", a.region AS \"region: Region\",\n                  a.last_price, a.last_price_at AS \"last_price_at: SqlTimestamp\",\n                  a.last_price_source AS \"last_price_source: PriceSource\",\n                  a.icon_choice AS \"icon_choice: IconChoice\",\n                  a.pictogram AS \"pictogram: Pictogram\", a.logo_hash,\n                  d.pictogram AS \"of_kind?: Pictogram\"\n           FROM assets a LEFT JOIN default_icons d ON d.kind = 'asset.' || a.kind\n           WHERE $1::bigint[] IS NULL OR a.id = ANY($1) ORDER BY a.name, a.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "isin",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "isin"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "symbol",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "symbol"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "kind: AssetKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "currency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "price_source: PriceSource",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "price_source"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "asset_class: AssetClass",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "asset_class"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "region: Region",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "region"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "last_price",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "last_price"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "last_price_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "last_price_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "last_price_source: PriceSource",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "last_price_source"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "icon_choice: IconChoice",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "icon_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "pictogram: Pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "pictogram"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "logo_hash",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "logo_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "of_kind?: Pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "default_icons",
+            "name": "pictogram"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "8cddef9f47d82557ccfa148b03f18784d1821459a5073d3bb312123a39ad8293"
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("wealth.action.delete") }} · {{ page.subject_name("agent_proposals") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <form method="post" class="panel stacked-form">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    <h1 class="page-title">{{ page.lang.text_with("agent.ask_delete", [("number", proposal.id.to_string().as_str()), ("agent", proposal.agent_name.as_str())].as_slice()) }}</h1>
+    <p class="mb-0"><strong>{{ proposal.summary }}</strong></p>
+    <p class="mb-0">{% if proposal.is_waiting() %}{{ page.t("agent.delete_waiting") }}{% else %}{{ page.t("agent.delete_approved") }}{% endif %}</p>
+    <div class="form-actions">
+      <button type="submit" class="button danger-button">{{ page.t("agent.action.delete") }}</button>
+      <a href="/admin/agent-proposals/{{ proposal.id }}" class="button">{{ page.t("wealth.action.cancel") }}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

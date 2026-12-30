@@ -1,0 +1,32 @@
+{# PC: column on the left. Phone (under 768 px): logo and settings at the top, modules at the bottom. #}
+<header class="menu">
+  <a class="brand" href="/">
+    <img src="{{ page.asset("brand/coin.svg") }}" alt="" width="48" height="48" class="brand-desktop">
+    <img src="{{ page.asset("brand/coin-small.svg") }}" alt="" width="32" height="32" class="brand-phone">
+    <span>Pécule</span>
+  </a>
+  <nav class="menu-sections" aria-label="{{ page.t("menu.sections") }}">
+    {% for module in page.all_modules() %}
+    {% if page.is_enabled(module) %}
+    <a class="menu-link" href="{{ module.path() }}"{% if page.is_current(module) %} aria-current="page"{% endif %}>
+      <img src="{{ page.asset(module.icon()) }}" alt="" width="32" height="32">
+      <span>{{ page.t(module.name_key()) }}</span>
+    </a>
+    {% else %}
+    <span class="menu-link is-disabled" title="{{ page.t("module.disabled") }}">
+      <img src="{{ page.asset(module.icon()) }}" alt="" width="32" height="32">
+      <span>{{ page.t(module.name_key()) }}</span>
+      <span class="visually-hidden">{{ page.t("module.disabled") }}</span>
+    </span>
+    {% endif %}
+    {% endfor %}
+  </nav>
+  <div class="settings-desktop">{% include "_menu_settings.html" %}</div>
+  {# <details> opens and closes without JavaScript. #}
+  <details class="settings-phone">
+    <summary aria-label="{{ page.t("menu.settings") }}" title="{{ page.t("menu.settings") }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </summary>
+    <div class="settings-panel">{% include "_menu_settings.html" %}</div>
+  </details>
+</header>

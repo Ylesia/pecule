@@ -1,0 +1,51 @@
+{# Early repayment. #}
+{% macro prepayment(page, shown) %}
+{% let done = &shown.done %}
+<section class="panel result-panel" id="prepayment">
+  <h2 class="block-title">{{ page.t("loan.section.prepayment") }}</h2>
+  <p class="mb-0" id="prepayment-title">{{ page.repaid("loan.prepayment.title", shown) }}</p>
+  <p class="gain-figure{% if shown.is_gain %} text-success{% endif %}" id="prepayment-gain">{% if shown.is_gain %}{{ page.with("loan.prepayment.saved", "amount", page.money(done.net_gain())) }}{% else %}{{ page.with("loan.prepayment.net_gain", "amount", page.money(done.net_gain())) }}{% endif %}</p>
+  <p class="muted-text" id="prepayment-effect">{{ shown.effect }}</p>
+  {% if done.is_capped %}<p class="edit-text" id="prepayment-capped">{{ page.with("loan.prepayment.capped", "amount", page.money(done.owed)) }}</p>{% endif %}
+  {% if shown.can_be_refused %}<p class="edit-text" id="prepayment-can-be-refused">{{ page.t("loan.prepayment.can_be_refused") }}</p>{% endif %}
+  {% if shown.could_be_refused %}<p class="muted-text" id="prepayment-could-be-refused">{{ page.t("loan.prepayment.could_be_refused") }}</p>{% endif %}
+  {% if shown.has_unknown_fees %}<p class="muted-text" id="prepayment-unknown-fees">{{ page.t("loan.prepayment.unknown_fees") }}</p>{% endif %}
+  <details class="loan-year" id="prepayment-details">
+    <summary>{{ page.t("loan.prepayment.details") }}</summary>
+    <dl class="detail-lines">
+      <div><dt>{{ page.t("loan.prepayment.saved_interest") }}</dt><dd id="prepayment-interest">{{ page.money(done.saved_interest) }}</dd></div>
+      <div><dt>{{ page.t("loan.prepayment.saved_insurance") }}</dt><dd id="prepayment-insurance">{{ page.money(done.saved_insurance) }}</dd></div>
+      {% if shown.shows_refunded_fees %}<div><dt>{{ page.t("loan.prepayment.refunded_fees") }}</dt><dd id="prepayment-refunded-fees">{{ page.money(done.refunded_fees) }}</dd></div>{% endif %}
+      <div><dt>{{ page.t("loan.prepayment.early_fee") }}</dt><dd id="prepayment-early-fee">{{ page.money(-done.early_fee) }}</dd></div>
+      <div><dt>{{ page.t("loan.prepayment.owed_after") }}</dt><dd id="prepayment-owed">{{ page.money(done.owed_after()) }}</dd></div>
+    </dl>
+  </details>
+</section>
+{% endmacro %}
+
+{# Repayment schedule: a folded row per year, its months inside. #}
+{% macro schedule(page, r) %}
+{% if let Some(prepayment) = &r.prepayment %}
+<div class="segments" role="group" aria-label="{{ page.t("loan.schedule.choice") }}">
+  <input type="radio" class="btn-check" name="schedule_view" value="with" id="schedule-with" form="loan-form"{% if r.schedule_has_prepayment %} checked{% endif %}><label class="segment" for="schedule-with">{{ page.t("loan.schedule.with") }}<span class="visually-hidden"> {{ page.t("loan.schedule.prepayment") }}</span></label>
+  <input type="radio" class="btn-check" name="schedule_view" value="without" id="schedule-without" form="loan-form"{% if !r.schedule_has_prepayment %} checked{% endif %}><label class="segment" for="schedule-without">{{ page.t("loan.schedule.without") }}<span class="visually-hidden"> {{ page.t("loan.schedule.prepayment") }}</span></label>
+</div>
+<noscript><p class="muted-text">{{ page.t("loan.schedule.without_js") }}</p></noscript>
+{% if r.schedule_has_prepayment %}<p class="muted-text">{{ page.repaid("loan.schedule.note", prepayment) }}</p>{% endif %}
+{% endif %}
+{% for year in &r.years %}
+<details class="loan-year" id="year-{{ year.year }}">
+  <summary><strong>{{ r.year_name(page, year) }}</strong> · {{ page.with("loan.schedule.year_interest", "amount", page.money(year.interest())) }} · {{ page.with("loan.schedule.year_principal", "amount", page.money(year.principal())) }}{% if r.has_insurance() %} · {{ page.with("loan.schedule.year_insurance", "amount", page.money(year.insurance())) }}{% endif %} · {{ page.with("loan.schedule.year_remaining", "amount", page.money(year.remaining_capital())) }}</summary>
+  <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.with("loan.schedule.year_payments", "year", year.year.to_string()) }}">
+    <table class="figures-table">
+      <thead><tr><th scope="col">{% if r.has_dates %}{{ page.t("loan.schedule.date") }}{% else %}{{ page.t("loan.schedule.number") }}{% endif %}</th><th scope="col">{{ page.t("loan.cost.interest") }}</th><th scope="col">{{ page.t("loan.schedule.principal") }}</th>{% if r.has_insurance() %}<th scope="col"><abbr title="{{ page.t("loan.cost.insurance") }}">{{ page.t("loan.schedule.short_insurance") }}</abbr></th>{% endif %}<th scope="col">{{ page.t("loan.schedule.remaining") }}</th></tr></thead>
+      <tbody>
+        {% for payment in &year.payments %}
+        <tr><td>{% if let Some(date) = payment.date %}{{ page.date(date) }}{% else %}{{ payment.number }}{% endif %}</td><td>{{ page.number(payment.interest) }}</td><td>{{ page.number(payment.principal) }}</td>{% if r.has_insurance() %}<td>{{ page.number(payment.insurance) }}</td>{% endif %}<td>{{ page.number(payment.remaining_capital) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% endfor %}
+{% endmacro %}

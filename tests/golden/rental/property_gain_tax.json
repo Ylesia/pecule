@@ -1,0 +1,2047 @@
+{
+  "function": "rental::property_gain_tax",
+  "reference": "locatif.calculs.impot_plus_value",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "gross_gain": "340400.55",
+        "years_held": 0,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "340400.55",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "62974.10175",
+        "social_contributions": "56846.89185",
+        "surtax": "20424.0330",
+        "income_tax_base": "340400.55",
+        "social_base": "340400.55",
+        "total": "140245.02660"
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "gross_gain": "169779.73",
+        "years_held": 0,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "169779.73",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "31409.25005",
+        "social_contributions": "28353.21491",
+        "surtax": "6791.1892",
+        "income_tax_base": "169779.73",
+        "social_base": "169779.73",
+        "total": "66553.65416"
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "gross_gain": "110014.31",
+        "years_held": 0,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "110014.31",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "20352.64735",
+        "social_contributions": "18372.38977",
+        "surtax": "3300.4293",
+        "income_tax_base": "110014.31",
+        "social_base": "110014.31",
+        "total": "42025.46642"
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "gross_gain": "301463.13",
+        "years_held": 0,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "301463.13",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "55770.67905",
+        "social_contributions": "50344.34271",
+        "surtax": "18087.7878",
+        "income_tax_base": "301463.13",
+        "social_base": "301463.13",
+        "total": "124202.80956"
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "gross_gain": "110031.03",
+        "years_held": 5,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "110031.03",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "20355.74055",
+        "social_contributions": "18375.18201",
+        "surtax": "3300.9309",
+        "income_tax_base": "110031.03",
+        "social_base": "110031.03",
+        "total": "42031.85346"
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "gross_gain": "89795.69",
+        "years_held": 5,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "89795.69",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "16612.20265",
+        "social_contributions": "14995.88023",
+        "surtax": "1795.9138",
+        "income_tax_base": "89795.69",
+        "social_base": "89795.69",
+        "total": "33403.99668"
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "gross_gain": "8160.34",
+        "years_held": 5,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "8160.34",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "1509.66290",
+        "social_contributions": "1362.77678",
+        "surtax": "0",
+        "income_tax_base": "8160.34",
+        "social_base": "8160.34",
+        "total": "2872.43968"
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "gross_gain": "250758.52",
+        "years_held": 5,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "250758.52",
+        "income_tax_allowance": "0",
+        "social_allowance": "0",
+        "income_tax": "46390.32620",
+        "social_contributions": "41876.67284",
+        "surtax": "12735.1412",
+        "income_tax_base": "250758.52",
+        "social_base": "250758.52",
+        "total": "101002.14024"
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "gross_gain": "85141.15",
+        "years_held": 6,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "85141.15",
+        "income_tax_allowance": "0.06",
+        "social_allowance": "0.0165",
+        "income_tax": "14806.0459850",
+        "social_contributions": "13983.965611175",
+        "surtax": "1600.653620",
+        "income_tax_base": "80032.6810",
+        "social_base": "83736.321025",
+        "total": "30390.665216175"
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "gross_gain": "-2839.74",
+        "years_held": 6,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "0",
+        "income_tax_allowance": "0.06",
+        "social_allowance": "0.0165",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "gross_gain": "24616.06",
+        "years_held": 6,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "24616.06",
+        "income_tax_allowance": "0.06",
+        "social_allowance": "0.0165",
+        "income_tax": "4280.7328340",
+        "social_contributions": "4043.052466670",
+        "surtax": "0",
+        "income_tax_base": "23139.0964",
+        "social_base": "24209.895010",
+        "total": "8323.785300670"
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "gross_gain": "268983.87",
+        "years_held": 6,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "268983.87",
+        "income_tax_allowance": "0.06",
+        "social_allowance": "0.0165",
+        "income_tax": "46776.2949930",
+        "social_contributions": "44179.121236215",
+        "surtax": "13381.899718",
+        "income_tax_base": "252844.8378",
+        "social_base": "264545.636145",
+        "total": "104337.315947215"
+      }
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "gross_gain": "336811.69",
+        "years_held": 12,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "336811.69",
+        "income_tax_allowance": "0.42",
+        "social_allowance": "0.1155",
+        "income_tax": "36139.8943370",
+        "social_contributions": "49750.959947435",
+        "surtax": "7814.031208",
+        "income_tax_base": "195350.7802",
+        "social_base": "297909.939805",
+        "total": "93704.885492435"
+      }
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "gross_gain": "100566.63",
+        "years_held": 12,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "100566.63",
+        "income_tax_allowance": "0.42",
+        "social_allowance": "0.1155",
+        "income_tax": "10790.7993990",
+        "social_contributions": "14854.847767245",
+        "surtax": "1083.005178",
+        "income_tax_base": "58328.6454",
+        "social_base": "88951.184235",
+        "total": "26728.652344245"
+      }
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "gross_gain": "357931.45",
+        "years_held": 12,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "357931.45",
+        "income_tax_allowance": "0.42",
+        "social_allowance": "0.1155",
+        "income_tax": "38406.0445850",
+        "social_contributions": "52870.591376675",
+        "surtax": "9900.060250",
+        "income_tax_base": "207600.2410",
+        "social_base": "316590.367525",
+        "total": "101176.696211675"
+      }
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "gross_gain": "346331",
+        "years_held": 12,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "346331",
+        "income_tax_allowance": "0.42",
+        "social_allowance": "0.1155",
+        "income_tax": "37161.31630",
+        "social_contributions": "51157.0715065",
+        "surtax": "8217.9950",
+        "income_tax_base": "200871.98",
+        "social_base": "306329.7695",
+        "total": "96536.3828065"
+      }
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "gross_gain": "319250.53",
+        "years_held": 21,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "319250.53",
+        "income_tax_allowance": "0.96",
+        "social_allowance": "0.264",
+        "income_tax": "2362.4539220",
+        "social_contributions": "39239.72114336",
+        "surtax": "0",
+        "income_tax_base": "12770.0212",
+        "social_base": "234968.39008",
+        "total": "41602.17506536"
+      }
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "gross_gain": "156822.8",
+        "years_held": 21,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "156822.8",
+        "income_tax_allowance": "0.96",
+        "social_allowance": "0.264",
+        "income_tax": "1160.488720",
+        "social_contributions": "19275.4039936",
+        "surtax": "0",
+        "income_tax_base": "6272.912",
+        "social_base": "115421.5808",
+        "total": "20435.8927136"
+      }
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "gross_gain": "47392.7",
+        "years_held": 21,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "47392.7",
+        "income_tax_allowance": "0.96",
+        "social_allowance": "0.264",
+        "income_tax": "350.705980",
+        "social_contributions": "5825.1315424",
+        "surtax": "0",
+        "income_tax_base": "1895.708",
+        "social_base": "34881.0272",
+        "total": "6175.8375224"
+      }
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "gross_gain": "245203.62",
+        "years_held": 21,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "245203.62",
+        "income_tax_allowance": "0.96",
+        "social_allowance": "0.264",
+        "income_tax": "1814.5067880",
+        "social_contributions": "30138.46734144",
+        "surtax": "0",
+        "income_tax_base": "9808.1448",
+        "social_base": "180469.86432",
+        "total": "31952.97412944"
+      }
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "gross_gain": "115114.27",
+        "years_held": 22,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "115114.27",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.28",
+        "income_tax": "0.00000",
+        "social_contributions": "13841.3398248",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "82882.2744",
+        "total": "13841.3398248"
+      }
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "gross_gain": "352817.17",
+        "years_held": 22,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "352817.17",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.28",
+        "income_tax": "0.00000",
+        "social_contributions": "42422.7365208",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "254028.3624",
+        "total": "42422.7365208"
+      }
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "gross_gain": "55165.45",
+        "years_held": 22,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "55165.45",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.28",
+        "income_tax": "0.00000",
+        "social_contributions": "6633.0937080",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "39719.1240",
+        "total": "6633.0937080"
+      }
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "gross_gain": "-7336.09",
+        "years_held": 22,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "0",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.28",
+        "income_tax": "0.000",
+        "social_contributions": "0.00000",
+        "surtax": "0",
+        "income_tax_base": "0",
+        "social_base": "0.00",
+        "total": "0.00000"
+      }
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "gross_gain": "-18521.35",
+        "years_held": 23,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "0",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.37",
+        "income_tax": "0.000",
+        "social_contributions": "0.00000",
+        "surtax": "0",
+        "income_tax_base": "0",
+        "social_base": "0.00",
+        "total": "0.00000"
+      }
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "gross_gain": "142111.88",
+        "years_held": 23,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "142111.88",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.37",
+        "income_tax": "0.00000",
+        "social_contributions": "14951.5908948",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "89530.4844",
+        "total": "14951.5908948"
+      }
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "gross_gain": "391915.56",
+        "years_held": 23,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "391915.56",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.37",
+        "income_tax": "0.00000",
+        "social_contributions": "41233.4360676",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "246906.8028",
+        "total": "41233.4360676"
+      }
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "gross_gain": "355348.93",
+        "years_held": 23,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "355348.93",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.37",
+        "income_tax": "0.00000",
+        "social_contributions": "37386.2609253",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "223869.8259",
+        "total": "37386.2609253"
+      }
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "gross_gain": "278514.18",
+        "years_held": 29,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "278514.18",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.91",
+        "income_tax": "0.00000",
+        "social_contributions": "4186.0681254",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "25066.2762",
+        "total": "4186.0681254"
+      }
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "gross_gain": "140135.18",
+        "years_held": 29,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "140135.18",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.91",
+        "income_tax": "0.00000",
+        "social_contributions": "2106.2317554",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "12612.1662",
+        "total": "2106.2317554"
+      }
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "gross_gain": "109416.88",
+        "years_held": 29,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "109416.88",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.91",
+        "income_tax": "0.00000",
+        "social_contributions": "1644.5357064",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "9847.5192",
+        "total": "1644.5357064"
+      }
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "gross_gain": "86191.36",
+        "years_held": 29,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "86191.36",
+        "income_tax_allowance": "1",
+        "social_allowance": "0.91",
+        "income_tax": "0.00000",
+        "social_contributions": "1295.4561408",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "7757.2224",
+        "total": "1295.4561408"
+      }
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "gross_gain": "229187.74",
+        "years_held": 30,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "229187.74",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "gross_gain": "194012",
+        "years_held": 30,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "194012",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.000",
+        "social_contributions": "0.00000",
+        "surtax": "0",
+        "income_tax_base": "0",
+        "social_base": "0.00",
+        "total": "0.00000"
+      }
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "gross_gain": "352299.78",
+        "years_held": 30,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "352299.78",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "gross_gain": "59541.92",
+        "years_held": 30,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "59541.92",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "gross_gain": "282418.81",
+        "years_held": 44,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "282418.81",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "gross_gain": "60564.77",
+        "years_held": 44,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "60564.77",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "gross_gain": "201950.95",
+        "years_held": 44,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "201950.95",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.00000",
+        "social_contributions": "0.0000000",
+        "surtax": "0",
+        "income_tax_base": "0.00",
+        "social_base": "0.0000",
+        "total": "0.0000000"
+      }
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "gross_gain": "88247.7",
+        "years_held": 44,
+        "parameters": {
+          "rental_income_social_rate": "0.163",
+          "micro_foncier_allowance": "0.28",
+          "micro_foncier_ceiling": "14200",
+          "micro_bic_allowance": "0.47",
+          "micro_bic_ceiling": "18300",
+          "rental_deficit_income_cap": "9400",
+          "rental_deficit_carry_years": 4,
+          "furnished_deficit_carry_years": 3,
+          "foncier_flat_management_fee": "23",
+          "lmp_revenue_threshold": "21500",
+          "year": 2030,
+          "furnished_social_rate": "0.181",
+          "depreciation": {
+            "max_rate": "0",
+            "household_cap": "0",
+            "is_carry_allowed": true,
+            "stock_last_year": 0,
+            "cap_includes_furniture": false
+          },
+          "property_gain": {
+            "income_tax_rate": "0.185",
+            "social_rate": "0.167",
+            "flat_purchase_costs": "0.071",
+            "flat_works": "0.143"
+          },
+          "energy_class": {
+            "g_ban": 2027,
+            "f_ban": 2031,
+            "e_ban": 2036,
+            "fg_rent_freeze": 2025
+          }
+        }
+      },
+      "expected": {
+        "gain": "88247.7",
+        "income_tax_allowance": "1",
+        "social_allowance": "1.00",
+        "income_tax": "0.0000",
+        "social_contributions": "0.000000",
+        "surtax": "0",
+        "income_tax_base": "0.0",
+        "social_base": "0.000",
+        "total": "0.000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM holdings WHERE account_id = $1) AS \"has_holdings!\",\n                  EXISTS (SELECT 1 FROM manual_balances WHERE account_id = $1) AS \"has_balances!\",\n                  EXISTS (SELECT 1 FROM snapshots WHERE account_id = $1)\n                  OR EXISTS (SELECT 1 FROM contributions WHERE account_id = $1)\n                      AS \"has_history!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "has_holdings!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "has_balances!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "has_history!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "0733bac44c848328f9f45189d960d56672d27d74cf70bb82e520bc3506e5a63f"
+}

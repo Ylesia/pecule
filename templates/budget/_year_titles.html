@@ -1,0 +1,8 @@
+{# Titles of the columns, the same for the summary and the categories. #}
+<tr>
+  <th scope="col" class="sticky-column">€</th>
+  {% for month in months %}<th scope="col"{% if is_current(month) %} class="current-column"{% endif %}><a href="/budget/month/{{ page.month_code(*month) }}">{{ page.short_month(month) }}</a></th>
+  {% endfor %}
+  <th scope="col" class="total-column">{{ page.t("budget.year.total") }}</th>
+  <th scope="col" class="average-column">{{ page.t("budget.year.average") }}</th>
+</tr>

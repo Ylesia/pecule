@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.t("budget.subscription.track_title") }} · {{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+{% let reminder_help = "" %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="narrow-page">
+<h1 class="page-title">{{ page.t("budget.subscription.track_title") }}</h1>
+<form method="post" class="panel stacked-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {% call budget::filter_field(filter) %}{% endcall %}
+  <div class="recurring-summary">
+    <strong>{{ recurring.category_name }}</strong> · {{ page.member(recurring.member_name) }} · <span class="text-nowrap">{{ page.money(recurring.amount) }}</span> {{ page.period(recurring.frequency) }}{{ page.with("budget.subscription.since", "month", page.month_year(recurring.start_month)) }}{% if let Some(end) = recurring.end_month %}{{ page.with("budget.subscription.until", "month", page.month_year(*end)) }}{% endif %}
+    <div class="muted-text">{{ page.t("budget.subscription.track_help") }}</div>
+  </div>
+  {% call fields::field("name", page.t("budget.field.name"), "", form.error("name")) %}
+  <input type="text" name="name" id="name" class="form-control" maxlength="80" autocomplete="off" required value="{{ form.value("name") }}">
+  {% endcall %}
+  <div class="two-fields">
+    {% call fields::field("day_of_month", page.t("budget.field.day_of_month"), page.t("budget.field.day_of_month_help"), form.error("day_of_month")) %}
+    <input type="number" name="day_of_month" id="day_of_month" class="form-control" inputmode="numeric" min="1" max="31" required value="{{ form.value("day_of_month") }}">
+    {% endcall %}
+    {% include "budget/_subscription_deadline.html" %}
+  </div>
+  {% include "budget/_subscription_details.html" %}
+  <div class="form-actions">
+    <button type="submit" class="button button-primary">{{ page.t("budget.action.save") }}</button>
+    <a href="{{ filter.address("") }}" class="button">{{ page.t("budget.action.back") }}</a>
+  </div>
+</form>
+</div>
+{% endblock %}

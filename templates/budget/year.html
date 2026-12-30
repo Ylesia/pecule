@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.with("budget.year.title", "year", year.to_string()) }} · {{ page.t("module.budget") }}{% endblock %}
+{% macro summary_cell(page, row, cell, is_exact) %}
+{% if cell.is_empty %}{% elif row.is_rate %}{% call budget::rate(page, cell.value) %}{% endcall %}{% elif let Some(value) = cell.value %}{% if is_exact %}{{ page.number(*value) }}{% else %}{{ page.short_number(*value) }}{% endif %}{% endif %}
+{% endmacro %}
+{% macro exact_title(page, value) %}{% let exact = page.exact_amount(value) %}{% if !exact.is_empty() %} title="{{ exact }}"{% endif %}{% endmacro %}
+{% block content %}
+{% let tab = Tab::Year %}
+<div class="budget-head">
+  {% include "budget/_head.html" %}
+  <nav class="period-choice" aria-label="{{ page.t("budget.year.change") }}">
+    <a class="icon-button" href="/budget/year/{{ year - 1 }}" title="{{ page.t("budget.year.previous") }}" aria-label="{{ page.t("budget.year.previous") }}">{{ page.icon("back") }}</a>
+    <h1 class="period-title">{{ page.with("budget.year.title", "year", year.to_string()) }}</h1>
+    <a class="icon-button" href="/budget/year/{{ year + 1 }}" title="{{ page.t("budget.year.next") }}" aria-label="{{ page.t("budget.year.next") }}">{{ page.icon("next") }}</a>
+  </nav>
+</div>
+
+{# Two tables with the same column widths, set in app.css. "tabindex": the arrow keys scroll the
+   frame without a mouse. #}
+<details class="panel year-summary">
+  <summary><h2 class="section-title">{{ page.t("budget.year.summary") }}</h2> <span class="muted-text">{{ page.t("budget.year.summary_help") }}</span> {{ page.icon("chevron") }}</summary>
+  <div class="year-frame" data-scroll-together tabindex="0" role="region" aria-label="{{ page.with("budget.year.summary_label", "year", year.to_string()) }}">
+    <table class="year-grid">
+      <thead>{% include "budget/_year_titles.html" %}</thead>
+      <tbody>
+        {% for row in summary %}
+        <tr{% if row.is_bold %} class="strong-row"{% endif %}>
+          <th scope="row" class="sticky-column">{{ page.t(row.name_key) }}</th>
+          {% for cell in row.cells %}<td{% if !row.is_rate %}{% call exact_title(page, cell.value) %}{% endcall %}{% endif %}>{% call summary_cell(page, row, cell, false) %}{% endcall %}</td>
+          {% endfor %}
+          <td class="total-column">{% call summary_cell(page, row, row.total, true) %}{% endcall %}</td>
+          <td class="average-column"{% call exact_title(page, row.average) %}{% endcall %}>{% if let Some(value) = row.average %}{{ page.short_number(*value) }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+
+{% if !sections.is_empty() %}
+<div class="year-frame" data-scroll-together tabindex="0" role="region" aria-label="{{ page.with("budget.year.categories_label", "year", year.to_string()) }}">
+  <table class="year-grid">
+    <thead>{% include "budget/_year_titles.html" %}</thead>
+    {% for section in sections %}
+    <tbody class="tone-part-{{ self::section_color(section.section) }}">
+      {% if !loop.first %}<tr class="section-gap" aria-hidden="true"><td colspan="15"></td></tr>{% endif %}
+      <tr class="section-row">
+        <th scope="rowgroup" class="sticky-column">{{ page.t(self::section_key(section.section)) }}</th>
+        <td colspan="12"></td>
+        <td class="total-column"></td>
+        <td class="average-column"></td>
+      </tr>
+    </tbody>
+    {% for part in section.groups %}
+    <tbody class="tone-part-{{ colors.of(part.group.id) }}">
+      {% let sign = self::sign(part.is_mixed) %}
+      <tr class="group-row">
+        <th scope="row" class="sticky-column"><span class="swatch part-{{ colors.of(part.group.id) }}" aria-hidden="true"></span> {{ part.total.label }}{% if part.is_mixed %} <abbr title="{{ page.t("budget.year.mixed_title") }}" class="mixed-mark">±</abbr>{% endif %}</th>
+        {% for value in part.total.cells %}<td{% call exact_title(page, value) %}{% endcall %}>{% if let Some(value) = value %}{{ sign }}{{ page.short_number(*value) }}{% else %}–{% endif %}</td>
+        {% endfor %}
+        <td class="total-column">{% if let Some(value) = part.total.total %}{{ sign }}{{ page.number(*value) }}{% else %}–{% endif %}</td>
+        <td class="average-column"{% call exact_title(page, part.total.average) %}{% endcall %}>{% if let Some(value) = part.total.average %}{{ sign }}{{ page.short_number(*value) }}{% else %}–{% endif %}</td>
+      </tr>
+      {% for row in part.categories %}
+      <tr class="category-row">
+        <th scope="row" class="sticky-column">{{ row.label }}</th>
+        {% for value in row.cells %}<td{% call exact_title(page, value) %}{% endcall %}>{% if let Some(value) = value %}{{ page.short_number(*value) }}{% else %}<span class="empty-cell">–</span>{% endif %}</td>
+        {% endfor %}
+        <td class="total-column">{% if let Some(value) = row.total %}{{ page.number(*value) }}{% else %}–{% endif %}</td>
+        <td class="average-column"{% call exact_title(page, row.average) %}{% endcall %}>{% if let Some(value) = row.average %}{{ page.short_number(*value) }}{% else %}–{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+<p class="muted-text mt-3 mb-0">
+  {{ page.t("budget.year.help") }}
+  {% if month_count > 0 %}{{ page.count("budget.year.average_help", month_count) }}{% else %}{{ page.t("budget.year.average_help_none") }}{% endif %}
+  {% for section in sections %}{% for part in section.groups %}{% if part.is_mixed %}<br>{{ page.with("budget.year.mixed_help", "group", part.group.name) }}{% endif %}{% endfor %}{% endfor %}
+  {{ page.t("budget.year.rate_help") }}
+</p>
+{% endblock %}

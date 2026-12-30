@@ -1,0 +1,114 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.name, d.date AS \"date: SqlDate\", d.price, d.currency, d.quantity,\n                  d.value_eur, d.source AS \"source: PriceSource\"\n           FROM daily_prices d JOIN assets s ON s.id = d.asset_id\n           WHERE $1::bigint IS NULL OR s.id = $1\n           ORDER BY d.date DESC, s.name, s.id LIMIT $2 OFFSET $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "price",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "price"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "currency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "quantity",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "quantity"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "value_eur",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "value_eur"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "source: PriceSource",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "source"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "25d32c032e6864b1bfe85f65c46c51193fc4d0c78393505c3337749da1baa086"
+}

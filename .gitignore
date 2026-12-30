@@ -1,0 +1,10 @@
+/target
+.env
+.env.*
+!.env.example
+/data
+# Backups and exports of the household: never in the repository.
+*.dump
+/pecule-export-*
+
+/.cache

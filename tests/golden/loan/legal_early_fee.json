@@ -1,0 +1,1351 @@
+{
+  "function": "loan::legal_early_fee",
+  "reference": "credit.calculs.indemnite_legale",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": "181.25"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": "181.25"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": "312.50"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": "312.50"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": "312.50"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": "312.50"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": "2430.00"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": true,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": "0.00"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": "104.40"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": "60.00"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": "180.00"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": "41.17"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": "1080.00"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        },
+        "is_mortgage": false,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": "0"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "mortgage_early_fee_months",
+            "mortgage_early_fee_rate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "consumer_early_fee_threshold",
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": true,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "mortgage_early_fee_months"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "8700",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "8700.01",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 30,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 12,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "900"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "41.17"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "15000",
+        "owed": "20000",
+        "rate": "0.05",
+        "months_left": 13,
+        "saved_interest": "-3"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "90000",
+        "owed": "90000",
+        "rate": "0.11",
+        "months_left": 200,
+        "saved_interest": "9000"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        },
+        "is_mortgage": false,
+        "repaid": "0.01",
+        "owed": "5",
+        "rate": "0",
+        "months_left": 2,
+        "saved_interest": "0"
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "consumer_early_fee_rate",
+            "consumer_early_fee_rate_short"
+          ]
+        }
+      }
+    }
+  ]
+}

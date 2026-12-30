@@ -1,0 +1,97 @@
+{
+  "function": "rental::monthly_cash_flow_before_tax",
+  "reference": "locatif.calculs.cash_flow_mensuel_avant",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "collected": "16290.18",
+        "costs": "1259.82",
+        "monthly_payment": "631.13",
+        "monthly_insurance": "46.44"
+      },
+      "expected": "574.96"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "collected": "19135.89",
+        "costs": "3242.9",
+        "monthly_payment": "475.63",
+        "monthly_insurance": "38.57"
+      },
+      "expected": "810.2158333333333333333333333"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "collected": "11491.8",
+        "costs": "5564.22",
+        "monthly_payment": "471.05",
+        "monthly_insurance": "40.14"
+      },
+      "expected": "-17.225"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "collected": "19477.52",
+        "costs": "1711.11",
+        "monthly_payment": "158.98",
+        "monthly_insurance": "12.94"
+      },
+      "expected": "1308.614166666666666666666667"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "collected": "10262.91",
+        "costs": "7901.04",
+        "monthly_payment": "50.91",
+        "monthly_insurance": "33.02"
+      },
+      "expected": "112.8925"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "collected": "7944.23",
+        "costs": "4645.39",
+        "monthly_payment": "980.05",
+        "monthly_insurance": "27.91"
+      },
+      "expected": "-733.0566666666666666666666667"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "collected": "1581.32",
+        "costs": "3904.84",
+        "monthly_payment": "155.19",
+        "monthly_insurance": "50.43"
+      },
+      "expected": "-399.2466666666666666666666667"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "collected": "16055.72",
+        "costs": "1518.15",
+        "monthly_payment": "1420.39",
+        "monthly_insurance": "45.82"
+      },
+      "expected": "-254.7458333333333333333333333"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "collected": "7980.72",
+        "costs": "128.7",
+        "monthly_payment": "1427.55",
+        "monthly_insurance": "12.25"
+      },
+      "expected": "-785.465"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("scenario.compare.short_title") }} · {{ page.t(module.name_key()) }}{% endblock %}
+{% block content %}
+<div class="simulator-head">
+  <h1 class="page-title">{{ title }}</h1>
+  <a href="{{ module.path() }}/scenarios" class="button">{{ page.t("scenario.saved_ones") }}</a>
+</div>
+<div class="alert alert-warning" role="alert">{{ reason }} <a href="{{ module.path() }}/scenarios">{{ page.t("scenario.back_to_list") }}</a></div>
+{% endblock %}

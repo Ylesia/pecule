@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET username = $2, is_admin = $3, is_active = $4,\n             password_hash = COALESCE($5, password_hash),\n             session_version = session_version + CASE WHEN $5::text IS NULL THEN 0 ELSE 1 END\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Bool",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e703246c632ba506ac55b2971dada725dcb095a74e80e85812773af208157ef9"
+}

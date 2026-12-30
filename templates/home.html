@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("home.title") }}{% endblock %}
+{% block content %}
+<h1 class="page-title">{{ hello }}</h1>
+<p class="small text-body-secondary mb-4">{{ today }}</p>
+<div class="home-tiles">
+  {% for tile in tiles %}{% let module = &tile.module %}
+  {% if page.is_enabled(module) %}
+  <a href="{{ module.path() }}" class="tile">
+    <img src="{{ page.asset(module.icon()) }}" alt="" width="96" height="96">
+    <span class="tile-text">
+      <span class="tile-name">{{ page.t(module.name_key()) }}</span>
+      {% if !tile.figure.is_empty() %}<span class="tile-figure">{{ tile.figure }}</span>{% endif %}
+      {% for detail in tile.details %}<span class="tile-detail">{{ detail }}</span>{% endfor %}
+    </span>
+  </a>
+  {% else %}
+  <div class="tile is-disabled">
+    <img src="{{ page.asset(module.icon()) }}" alt="" width="96" height="96">
+    <span class="tile-text">
+      <span class="tile-name">{{ page.t(module.name_key()) }}</span>
+      <span class="tile-detail">{{ page.t("module.disabled") }}</span>
+    </span>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

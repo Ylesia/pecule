@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% block title %}{% if let Some(name) = &name %}{{ name }}{% else %}{{ page.t("wealth.action.add") }}{% endif %} · {{ page.subject_name(subject) }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="{{ list_address }}">{{ page.icon("back") }} {{ page.subject_name(subject) }}</a>
+<h1 class="page-title">{% if let Some(name) = &name %}{{ name }}{% else %}{{ page.t("wealth.action.add") }}{% endif %}</h1>
+<form method="post" class="stacked-form"{% if has_file %} enctype="multipart/form-data"{% endif %} novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {% for section in sections.iter() %}
+  <section class="panel stacked-form">
+    {% if !section.title.is_empty() %}<h2 class="section-title">{{ section.title }}</h2>{% endif %}
+    {% if !section.text.is_empty() %}<p class="muted-text mb-0">{{ section.text }}</p>{% endif %}
+    {% let inputs = section.inputs.as_slice() %}
+    {% include "admin/_inputs.html" %}
+  </section>
+  {% endfor %}
+  <div class="form-actions">
+    <button type="submit" class="button button-primary">{{ page.t("wealth.action.save") }}</button>
+    <a href="{{ list_address }}" class="button">{{ page.t("wealth.action.cancel") }}</a>
+  </div>
+</form>
+{% if let Some(address) = &delete_address %}
+<div class="form-actions"><a href="{{ address }}" class="button down-text">{{ page.icon("delete") }} {{ page.t("wealth.action.delete") }}</a></div>
+{% endif %}
+</div>
+{% endblock %}

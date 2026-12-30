@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ page.subject_name("export") }} · {{ page.t("admin.title") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="/admin">{{ page.icon("back") }} {{ page.t("admin.title") }}</a>
+<h1 class="page-title">{{ page.subject_name("export") }}</h1>
+<div class="alert alert-warning">
+  <strong>{{ page.t("export.warning") }}</strong> {{ page.t("export.warning_help") }}
+</div>
+<form method="post" action="/export" class="panel stacked-form">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <p class="mb-0">{{ page.with("export.archive", "file", archive) }}</p>
+  <ul class="mb-0">
+    <li><code>{{ json }}</code>{{ page.t("export.json") }}</li>
+    <li>{{ page.t("export.sheets") }}
+      <ul>{% for sheet in sheets.iter() %}<li><code>{{ sheet }}</code></li>{% endfor %}</ul>
+    </li>
+    <li><code>{{ read_me }}</code></li>
+  </ul>
+  <p class="muted-text mb-0">{{ page.t("export.left_out") }}</p>
+  <div class="form-actions"><button type="submit" class="button button-primary">{{ page.t("export.download") }}</button></div>
+</form>
+</div>
+{% endblock %}

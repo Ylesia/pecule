@@ -1,0 +1,327 @@
+{
+  "function": "budget::is_deadline_near",
+  "reference": "budget.calculs.date_limite_proche",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "deadline": null,
+        "today": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "deadline": null,
+        "today": "2026-01-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "deadline": null,
+        "today": "2026-02-28"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "deadline": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "deadline": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "deadline": null,
+        "today": "2028-02-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "deadline": null,
+        "today": "2028-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "deadline": null,
+        "today": "2030-12-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "deadline": null,
+        "today": "2026-12-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "deadline": null,
+        "today": "2026-12-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-01-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-02-28"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2028-02-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2028-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2030-12-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-12-15"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "deadline": "2027-01-14",
+        "today": "2026-12-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-01-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-02-28"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2028-02-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2028-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2030-12-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-12-15"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "deadline": "2026-12-29",
+        "today": "2026-12-14"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-01-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-01-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-02-28"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2028-02-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2028-03-01"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2030-12-31"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-12-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "deadline": "2028-02-29",
+        "today": "2026-12-14"
+      },
+      "expected": false
+    }
+  ]
+}

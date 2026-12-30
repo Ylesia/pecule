@@ -1,0 +1,78 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, c.name AS category_name, e.amount, e.note, m.name AS \"member_name?\"\n           FROM budget_entries e\n           JOIN categories c ON c.id = e.category_id\n           JOIN members m ON m.id = e.member_id\n           WHERE e.month = $1 AND e.status = 'actual' AND e.recurring_entry_id IS NULL\n             AND e.category_id = $2\n             AND NOT EXISTS (SELECT 1 FROM budget_entries x\n                             WHERE x.recurring_entry_id = $3 AND x.month = $1)\n           ORDER BY e.id FOR UPDATE OF e",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "category_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "c2a8b5ae50c7f018d7ce47fde6cdd66d41338a8aeb5b24c5c18b4f6e4a593dbc"
+}

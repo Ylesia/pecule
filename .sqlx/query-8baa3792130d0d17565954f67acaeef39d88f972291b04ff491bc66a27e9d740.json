@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT year, is_estimate FROM tax_parameters WHERE key = $1 ORDER BY year DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "year",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "tax_parameters",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "is_estimate",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "tax_parameters",
+            "name": "is_estimate"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "8baa3792130d0d17565954f67acaeef39d88f972291b04ff491bc66a27e9d740"
+}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.with("budget.subscription.delete_label", "name", subscription.name) }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="narrow-page">
+  <form method="post" class="panel stacked-form">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call budget::filter_field(filter) %}{% endcall %}
+    <h1 class="page-title">{{ page.with("budget.subscription.ask_delete", "name", subscription.name) }}</h1>
+    <p class="mb-0">{{ page.t("budget.subscription.rather_cancel") }} <a href="{{ filter.item(subscription.id, "/cancel") }}">{{ page.t("budget.subscription.cancel") }}</a>{{ page.t("budget.subscription.rather_cancel_why") }}</p>
+    <div class="field">
+      <button type="submit" name="choice" value="tracking" class="button">{{ page.t("budget.subscription.stop_tracking") }}</button>
+      <div class="muted-text">{{ page.t("budget.subscription.stop_tracking_help") }}</div>
+    </div>
+    <div class="field">
+      <button type="submit" name="choice" value="recurring" class="button danger-button">{{ page.t("budget.subscription.delete_all") }}</button>
+      <div class="muted-text">{{ page.t("budget.subscription.delete_all_help") }}</div>
+    </div>
+    <a href="{{ filter.address("") }}" class="button">{{ page.t("budget.action.back") }}</a>
+  </form>
+</div>
+{% endblock %}

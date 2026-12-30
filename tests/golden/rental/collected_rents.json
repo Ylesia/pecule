@@ -1,0 +1,103 @@
+{
+  "function": "rental::collected_rents",
+  "reference": "locatif.calculs.loyers_encaisses",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "monthly_rent": "1799.15",
+        "vacancy_months": "1.75"
+      },
+      "expected": "18441.2875"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "monthly_rent": "1218.91",
+        "vacancy_months": "1.75"
+      },
+      "expected": "12493.8275"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "monthly_rent": "1994.94",
+        "vacancy_months": "3"
+      },
+      "expected": "17954.46"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "monthly_rent": "2077.99",
+        "vacancy_months": "1.75"
+      },
+      "expected": "21299.3975"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "monthly_rent": "1562.35",
+        "vacancy_months": "0"
+      },
+      "expected": "18748.20"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "monthly_rent": "562.77",
+        "vacancy_months": "1.5"
+      },
+      "expected": "5909.085"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "monthly_rent": "808.68",
+        "vacancy_months": "2.5"
+      },
+      "expected": "7682.460"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "monthly_rent": "1847.5",
+        "vacancy_months": "1.75"
+      },
+      "expected": "18936.875"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "monthly_rent": "1905.26",
+        "vacancy_months": "1.25"
+      },
+      "expected": "20481.5450"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "monthly_rent": "925.44",
+        "vacancy_months": "4"
+      },
+      "expected": "7403.52"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "monthly_rent": "579.91",
+        "vacancy_months": "0.75"
+      },
+      "expected": "6523.9875"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "monthly_rent": "1379.9",
+        "vacancy_months": "1.25"
+      },
+      "expected": "14833.925"
+    }
+  ]
+}

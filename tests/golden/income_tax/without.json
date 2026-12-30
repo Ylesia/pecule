@@ -1,0 +1,970 @@
+{
+  "function": "income_tax::without",
+  "reference": "impots.calculs._sans",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "home_help",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "0",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "childcare",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "donations",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "0",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "aid_donations",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "0",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "union_dues",
+        "filer": 0
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "0",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "union_dues",
+        "filer": 1
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "0",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "per",
+        "filer": 0
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "0",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "per",
+        "filer": 1
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "0",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "adult_child_support",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "0",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "other_deductions",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "0",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "other_reduction",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "0",
+        "other_reduction_is_capped": true,
+        "other_credit": "510",
+        "other_credit_is_capped": false
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "benefits": {
+          "home_help_expenses": "9000",
+          "home_help_subsidies": "300",
+          "home_help_first_year": false,
+          "people_over_65": 1,
+          "childcare": [
+            {
+              "expenses": "3000",
+              "subsidies": "0"
+            },
+            {
+              "expenses": "3600",
+              "subsidies": "100"
+            }
+          ],
+          "donations": "410",
+          "aid_donations": "230",
+          "filers": [
+            {
+              "union_dues": "120",
+              "per": "1900",
+              "per_cap": null
+            },
+            {
+              "union_dues": "95",
+              "per": "2700",
+              "per_cap": "2000"
+            }
+          ],
+          "per_shared_cap": true,
+          "adult_child_support": "3100",
+          "other_deductions": "77",
+          "other_reduction": "640",
+          "other_reduction_is_capped": true,
+          "other_credit": "510",
+          "other_credit_is_capped": false
+        },
+        "kind": "other_credit",
+        "filer": null
+      },
+      "expected": {
+        "home_help_expenses": "9000",
+        "home_help_subsidies": "300",
+        "home_help_first_year": false,
+        "people_over_65": 1,
+        "childcare": [
+          {
+            "expenses": "3000",
+            "subsidies": "0"
+          },
+          {
+            "expenses": "3600",
+            "subsidies": "100"
+          }
+        ],
+        "donations": "410",
+        "aid_donations": "230",
+        "filers": [
+          {
+            "union_dues": "120",
+            "per": "1900",
+            "per_cap": null
+          },
+          {
+            "union_dues": "95",
+            "per": "2700",
+            "per_cap": "2000"
+          }
+        ],
+        "per_shared_cap": true,
+        "adult_child_support": "3100",
+        "other_deductions": "77",
+        "other_reduction": "640",
+        "other_reduction_is_capped": true,
+        "other_credit": "0",
+        "other_credit_is_capped": false
+      }
+    }
+  ]
+}

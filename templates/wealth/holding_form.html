@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{% if id.is_some() %}{{ page.t("wealth.holding.edit") }}{% else %}{{ page.t("wealth.holding.new") }}{% endif %} · {{ page.t("module.wealth") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  {% call wealth::back(page, page.account_address(account.id), account.name) %}{% endcall %}
+  <h1 class="page-title">{% if id.is_some() %}{{ page.t("wealth.holding.edit") }}{% else %}{{ page.t("wealth.holding.new") }}{% endif %}</h1>
+  <form method="post" class="panel stacked-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call fields::field("asset", page.t("wealth.asset.one"), "", form.error("asset")) %}
+    <select name="asset" id="asset" class="form-select form-select-lg" required>
+      <option value="">{{ page.t("wealth.field.choose") }}</option>
+      {% for asset in assets.iter() %}<option value="{{ asset.id }}"{% if form.has("asset", asset.id.to_string()) %} selected{% endif %}>{{ asset.name }}</option>{% endfor %}
+    </select>
+    {% endcall %}
+    {% call fields::field("quantity", page.t("wealth.field.quantity"), "", form.error("quantity")) %}
+    <input type="text" name="quantity" id="quantity" class="form-control form-control-lg text-end" inputmode="decimal" autocomplete="off" placeholder="0" required autofocus value="{{ form.value("quantity") }}">
+    {% endcall %}
+    {% call fields::field("average_cost", page.t("wealth.field.average_cost"), page.t("wealth.field.average_cost_help"), form.error("average_cost")) %}
+    <input type="text" name="average_cost" id="average_cost" class="form-control form-control-lg text-end" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("wealth.field.amount_placeholder") }}" required aria-describedby="average_cost_help" value="{{ form.value("average_cost") }}">
+    {% endcall %}
+    <div class="form-actions">
+      <button type="submit" class="button button-primary">{{ page.t("wealth.action.save") }}</button>
+      {% if page.is_admin() %}<a href="/admin/assets/new" class="button">{{ page.t("wealth.asset.new_in_admin") }}</a>{% endif %}
+    </div>
+  </form>
+  {% if let Some(id) = id %}
+  <div class="form-actions"><a href="/wealth/holdings/{{ id }}/delete" class="button down-text">{{ page.icon("delete") }} {{ page.t("wealth.action.delete") }}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT MIN(date) FILTER (WHERE kind = 'opening_amount') AS \"opening: SqlDate\",\n                  MIN(date) AS \"first: SqlDate\"\n           FROM contributions WHERE account_id = $1 AND id IS DISTINCT FROM $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "opening: SqlDate",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "first: SqlDate",
+        "type_info": "Date",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "1340d9e0507e4a5e1f67b0feb5d9343665e69962bf6a046f012f108dbd122dce"
+}

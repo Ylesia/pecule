@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE recurring_entries SET category_id = $2, amount = $3, member_id = $4, note = $5,\n             frequency = $6, start_month = $7, end_month = $8, is_active = $9\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Numeric",
+        "Int8",
+        "Text",
+        "Text",
+        "Date",
+        "Date",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4e78e788dbc61dccacd00041857d4356e2072cef97fc59778b8b5aabf378f917"
+}

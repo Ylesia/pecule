@@ -1,0 +1,41 @@
+{# A table on a computer, a list on a phone. The whole line opens the asset; the buttons stay
+   above that link. #}
+<ul id="holdings" class="rows holdings"{% if is_part %} hx-swap-oob="true"{% endif %}>
+  {% if !view.valued.holdings().is_empty() %}
+  <li class="table-head" aria-hidden="true"><span>{{ page.t("wealth.asset.one") }}</span><span>{{ page.t("wealth.holding.quantity_price") }}</span><span>{{ page.t("wealth.average_cost") }}</span><span>{{ page.t("wealth.value") }}</span><span>{{ page.t("wealth.unrealised_gain") }}</span><span>{{ page.t("wealth.holding.actions") }}</span></li>
+  {% endif %}
+  {% for held in view.valued.holdings().iter() %}{% let asset = &held.asset %}{% let currency = asset.currency.as_str() %}
+  <li class="table-row">
+    <div class="name-cell">
+      {{ page.item_icon(asset.icon, asset.name, 38) }}
+      <div class="row-name">
+        <a class="row-link" href="/wealth/assets/{{ asset.id }}?period={{ view.curve.period.code() }}">{{ asset.name }}</a>
+        <div class="muted-text">
+          {% if let Some(time) = asset.last_price_at %}{{ page.price_origin(asset) }}, <span title="{{ page.with("wealth.price.of", "date", page.date_time(time)) }}">{{ page.price_age(time) }}</span>
+          {% if page.has_stale_price(asset) %}<span class="edit-text">{{ page.t("wealth.price.stale") }}</span>{% endif %}
+          {% else if asset.last_price.is_none() %}<span class="text-danger">{{ page.t("wealth.price.missing") }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="cost-cell">
+      <span>{{ page.quantity(held.holding.quantity) }} × {% if let Some(price) = asset.last_price %}{{ page.price(price) }} {{ currency }}{% else %}?{% endif %}</span>
+      <span><span class="phone-word">· {{ page.t("wealth.average_cost") }} </span>{{ page.exact_price(held.holding.average_cost) }} {{ currency }}</span>
+    </div>
+    <div class="value-cell">
+      <div class="amount">{% if let Some(value) = held.value %}{{ page.money_in(value, currency) }}{% else %}–{% endif %}</div>
+      {% if let Some(value) = held.value_eur %}<div class="muted-text">≈ {{ page.money(value) }}</div>{% endif %}
+      {% if let Some(change) = held.change %}<div class="small-text"><span class="{{ page.change_class(change.amount) }}">{% if change.percentage.is_some() %}<span class="text-nowrap">{{ page.signed_percentage(change.percentage) }}</span>{% endif %}</span> <span class="muted-text">{{ page.t("wealth.price.lower") }} {% if change.is_fallback %}{{ page.with("wealth.since_date", "date", page.date(change.reference_date)) }}{% else %}{{ page.over_period(view.curve.period) }}{% endif %}</span></div>{% endif %}
+    </div>
+    <div class="gain-cell">
+      {% if let Some(gain) = held.gain %}<span class="phone-word muted-text">{{ page.t("wealth.gain") }} </span>{% call wealth::gain_text(page, gain, currency) %}{% endcall %}{% endif %}
+      {% if let Some(gain) = held.gain_eur %}<div class="muted-text">≈ {{ page.signed_money(gain.amount) }} <span class="text-nowrap">{{ page.t("wealth.gain_at_rate_of_day") }}</span></div>{% endif %}
+    </div>
+    <div class="icon-buttons">
+      <a href="/wealth/assets/{{ asset.id }}/price?account={{ account.id }}" class="icon-button info-button" title="{{ page.t("wealth.price.update") }}" aria-label="{{ page.with("wealth.price.update_label", "name", asset.name) }}">{{ page.icon("refresh") }}</a>
+      <a href="/wealth/holdings/{{ held.holding.id }}/edit" class="icon-button" title="{{ page.t("wealth.holding.edit") }}" aria-label="{{ page.with("wealth.holding.edit_label", "name", asset.name) }}">{{ page.icon("edit") }}</a>
+    </div>
+  </li>
+  {% else %}
+  <li class="empty-row">{{ page.t("wealth.holding.none") }}</li>
+  {% endfor %}
+</ul>

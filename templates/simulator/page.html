@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "simulator/_macros.html" as sim %}
+{# Form on the left, results on the right from 1100 px on. Below, the form first and a link to
+   the results: it stays in the column of the form, so it goes away once they are reached. #}
+{% block content %}
+{% block head %}{% endblock %}
+<div class="simulator{% block width %}{% endblock %}">
+  <div class="form-column">
+    {% block form %}{% endblock %}
+    <a class="button see-results" href="#results">{{ page.t("simulator.see_results") }} {{ page.icon("chevron") }}</a>
+  </div>
+  <div class="results-column">
+    <p id="calculating" class="htmx-indicator muted-text">{{ page.t("simulator.calculating") }}</p>
+    <div id="results" aria-live="polite">{% block results %}{% endblock %}</div>
+  </div>
+</div>
+{% endblock %}

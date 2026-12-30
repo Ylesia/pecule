@@ -1,0 +1,95 @@
+{# Results of the loan simulator. Nothing is saved here. #}
+{% import "simulator/_macros.html" as sim %}
+{% import "loan/_macros.html" as loan %}
+{% import "_info.html" as info %}
+{% match &results %}
+{% when Results::Wrong(mistakes) %}
+{% call sim::mistakes(page, page.t("loan.result.fix"), mistakes) %}{% endcall %}
+<p class="muted-text">{{ page.t("loan.result.disclaimer") }}</p>
+{% when Results::Done(r) %}
+{# What to know before reading the figures: never in a folded section. #}
+{% if r.loan.ends_early() %}
+<div class="alert alert-info" role="alert" id="ends-early">{{ page.ends_early(r.loan) }}</div>
+{% else if r.loan.has_odd_last_payment() %}
+<div class="alert alert-warning" role="alert" id="odd-last-payment">{{ page.with("loan.result.odd_last_payment", "amount", page.money(r.last_payment)) }}</div>
+{% endif %}
+{% if !r.no_prepayment.is_empty() %}<div class="alert alert-info" role="status" id="no-prepayment"><strong>{{ page.t("loan.result.prepayment_notice") }}</strong> {{ r.no_prepayment }}</div>{% endif %}
+{% if !r.no_debt_ratio.is_empty() %}<div class="alert alert-info" role="status" id="no-debt-ratio"><strong>{{ page.t("loan.result.debt_ratio_notice") }}</strong> {{ r.no_debt_ratio }}</div>{% endif %}
+{% if let Some(messages) = &r.section_mistakes %}<script type="application/json" id="field-mistakes">{{ messages }}</script>{% endif %}
+{% if let Some(duration) = &r.exceeded_duration %}<div class="alert alert-warning" role="alert" id="too-long">{{ page.with("loan.result.too_long", "duration", duration) }}</div>{% endif %}
+
+<section class="simulator-figure">
+  <p class="muted-text" id="result-label">{{ r.result_label }}</p>
+  <p class="main-figure" id="result">{{ r.result }}</p>
+  <p id="result-details">{{ r.details }}</p>
+  <p class="muted-text">{{ page.t("loan.result.disclaimer") }}</p>
+  <dl class="figures">
+    <div>
+      <dt>{% if r.is_current %}{{ page.t("loan.result.remaining_cost") }}{% else %}{{ page.t("loan.result.total_cost") }}{% endif %}</dt>
+      <dd id="total-cost">{{ page.money(r.loan.total_cost()) }}</dd>
+      <dd class="muted-text">{{ page.t("loan.result.without_principal") }}</dd>
+    </div>
+    {% if !r.is_current %}
+    <div>
+      <dt>{{ page.t("loan.result.apr") }} {% call info::info(page, "apr", page.t("loan.result.about_apr"), page.t("loan.result.apr_info")) %}{% endcall %}</dt>
+      <dd id="apr">{{ page.loan_apr(r.loan) }}</dd>
+      <dd class="muted-text">{% if r.insurance_outside_apr %}{{ page.t("loan.result.apr_without_insurance") }}{% else %}{{ page.t("loan.result.apr_all_included") }}{% endif %}</dd>
+    </div>
+    {% endif %}
+    {% if let Some(ratio) = &r.debt_ratio %}
+    {# A benchmark: neither an agreement nor a refusal. #}
+    <div>
+      <dt>{{ page.t("loan.result.debt_ratio") }}</dt>
+      <dd id="debt-ratio">{{ page.share(ratio.ratio) }}</dd>
+      {% if let Some(benchmark) = &ratio.benchmark %}
+      <dd class="{% if ratio.is_above_benchmark() %}edit-text{% else %}muted-text{% endif %}" id="benchmark">{% if ratio.is_above_benchmark() %}{{ page.with("loan.result.above_benchmark", "benchmark", page.rate(benchmark.ratio_max)) }}{% else %}{{ page.with("loan.result.within_benchmark", "benchmark", page.rate(benchmark.ratio_max)) }}{% endif %}</dd>
+      {% else %}
+      <dd class="muted-text" id="benchmark">{{ page.t("loan.result.no_benchmark") }}</dd>
+      {% endif %}
+    </div>
+    {% endif %}
+  </dl>
+</section>
+
+{% if let Some(prepayment) = &r.prepayment %}{% call loan::prepayment(page, prepayment) %}{% endcall %}{% endif %}
+
+<section class="simulator-block">
+  <h2 class="section-title">{{ page.t("loan.chart.remaining_capital") }}</h2>
+  <div class="curve-area"><canvas data-curve="loan-data" role="img" aria-label="{{ r.curve_description }}"></canvas></div>
+  {% if r.prepayment.is_some() %}<p class="muted-text" id="curve-legend"><span class="solid-mark" aria-hidden="true"></span> {{ page.t("loan.chart.legend_with") }} <span class="dashed-mark ms-3" aria-hidden="true"></span> {{ page.t("loan.chart.legend_without") }}</p>{% endif %}
+  <script type="application/json" id="loan-data">{{ r.curve }}</script>
+  <noscript><p class="muted-text">{{ page.t("loan.chart.curve_needs_js") }}</p></noscript>
+</section>
+
+<div class="simulator-sections">
+  {% call sim::fold("cost", r.cost_title, page.t("loan.cost.summary"), false, "") %}
+  <dl class="detail-lines">
+    <div><dt>{{ page.t("loan.cost.interest") }}</dt><dd id="interest">{{ page.money(r.loan.interest()) }}</dd></div>
+    <div><dt>{{ page.t("loan.cost.insurance") }}</dt><dd id="insurance">{{ page.money(r.loan.insurance()) }}</dd></div>
+    {% if !r.is_current %}<div><dt>{{ page.t("loan.cost.fees") }}</dt><dd id="fees">{{ page.money(r.loan.fees) }}</dd></div>{% endif %}
+    <div><dt>{{ page.t("loan.cost.last_payment") }}</dt><dd id="last-payment">{{ page.money(r.last_payment) }}</dd></div>
+  </dl>
+  {% endcall %}
+  {% if let Some(ratio) = &r.debt_ratio %}
+  {% call sim::fold("debt-ratio-details", page.t("loan.section.debt_ratio"), page.t("loan.debt_ratio.summary"), false, "") %}
+  <dl class="detail-lines">
+    <div><dt>{{ page.t("loan.debt_ratio.counted_income") }}</dt><dd id="counted-income">{{ page.money(ratio.counted_income) }}</dd></div>
+    <div><dt>{{ page.t("loan.debt_ratio.costs") }}</dt><dd id="loan-costs">{{ page.money(ratio.costs) }}</dd></div>
+    {% if let Some(benchmark) = &ratio.benchmark %}
+    <div><dt>{{ page.t("loan.debt_ratio.monthly_payment_max") }}</dt><dd id="monthly-payment-max">{{ page.money(benchmark.monthly_payment_max) }}</dd></div>
+    <div><dt>{{ page.t("loan.debt_ratio.principal_max") }}</dt><dd id="principal-max">{{ page.whole_money(benchmark.principal_max) }}</dd></div>
+    {% endif %}
+  </dl>
+  {% endcall %}
+  {% endif %}
+  {% call sim::fold("yearly-bars", r.bars_title, "", false, "") %}
+  {# Chart.js sizes the chart when the section opens. #}
+  <div class="curve-area"><canvas data-bars="bars-data" role="img" aria-label="{{ page.count("loan.chart.bars_description", r.years.len()) }}"></canvas></div>
+  <script type="application/json" id="bars-data">{{ r.bars }}</script>
+  <p class="muted-text"><span class="interest-mark" aria-hidden="true"></span> {{ page.t("loan.chart.legend_interest") }} <span class="principal-mark ms-3" aria-hidden="true"></span> {{ page.t("loan.chart.legend_principal") }}</p>
+  {% if let Some(prepayment) = &r.prepayment %}{% if r.schedule_has_prepayment %}<p class="muted-text" id="bars-note">{{ page.with("loan.chart.bars_note", "amount", page.money(prepayment.done.amount)) }}</p>{% endif %}{% endif %}
+  <noscript><p class="muted-text">{{ page.t("loan.chart.bars_need_js") }}</p></noscript>
+  {% endcall %}
+  {% call sim::fold("schedule", page.t("loan.schedule.title"), r.schedule_summary, r.is_schedule_open, "open_schedule") %}{% call loan::schedule(page, r) %}{% endcall %}{% endcall %}
+</div>
+{% endmatch %}

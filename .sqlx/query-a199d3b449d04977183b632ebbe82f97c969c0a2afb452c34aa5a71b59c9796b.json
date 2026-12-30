@@ -1,0 +1,131 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT t.id, t.name, t.prefix, t.is_active, t.expires_on AS \"expires_on: SqlDate\",\n                  t.can_read_admin, t.can_propose, u.username AS \"created_by?\",\n                  t.created_at AS \"created_at: SqlTimestamp\",\n                  (SELECT max(c.called_at) FROM agent_calls c WHERE c.token_id = t.id)\n                      AS \"last_call_at: SqlTimestamp\"\n           FROM agent_tokens t LEFT JOIN users u ON u.id = t.created_by\n           WHERE $1::bigint IS NULL OR t.id = $1 ORDER BY t.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "prefix",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "prefix"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "expires_on: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "expires_on"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "can_read_admin",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "can_read_admin"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "can_propose",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "can_propose"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "created_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "agent_tokens",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "last_call_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "a199d3b449d04977183b632ebbe82f97c969c0a2afb452c34aa5a71b59c9796b"
+}

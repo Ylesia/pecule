@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{% if id.is_some() %}{{ page.t("budget.subscription.edit_title") }}{% else %}{{ page.t("budget.subscription.new_title") }}{% endif %} · {{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+{% let reminder_help = page.t("budget.field.reminder_help") %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="narrow-page">
+<h1 class="page-title">{% if id.is_some() %}{{ page.t("budget.subscription.edit_title") }}{% else %}{{ page.t("budget.subscription.new_title") }}{% endif %}</h1>
+<form method="post" class="panel stacked-form{% if id.is_some() %} editing-frame{% endif %}" novalidate{% if suggests_reminder %} data-suggest-reminder{% endif %}>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {% call budget::filter_field(filter) %}{% endcall %}
+  {% call fields::field("name", page.t("budget.field.name"), "", form.error("name")) %}
+  <input type="text" name="name" id="name" class="form-control" maxlength="80" autocomplete="off" required value="{{ form.value("name") }}">
+  {% endcall %}
+  <div class="two-fields">
+    {% call fields::field("amount", page.t("budget.field.amount_euro"), "", form.error("amount")) %}
+    <input type="text" name="amount" id="amount" class="form-control" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("budget.field.amount_placeholder") }}" required value="{{ form.value("amount") }}">
+    {% endcall %}
+    {% call fields::field("frequency", page.t("budget.field.frequency"), "", form.error("frequency")) %}
+    <select name="frequency" id="frequency" class="form-select">{% for frequency in frequencies() %}<option value="{{ frequency.code() }}" data-reminder="{{ frequency.suggested_reminder_days() }}"{% if form.has("frequency", frequency.code()) %} selected{% endif %}>{{ frequency_name(&frequency) }}</option>{% endfor %}</select>
+    {% endcall %}
+  </div>
+  {% call fields::field("category", page.t("budget.field.budget_category"), "", form.error("category")) %}
+  <select name="category" id="category" class="form-select" required>{% call budget::category_options(page, form, groups) %}{% endcall %}</select>
+  {% endcall %}
+  {% call budget::member_choice(page, form, members) %}{% endcall %}
+  <div class="two-fields">
+    {% call fields::field("first_payment_on", page.t("budget.field.first_payment"), "", form.error("first_payment_on")) %}
+    <input type="date" name="first_payment_on" id="first_payment_on" class="form-control" min="2000-01-01" max="2100-12-31" required value="{{ form.value("first_payment_on") }}">
+    {% endcall %}
+    {% include "budget/_subscription_deadline.html" %}
+  </div>
+  {% include "budget/_subscription_details.html" %}
+
+  {% if let Some(question) = question %}
+  {% include "budget/_duplicate_question.html" %}
+  {% endif %}
+
+  <div class="form-actions">
+    <button type="submit" class="button button-primary">{{ page.t("budget.action.save") }}</button>
+    <a href="{{ filter.address("") }}" class="button">{{ page.t("budget.action.back") }}</a>
+  </div>
+</form>
+</div>
+{% endblock %}

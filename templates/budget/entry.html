@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{% if form.editing.is_some() %}{{ page.t("budget.entry.edit_title") }} · {% endif %}{{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Entry %}
+{% let is_part = false %}
+<div class="budget-head">
+  {% include "budget/_head.html" %}
+  {% include "budget/_entry_month.html" %}
+</div>
+<div class="entry-page">
+  {% include "budget/_entry_form.html" %}
+  {% include "budget/_entry_list.html" %}
+</div>
+{% endblock %}

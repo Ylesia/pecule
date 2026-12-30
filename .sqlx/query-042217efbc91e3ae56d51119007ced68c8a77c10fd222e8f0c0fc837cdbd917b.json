@@ -1,0 +1,281 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.name, s.day_of_month, s.decision_deadline AS \"decision_deadline: SqlDate\",\n                  s.reminder_days, s.last_reminder_on AS \"last_reminder: SqlDate\", s.note, r.id AS recurring_entry_id, r.category_id,\n                  c.name AS category_name, c.group_id, r.amount, r.member_id,\n                  m.name AS \"member_name?\", r.note AS recurring_note,\n                  r.frequency AS \"frequency: Frequency\", r.start_month AS \"start_month: SqlDate\",\n                  r.end_month AS \"end_month: SqlDate\", r.is_active,\n                  s.icon_choice AS \"icon_choice: IconChoice\",\n                  s.pictogram AS \"pictogram: Pictogram\", s.logo_hash\n           FROM subscriptions s\n           JOIN recurring_entries r ON r.id = s.recurring_entry_id\n           JOIN categories c ON c.id = r.category_id\n           JOIN members m ON m.id = r.member_id\n           WHERE ($1::bigint IS NULL OR s.id = $1) AND ($2::bigint IS NULL OR r.member_id = $2)\n           ORDER BY s.name, s.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "day_of_month",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "day_of_month"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "decision_deadline: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "decision_deadline"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "reminder_days",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "reminder_days"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "last_reminder: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "last_reminder_on"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "recurring_entry_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "category_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "category_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "group_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "member_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "member_id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "recurring_note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "frequency: Frequency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "frequency"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "start_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "start_month"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "end_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "end_month"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "icon_choice: IconChoice",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "icon_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "pictogram: Pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "pictogram"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "logo_hash",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "logo_hash"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "042217efbc91e3ae56d51119007ced68c8a77c10fd222e8f0c0fc837cdbd917b"
+}

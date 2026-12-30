@@ -1,0 +1,1612 @@
+{
+  "function": "loan::borrowable_amount",
+  "reference": "credit.calculs.montant_empruntable",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "monthly_payment": "538.97",
+        "rate": "0.18719",
+        "months": 244,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "33760"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "monthly_payment": "2013.74",
+        "rate": "0.0509",
+        "months": 14,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0025"
+        }
+      },
+      "expected": "27238"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "monthly_payment": "291.26",
+        "rate": "0.012",
+        "months": 329,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0051"
+        }
+      },
+      "expected": "72935"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "monthly_payment": "2070.85",
+        "rate": "0.0213",
+        "months": 34,
+        "insurance": {
+          "mode": "amount",
+          "value": "25.73"
+        }
+      },
+      "expected": "67419"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "monthly_payment": "2996.21",
+        "rate": "0.0221",
+        "months": 125,
+        "insurance": {
+          "mode": "amount",
+          "value": "28.99"
+        }
+      },
+      "expected": "331034"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "monthly_payment": "2445.87",
+        "rate": "0.10703",
+        "months": 54,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0064"
+        }
+      },
+      "expected": "102128"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "monthly_payment": "805.63",
+        "rate": "0.0069",
+        "months": 151,
+        "insurance": {
+          "mode": "amount",
+          "value": "4.73"
+        }
+      },
+      "expected": "115802"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "monthly_payment": "301.22",
+        "rate": "0.10053",
+        "months": 175,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0008"
+        }
+      },
+      "expected": "27437"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "monthly_payment": "2731.93",
+        "rate": "0",
+        "months": 381,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "1040865"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "monthly_payment": "1810.11",
+        "rate": "0.0476",
+        "months": 40,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0015"
+        }
+      },
+      "expected": "66523"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "monthly_payment": "2069.81",
+        "rate": "0.0282",
+        "months": 181,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0073"
+        }
+      },
+      "expected": "279793"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "monthly_payment": "1910.75",
+        "rate": "0.14405",
+        "months": 33,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "51810"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "monthly_payment": "1791.71",
+        "rate": "0.03714",
+        "months": 73,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0048"
+        }
+      },
+      "expected": "113936"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "monthly_payment": "629.79",
+        "rate": "0.00227",
+        "months": 107,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0039"
+        }
+      },
+      "expected": "64484"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "monthly_payment": "159.18",
+        "rate": "0.033",
+        "months": 385,
+        "insurance": {
+          "mode": "amount",
+          "value": "29.7"
+        }
+      },
+      "expected": "30727"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "monthly_payment": "1202.33",
+        "rate": "0",
+        "months": 373,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0046"
+        }
+      },
+      "expected": "392367"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "monthly_payment": "1172.34",
+        "rate": "0.20105",
+        "months": 350,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0009"
+        }
+      },
+      "expected": "69454"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "monthly_payment": "2587.96",
+        "rate": "0.0185",
+        "months": 152,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "350439"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "monthly_payment": "315.14",
+        "rate": "0.1736",
+        "months": 366,
+        "insurance": {
+          "mode": "amount",
+          "value": "26.16"
+        }
+      },
+      "expected": "19871"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "monthly_payment": "2080.57",
+        "rate": "0.10182",
+        "months": 325,
+        "insurance": {
+          "mode": "amount",
+          "value": "32.7"
+        }
+      },
+      "expected": "225860"
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "monthly_payment": "2794.8",
+        "rate": "0",
+        "months": 338,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0046"
+        }
+      },
+      "expected": "836287"
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "monthly_payment": "382.21",
+        "rate": "0.0784",
+        "months": 42,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0005"
+        }
+      },
+      "expected": "13977"
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "monthly_payment": "1691.42",
+        "rate": "0",
+        "months": 59,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.007"
+        }
+      },
+      "expected": "96473"
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "monthly_payment": "974.1",
+        "rate": "0",
+        "months": 33,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0048"
+        }
+      },
+      "expected": "31726"
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "monthly_payment": "1923.8",
+        "rate": "0",
+        "months": 124,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0074"
+        }
+      },
+      "expected": "221605"
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "monthly_payment": "675.81",
+        "rate": "0",
+        "months": 61,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "41224"
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "monthly_payment": "526.38",
+        "rate": "0.0149",
+        "months": 159,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0069"
+        }
+      },
+      "expected": "70095"
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "monthly_payment": "1654.61",
+        "rate": "0.0454",
+        "months": 88,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.003"
+        }
+      },
+      "expected": "121382"
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "monthly_payment": "969.66",
+        "rate": "0.0209",
+        "months": 76,
+        "insurance": {
+          "mode": "amount",
+          "value": "39.08"
+        }
+      },
+      "expected": "66189"
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "monthly_payment": "122.4",
+        "rate": "0.0837",
+        "months": 145,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.002"
+        }
+      },
+      "expected": "10976"
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "monthly_payment": "2604.28",
+        "rate": "0",
+        "months": 201,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0036"
+        }
+      },
+      "expected": "493690"
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "monthly_payment": "968.13",
+        "rate": "0.09402",
+        "months": 364,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "116351"
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "monthly_payment": "2151.26",
+        "rate": "0.09671",
+        "months": 249,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "230760"
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "monthly_payment": "1568.88",
+        "rate": "0",
+        "months": 112,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0009"
+        }
+      },
+      "expected": "174250"
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "monthly_payment": "1802.25",
+        "rate": "0.08154",
+        "months": 331,
+        "insurance": {
+          "mode": "amount",
+          "value": "12.56"
+        }
+      },
+      "expected": "235387"
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "monthly_payment": "1493.53",
+        "rate": "0.0287",
+        "months": 218,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "253493"
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "monthly_payment": "225.93",
+        "rate": "0.13858",
+        "months": 217,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0026"
+        }
+      },
+      "expected": "17640"
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "monthly_payment": "68.18",
+        "rate": "0.0449",
+        "months": 116,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0013"
+        }
+      },
+      "expected": "6341"
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "monthly_payment": "359.21",
+        "rate": "0",
+        "months": 127,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0006"
+        }
+      },
+      "expected": "45331"
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "monthly_payment": "886.92",
+        "rate": "0",
+        "months": 420,
+        "insurance": {
+          "mode": "amount",
+          "value": "51.6"
+        }
+      },
+      "expected": "350834"
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "monthly_payment": "1551.28",
+        "rate": "0",
+        "months": 383,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0035"
+        }
+      },
+      "expected": "534438"
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "monthly_payment": "1223.74",
+        "rate": "0",
+        "months": 118,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0075"
+        }
+      },
+      "expected": "134483"
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "monthly_payment": "1626.3",
+        "rate": "0",
+        "months": 209,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0053"
+        }
+      },
+      "expected": "311172"
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "monthly_payment": "90.47",
+        "rate": "0",
+        "months": 153,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0036"
+        }
+      },
+      "expected": "13234"
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "monthly_payment": "2626.79",
+        "rate": "0.10184",
+        "months": 39,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0048"
+        }
+      },
+      "expected": "85770"
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "monthly_payment": "633.91",
+        "rate": "0.00275",
+        "months": 355,
+        "insurance": {
+          "mode": "amount",
+          "value": "21.91"
+        }
+      },
+      "expected": "208634"
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "monthly_payment": "863.98",
+        "rate": "0.0414",
+        "months": 329,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "169782"
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "monthly_payment": "576.41",
+        "rate": "0.0162",
+        "months": 213,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "106638"
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "monthly_payment": "2873.57",
+        "rate": "0.0389",
+        "months": 116,
+        "insurance": {
+          "mode": "amount",
+          "value": "12.94"
+        }
+      },
+      "expected": "276211"
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "monthly_payment": "2467.52",
+        "rate": "0.00939",
+        "months": 195,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0051"
+        }
+      },
+      "expected": "414263"
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "monthly_payment": "1015.71",
+        "rate": "0.0275",
+        "months": 372,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0076"
+        }
+      },
+      "expected": "219323"
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "monthly_payment": "929.94",
+        "rate": "0.0081",
+        "months": 116,
+        "insurance": {
+          "mode": "amount",
+          "value": "21.31"
+        }
+      },
+      "expected": "101347"
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "monthly_payment": "2765.97",
+        "rate": "0",
+        "months": 409,
+        "insurance": {
+          "mode": "amount",
+          "value": "24.46"
+        }
+      },
+      "expected": "1121277"
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "monthly_payment": "1808.57",
+        "rate": "0.0128",
+        "months": 382,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "567193"
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "monthly_payment": "205.28",
+        "rate": "0",
+        "months": 69,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0026"
+        }
+      },
+      "expected": "13955"
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "monthly_payment": "1915.89",
+        "rate": "0.019",
+        "months": 228,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "366425"
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "monthly_payment": "1889.39",
+        "rate": "0.21441",
+        "months": 365,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.006"
+        }
+      },
+      "expected": "102709"
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "monthly_payment": "2049.93",
+        "rate": "0.0058",
+        "months": 207,
+        "insurance": {
+          "mode": "amount",
+          "value": "31.18"
+        }
+      },
+      "expected": "397565"
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "monthly_payment": "1199.05",
+        "rate": "0.043",
+        "months": 372,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0073"
+        }
+      },
+      "expected": "218841"
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "monthly_payment": "2356.55",
+        "rate": "0.0103",
+        "months": 391,
+        "insurance": {
+          "mode": "amount",
+          "value": "59.76"
+        }
+      },
+      "expected": "762607"
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "monthly_payment": "1940.54",
+        "rate": "0.0423",
+        "months": 83,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0073"
+        }
+      },
+      "expected": "133591"
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "monthly_payment": "485.83",
+        "rate": "0.0448",
+        "months": 328,
+        "insurance": {
+          "mode": "amount",
+          "value": "49.21"
+        }
+      },
+      "expected": "82501"
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "monthly_payment": "1641.24",
+        "rate": "0.0112",
+        "months": 331,
+        "insurance": {
+          "mode": "amount",
+          "value": "12.87"
+        }
+      },
+      "expected": "463500"
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "monthly_payment": "94.97",
+        "rate": "0.0305",
+        "months": 120,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "9811"
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "monthly_payment": "2363.69",
+        "rate": "0.0234",
+        "months": 352,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0031"
+        }
+      },
+      "expected": "564452"
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "monthly_payment": "2191.48",
+        "rate": "0.0439",
+        "months": 130,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0054"
+        }
+      },
+      "expected": "216341"
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "monthly_payment": "343.95",
+        "rate": "0.14601",
+        "months": 10,
+        "insurance": {
+          "mode": "amount",
+          "value": "59.38"
+        }
+      },
+      "expected": "2664"
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "monthly_payment": "295.61",
+        "rate": "0.1262",
+        "months": 302,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "26915"
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "monthly_payment": "2181.53",
+        "rate": "0.0882",
+        "months": 94,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0039"
+        }
+      },
+      "expected": "144513"
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "monthly_payment": "2378.35",
+        "rate": "0.0149",
+        "months": 403,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "753765"
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "monthly_payment": "2529.18",
+        "rate": "0.0363",
+        "months": 146,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0068"
+        }
+      },
+      "expected": "279478"
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "monthly_payment": "1741.23",
+        "rate": "0",
+        "months": 5,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.007"
+        }
+      },
+      "expected": "8680"
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "monthly_payment": "1218.91",
+        "rate": "0",
+        "months": 239,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0006"
+        }
+      },
+      "expected": "287879"
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "monthly_payment": "600.33",
+        "rate": "0",
+        "months": 204,
+        "insurance": {
+          "mode": "amount",
+          "value": "58.28"
+        }
+      },
+      "expected": "110578"
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "monthly_payment": "272.8",
+        "rate": "0.0376",
+        "months": 407,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.004"
+        }
+      },
+      "expected": "58232"
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "monthly_payment": "2238.34",
+        "rate": "0",
+        "months": 419,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "937864"
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "monthly_payment": "1273.92",
+        "rate": "0.0367",
+        "months": 105,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0006"
+        }
+      },
+      "expected": "113751"
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "monthly_payment": "1081.21",
+        "rate": "0.21336",
+        "months": 199,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "58987"
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "monthly_payment": "1896.88",
+        "rate": "0.0452",
+        "months": 161,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0027"
+        }
+      },
+      "expected": "222637"
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "monthly_payment": "1784.38",
+        "rate": "0.0687",
+        "months": 68,
+        "insurance": {
+          "mode": "amount",
+          "value": "27.2"
+        }
+      },
+      "expected": "98744"
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "monthly_payment": "1081.2",
+        "rate": "0",
+        "months": 232,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "250838"
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "monthly_payment": "1496.4",
+        "rate": "0.0238",
+        "months": 31,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0041"
+        }
+      },
+      "expected": "44491"
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "monthly_payment": "1531.02",
+        "rate": "0.09852",
+        "months": 142,
+        "insurance": {
+          "mode": "amount",
+          "value": "46.46"
+        }
+      },
+      "expected": "124197"
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "monthly_payment": "2896.67",
+        "rate": "0",
+        "months": 110,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0073"
+        }
+      },
+      "expected": "298649"
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "monthly_payment": "345.61",
+        "rate": "0.0317",
+        "months": 319,
+        "insurance": {
+          "mode": "amount",
+          "value": "35.18"
+        }
+      },
+      "expected": "66861"
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "monthly_payment": "1202.64",
+        "rate": "0.0375",
+        "months": 275,
+        "insurance": {
+          "mode": "amount",
+          "value": "30.46"
+        }
+      },
+      "expected": "216058"
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "monthly_payment": "1745.59",
+        "rate": "0.0678",
+        "months": 74,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0018"
+        }
+      },
+      "expected": "104386"
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "monthly_payment": "1988.57",
+        "rate": "0",
+        "months": 228,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0055"
+        }
+      },
+      "expected": "410497"
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "monthly_payment": "1779.25",
+        "rate": "0.0303",
+        "months": 315,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0041"
+        }
+      },
+      "expected": "359575"
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "monthly_payment": "2613.28",
+        "rate": "0.049",
+        "months": 224,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0066"
+        }
+      },
+      "expected": "354514"
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "monthly_payment": "1512.9",
+        "rate": "0.0281",
+        "months": 5,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "7511"
+    },
+    {
+      "name": "case_091",
+      "input": {
+        "monthly_payment": "700.29",
+        "rate": "0",
+        "months": 403,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0009"
+        }
+      },
+      "expected": "273937"
+    },
+    {
+      "name": "case_092",
+      "input": {
+        "monthly_payment": "2648.75",
+        "rate": "0.12278",
+        "months": 359,
+        "insurance": {
+          "mode": "amount",
+          "value": "32.87"
+        }
+      },
+      "expected": "249049"
+    },
+    {
+      "name": "case_093",
+      "input": {
+        "monthly_payment": "70.26",
+        "rate": "0.0711",
+        "months": 301,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "9854"
+    },
+    {
+      "name": "case_094",
+      "input": {
+        "monthly_payment": "1698.83",
+        "rate": "0.0336",
+        "months": 184,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "244017"
+    },
+    {
+      "name": "case_095",
+      "input": {
+        "monthly_payment": "1182.78",
+        "rate": "0.0278",
+        "months": 72,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "78353"
+    },
+    {
+      "name": "case_096",
+      "input": {
+        "monthly_payment": "2389.39",
+        "rate": "0.17223",
+        "months": 230,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "160199"
+    },
+    {
+      "name": "case_097",
+      "input": {
+        "monthly_payment": "1233.95",
+        "rate": "0.17461",
+        "months": 371,
+        "insurance": {
+          "mode": "amount",
+          "value": "29.04"
+        }
+      },
+      "expected": "82417"
+    },
+    {
+      "name": "case_098",
+      "input": {
+        "monthly_payment": "2538.08",
+        "rate": "0.09554",
+        "months": 388,
+        "insurance": {
+          "mode": "amount",
+          "value": "53.45"
+        }
+      },
+      "expected": "297686"
+    },
+    {
+      "name": "case_099",
+      "input": {
+        "monthly_payment": "209.94",
+        "rate": "0.0414",
+        "months": 87,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "15755"
+    },
+    {
+      "name": "case_100",
+      "input": {
+        "monthly_payment": "1780.4",
+        "rate": "0.0383",
+        "months": 3,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.003"
+        }
+      },
+      "expected": "5303"
+    },
+    {
+      "name": "case_101",
+      "input": {
+        "monthly_payment": "2559.35",
+        "rate": "0.0454",
+        "months": 118,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "243231"
+    },
+    {
+      "name": "case_102",
+      "input": {
+        "monthly_payment": "2159.37",
+        "rate": "0.0368",
+        "months": 198,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "320116"
+    },
+    {
+      "name": "case_103",
+      "input": {
+        "monthly_payment": "1524.73",
+        "rate": "0.03273",
+        "months": 342,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0018"
+        }
+      },
+      "expected": "327867"
+    },
+    {
+      "name": "case_104",
+      "input": {
+        "monthly_payment": "101.08",
+        "rate": "0.0162",
+        "months": 159,
+        "insurance": {
+          "mode": "amount",
+          "value": "36.32"
+        }
+      },
+      "expected": "9261"
+    },
+    {
+      "name": "case_105",
+      "input": {
+        "monthly_payment": "2516.1",
+        "rate": "0",
+        "months": 167,
+        "insurance": {
+          "mode": "amount",
+          "value": "11.05"
+        }
+      },
+      "expected": "418343"
+    },
+    {
+      "name": "case_106",
+      "input": {
+        "monthly_payment": "2564.35",
+        "rate": "0.0382",
+        "months": 21,
+        "insurance": {
+          "mode": "amount",
+          "value": "30.61"
+        }
+      },
+      "expected": "51389"
+    },
+    {
+      "name": "case_107",
+      "input": {
+        "monthly_payment": "1293.14",
+        "rate": "0.13214",
+        "months": 113,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "83365"
+    },
+    {
+      "name": "case_108",
+      "input": {
+        "monthly_payment": "1193.9",
+        "rate": "0.00237",
+        "months": 349,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": "402596"
+    },
+    {
+      "name": "case_109",
+      "input": {
+        "monthly_payment": "870.1",
+        "rate": "0.0488",
+        "months": 118,
+        "insurance": {
+          "mode": "amount",
+          "value": "2.9"
+        }
+      },
+      "expected": "81146"
+    },
+    {
+      "name": "case_110",
+      "input": {
+        "monthly_payment": "802.59",
+        "rate": "0.16154",
+        "months": 391,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0019"
+        }
+      },
+      "expected": "58614"
+    },
+    {
+      "name": "case_111",
+      "input": {
+        "monthly_payment": "310.58",
+        "rate": "0.00945",
+        "months": 381,
+        "insurance": {
+          "mode": "amount",
+          "value": "7.26"
+        }
+      },
+      "expected": "99805"
+    },
+    {
+      "name": "case_112",
+      "input": {
+        "monthly_payment": "286.54",
+        "rate": "0.15994",
+        "months": 37,
+        "insurance": {
+          "mode": "amount",
+          "value": "42.45"
+        }
+      },
+      "expected": "7092"
+    },
+    {
+      "name": "case_113",
+      "input": {
+        "monthly_payment": "386.46",
+        "rate": "0.0509",
+        "months": 345,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0026"
+        }
+      },
+      "expected": "67316"
+    },
+    {
+      "name": "case_114",
+      "input": {
+        "monthly_payment": "1096.36",
+        "rate": "0",
+        "months": 295,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0028"
+        }
+      },
+      "expected": "302597"
+    },
+    {
+      "name": "case_115",
+      "input": {
+        "monthly_payment": "1115.67",
+        "rate": "0.08732",
+        "months": 182,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0056"
+        }
+      },
+      "expected": "107303"
+    },
+    {
+      "name": "case_116",
+      "input": {
+        "monthly_payment": "1565.59",
+        "rate": "0.0229",
+        "months": 211,
+        "insurance": {
+          "mode": "remaining_capital",
+          "value": "0.0011"
+        }
+      },
+      "expected": "267462"
+    },
+    {
+      "name": "case_117",
+      "input": {
+        "monthly_payment": "962.88",
+        "rate": "0.0207",
+        "months": 317,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.003"
+        }
+      },
+      "expected": "221456"
+    },
+    {
+      "name": "case_118",
+      "input": {
+        "monthly_payment": "1249.09",
+        "rate": "0.0469",
+        "months": 324,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0024"
+        }
+      },
+      "expected": "221168"
+    },
+    {
+      "name": "case_119",
+      "input": {
+        "monthly_payment": "2881.74",
+        "rate": "0",
+        "months": 188,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.0024"
+        }
+      },
+      "expected": "522134"
+    },
+    {
+      "name": "case_120",
+      "input": {
+        "monthly_payment": "20",
+        "rate": "0.03",
+        "months": 12,
+        "insurance": {
+          "mode": "amount",
+          "value": "20"
+        }
+      },
+      "expected": {
+        "error": "insurance_too_high"
+      }
+    },
+    {
+      "name": "case_121",
+      "input": {
+        "monthly_payment": "0.05",
+        "rate": "0.03",
+        "months": 12,
+        "insurance": {
+          "mode": "amount",
+          "value": "0"
+        }
+      },
+      "expected": {
+        "error": "nothing_to_borrow"
+      }
+    },
+    {
+      "name": "case_122",
+      "input": {
+        "monthly_payment": "0",
+        "rate": "0.03",
+        "months": 12,
+        "insurance": {
+          "mode": "initial_capital",
+          "value": "0.01"
+        }
+      },
+      "expected": {
+        "error": "nothing_to_borrow"
+      }
+    }
+  ]
+}

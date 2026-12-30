@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ card.subscription.name }} · {{ page.t("budget.tab.subscriptions") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Subscriptions %}
+{% let subscription = &card.subscription %}
+{% let recurring = &card.subscription.recurring %}
+<div class="budget-head">{% include "budget/_head.html" %}</div>
+<div class="narrow-page subscription-detail">
+<a class="back-link" href="{{ filter.address("") }}">‹ {{ page.t("budget.tab.subscriptions") }}</a>
+<h1 class="page-title">{{ subscription.name }}</h1>
+<p class="muted-text">
+  <span class="swatch part-{{ colors.of(recurring.group_id) }}" aria-hidden="true"></span> {{ page.member(recurring.member_name) }} · {{ recurring.category_name }} · <span class="text-nowrap">{{ page.money(recurring.amount) }}</span> {{ page.period(recurring.frequency) }}<br>
+  {% if card.is_paused() %}{{ page.t("budget.subscription.is_paused") }}
+  {% else if card.is_cancelled() %}{% if let Some(end) = recurring.end_month %}{{ page.with("budget.subscription.is_cancelled", "month", page.month_year(*end)) }}{% endif %}
+  {% else %}{% if let Some(next) = card.next %}{% if card.is_upcoming() %}{{ page.with("budget.subscription.first_payment_on", "date", page.date(*next)) }}{% else %}{{ page.with("budget.subscription.next_payment_on", "date", page.date(*next)) }}{% endif %}{% endif %}{% if let Some(end) = recurring.end_month %}{{ page.with("budget.subscription.and_ends_in", "month", page.month_year(*end)) }}{% endif %}
+  {% endif %}
+  {% if let Some(deadline) = subscription.decision_deadline %}<br><span{% if card.is_deadline_near %} class="edit-text"{% endif %}>{{ page.with("budget.subscription.decide_before", "date", page.date(*deadline)) }}</span>{% endif %}
+  <br>{{ page.with("budget.subscription.reminder", "when", page.reminder(subscription.reminder_days).to_lowercase()) }}
+  {% if !subscription.note.is_empty() %}<br>{{ page.with("budget.subscription.note", "note", subscription.note) }}{% endif %}
+</p>
+
+<ul class="panel plain-list payment-history">
+  <li class="history-row history-total"><span>{{ page.with("budget.subscription.paid_in", "year", year.to_string()) }}</span><span class="amount">{{ page.money(paid_this_year) }}</span></li>
+  {% for (month, amount) in payments %}
+  <li class="history-row"><span>{{ page.month_title(*month) }}</span><span class="amount">{{ page.money(*amount) }}</span></li>
+  {% else %}
+  <li class="muted-text">{{ page.t("budget.subscription.no_payment") }}</li>
+  {% endfor %}
+</ul>
+
+<div class="form-actions">
+  {% if card.is_cancelled() || card.is_paused() || recurring.end_month.is_some() %}
+  <form method="post" action="{{ filter.item(subscription.id, "/resume") }}" class="m-0">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call budget::filter_field(filter) %}{% endcall %}
+    <button type="submit" class="button">{{ page.t("budget.subscription.resume") }}</button>
+  </form>
+  {% else %}
+  <a class="button" href="{{ filter.item(subscription.id, "/cancel") }}">{{ page.t("budget.subscription.cancel") }}</a>
+  {% endif %}
+  <a class="button" href="{{ filter.item(subscription.id, "/edit") }}">{{ page.t("budget.action.edit") }}</a>
+</div>
+</div>
+{% endblock %}

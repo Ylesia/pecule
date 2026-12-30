@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% block title %}{{ page.t("agent.action.edit") }} · {{ self.number() }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="/admin/agent-proposals/{{ proposal.id }}">{{ page.icon("back") }} {{ self.number() }}</a>
+<h1 class="page-title">{{ page.t("agent.action.edit") }}</h1>
+<p><strong>{{ proposal.summary }}</strong></p>
+<p class="muted-text">{{ page.t("agent.edit_help") }}</p>
+{% if !problems.is_empty() %}
+<section class="panel mb-3" role="alert">
+  <p class="error-text">{{ page.t("agent.not_saved") }}</p>
+  <ul class="mb-0">{% for problem in problems.iter() %}<li>{{ problem }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<form method="post" class="stacked-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <input type="hidden" name="shown_values" value="{{ shown }}">
+  <section class="panel stacked-form">
+    {% let inputs = inputs.as_slice() %}
+    {% include "admin/_inputs.html" %}
+  </section>
+  <div class="form-actions">
+    <button type="submit" class="button button-primary" name="approve" value="yes">{{ page.t("agent.action.save_and_approve") }}</button>
+    <button type="submit" class="button">{{ page.t("wealth.action.save") }}</button>
+    <a href="/admin/agent-proposals/{{ proposal.id }}" class="button">{{ page.t("wealth.action.cancel") }}</a>
+  </div>
+</form>
+</div>
+{% endblock %}

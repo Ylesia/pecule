@@ -1,0 +1,2197 @@
+{
+  "function": "budget::counted_entries",
+  "reference": "budget.calculs.retenues",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "entries": [
+          {
+            "amount": "983.01",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "439.47",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "1737.91",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2780.19",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "2710.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2606.13",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2919.16",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "1130.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2179.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1366.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "863.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "485",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "-30.74",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "402.18",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1066.28",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "985.73",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-24.66",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "548.44",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "902.09",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "924.81",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 7,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1521.29",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "368.06",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-10-01"
+          }
+        ],
+        "with_expected": false
+      },
+      "expected": [
+        {
+          "amount": "439.47",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-02-01"
+        },
+        {
+          "amount": "1737.91",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "2710.21",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2919.16",
+          "is_credit": true,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "1130.46",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "2179.21",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "863.38",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "485",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-04-01"
+        },
+        {
+          "amount": "-30.74",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "985.73",
+          "is_credit": false,
+          "kind": "tax",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "548.44",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "902.09",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "1521.29",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "entries": [
+          {
+            "amount": "983.01",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "439.47",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "1737.91",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2780.19",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "2710.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2606.13",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2919.16",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "1130.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2179.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1366.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "863.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "485",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "-30.74",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "402.18",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1066.28",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "985.73",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-24.66",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "548.44",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "902.09",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "924.81",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 7,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1521.29",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "368.06",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-10-01"
+          }
+        ],
+        "with_expected": true
+      },
+      "expected": [
+        {
+          "amount": "439.47",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-02-01"
+        },
+        {
+          "amount": "1737.91",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "2780.19",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 4,
+          "month": "2026-02-01"
+        },
+        {
+          "amount": "2710.21",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2919.16",
+          "is_credit": true,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "1130.46",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "2179.21",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "1366.43",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 1,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "863.38",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "485",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-04-01"
+        },
+        {
+          "amount": "-30.74",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "402.18",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 4,
+          "month": "2026-04-01"
+        },
+        {
+          "amount": "985.73",
+          "is_credit": false,
+          "kind": "tax",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "548.44",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "902.09",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "924.81",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 7,
+          "month": "2026-06-01"
+        },
+        {
+          "amount": "1521.29",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-02-01"
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "entries": [
+          {
+            "amount": "2116.83",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-10-01"
+          }
+        ],
+        "with_expected": false
+      },
+      "expected": [
+        {
+          "amount": "2116.83",
+          "is_credit": true,
+          "kind": "tax",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-10-01"
+        }
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "entries": [
+          {
+            "amount": "2116.83",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-10-01"
+          }
+        ],
+        "with_expected": true
+      },
+      "expected": [
+        {
+          "amount": "2116.83",
+          "is_credit": true,
+          "kind": "tax",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-10-01"
+        }
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "entries": [
+          {
+            "amount": "29.8",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2303.45",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "346.09",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1561.32",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 3,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1740.94",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2407.18",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "112.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1536.72",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "1873.89",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "45.17",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1511.58",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2410.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-102.7",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1279.91",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "291.17",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "2385.7",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-176.02",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1710.29",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "430.83",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "1600.71",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "-104.4",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1224.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          }
+        ],
+        "with_expected": false
+      },
+      "expected": [
+        {
+          "amount": "29.8",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2303.45",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "346.09",
+          "is_credit": false,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1740.94",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "112.96",
+          "is_credit": false,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "1873.89",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-10-01"
+        },
+        {
+          "amount": "45.17",
+          "is_credit": false,
+          "kind": "tax",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-04-01"
+        },
+        {
+          "amount": "1511.58",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2410.43",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "291.17",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-10-01"
+        },
+        {
+          "amount": "2385.7",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "-176.02",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1710.29",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-07-01"
+        },
+        {
+          "amount": "430.83",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "-104.4",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1224.38",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-08-01"
+        }
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "entries": [
+          {
+            "amount": "29.8",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2303.45",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "346.09",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1561.32",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 3,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1740.94",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2407.18",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "112.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1536.72",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "1873.89",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "45.17",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1511.58",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2410.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-102.7",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1279.91",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "291.17",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "2385.7",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-176.02",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1710.29",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "430.83",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "1600.71",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "-104.4",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1224.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          }
+        ],
+        "with_expected": true
+      },
+      "expected": [
+        {
+          "amount": "29.8",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2303.45",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "346.09",
+          "is_credit": false,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1561.32",
+          "is_credit": true,
+          "kind": "tax",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 3,
+          "month": "2026-06-01"
+        },
+        {
+          "amount": "1740.94",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "112.96",
+          "is_credit": false,
+          "kind": "financing",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "1873.89",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-10-01"
+        },
+        {
+          "amount": "45.17",
+          "is_credit": false,
+          "kind": "tax",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-04-01"
+        },
+        {
+          "amount": "1511.58",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "2410.43",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "291.17",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-10-01"
+        },
+        {
+          "amount": "2385.7",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "-176.02",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1710.29",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-07-01"
+        },
+        {
+          "amount": "430.83",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "-104.4",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "1224.38",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-08-01"
+        }
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "entries": [
+          {
+            "amount": "430.94",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "-163.09",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "171.53",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "140.05",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "2545.85",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1342.06",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "679.17",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "64.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1945.02",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1203",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2015.99",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-183.82",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1750.47",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1416.8",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "501.85",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 6,
+            "month": "2026-12-01"
+          }
+        ],
+        "with_expected": false
+      },
+      "expected": [
+        {
+          "amount": "430.94",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "-163.09",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "171.53",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "140.05",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "2545.85",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "679.17",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "64.01",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-05-01"
+        },
+        {
+          "amount": "1945.02",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "1203",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "2015.99",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "-183.82",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-06-01"
+        },
+        {
+          "amount": "1416.8",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "entries": [
+          {
+            "amount": "430.94",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "-163.09",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "171.53",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "140.05",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "2545.85",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1342.06",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "679.17",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "64.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1945.02",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1203",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2015.99",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-183.82",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1750.47",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1416.8",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "501.85",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 6,
+            "month": "2026-12-01"
+          }
+        ],
+        "with_expected": true
+      },
+      "expected": [
+        {
+          "amount": "430.94",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "-163.09",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "171.53",
+          "is_credit": true,
+          "kind": "financing",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "140.05",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-12-01"
+        },
+        {
+          "amount": "2545.85",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "1342.06",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 1,
+          "month": "2026-02-01"
+        },
+        {
+          "amount": "679.17",
+          "is_credit": false,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 3,
+          "month": "2026-01-01"
+        },
+        {
+          "amount": "64.01",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 4,
+          "month": "2026-05-01"
+        },
+        {
+          "amount": "1945.02",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 5,
+          "month": "2026-03-01"
+        },
+        {
+          "amount": "1203",
+          "is_credit": true,
+          "kind": "savings",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 2,
+          "month": "2026-08-01"
+        },
+        {
+          "amount": "2015.99",
+          "is_credit": false,
+          "kind": "savings",
+          "is_fixed_cost": true,
+          "is_off_account": false,
+          "status": "actual",
+          "category_id": 6,
+          "month": "2026-09-01"
+        },
+        {
+          "amount": "-183.82",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": true,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 1,
+          "month": "2026-06-01"
+        },
+        {
+          "amount": "1416.8",
+          "is_credit": false,
+          "kind": "expense",
+          "is_fixed_cost": false,
+          "is_off_account": true,
+          "status": "actual",
+          "category_id": 7,
+          "month": "2026-11-01"
+        },
+        {
+          "amount": "501.85",
+          "is_credit": true,
+          "kind": "income",
+          "is_fixed_cost": false,
+          "is_off_account": false,
+          "status": "expected",
+          "category_id": 6,
+          "month": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

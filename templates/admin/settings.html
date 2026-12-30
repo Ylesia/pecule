@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("admin.title") }}{% endblock %}
+{% block content %}
+<h1 class="page-title mb-3">{{ page.t("admin.title") }}</h1>
+<div class="admin-home">
+  <form method="post" action="/admin" class="form-page">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    <section class="panel mb-3">
+      <h2 class="h5"><label for="language">{{ page.t("admin.language") }}</label></h2>
+      <p class="small text-body-secondary">{{ page.t("admin.language_help") }}</p>
+      <select name="language" id="language" class="form-select">
+        {% for lang in page.languages() %}<option value="{{ lang.code() }}"{% if lang == page.lang %} selected{% endif %}>{{ lang.own_name() }}</option>{% endfor %}
+      </select>
+    </section>
+    <section class="panel mb-3">
+      <h2 class="h5">{{ page.t("admin.modules") }}</h2>
+      <p class="small text-body-secondary">{{ page.t("admin.modules_help") }}</p>
+      {% include "_module_switches.html" %}
+    </section>
+    <button type="submit" class="button button-primary">{{ page.t("admin.save") }}</button>
+  </form>
+  <nav class="admin-parts" aria-label="{{ page.t("admin.pages") }}">
+    {% for part in parts %}
+    <section class="panel">
+      <h2 class="h5">{{ page.t(part.title_key) }}</h2>
+      <ul class="plain-list">
+        {% for (subject, address) in part.pages.iter() %}<li><a href="{{ address }}">{{ page.subject_name(subject) }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </nav>
+</div>
+{% endblock %}

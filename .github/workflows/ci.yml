@@ -1,0 +1,56 @@
+# The same commands as on a dev machine: see "Work on the code" in README.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Every Monday: a vulnerability can be found in a crate that has not changed.
+    - cron: "17 5 * * 1"
+
+# This workflow can read the code and nothing else. It has no secret.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # The only action used, pinned by commit: a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Database for the tests
+        run: docker compose up -d --wait db
+      - name: Format
+        run: scripts/cargo fmt --all --check
+      - name: Known vulnerabilities, licences, origin of the crates
+        run: scripts/cargo deny check
+      - name: Clippy
+        run: scripts/cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests
+        run: scripts/cargo test --locked
+      - name: SQL queries and database agree
+        run: |
+          scripts/cargo sqlx migrate run
+          scripts/cargo sqlx prepare --check -- --lib
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The published image
+        run: docker build -t pecule:ci .
+      - name: It starts, and refuses to start without a secret key
+        run: |
+          docker run --rm pecule:ci --version
+          ! docker run --rm -e DATABASE_URL=postgres://nobody@localhost/none pecule:ci serve

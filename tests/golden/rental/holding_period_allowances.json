@@ -1,0 +1,337 @@
+{
+  "function": "rental::holding_period_allowances",
+  "reference": "locatif.calculs.abattements_duree_detention",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "full_years": 0
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "full_years": 1
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "full_years": 2
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "full_years": 3
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "full_years": 4
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "full_years": 5
+      },
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "full_years": 6
+      },
+      "expected": [
+        "0.06",
+        "0.0165"
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "full_years": 7
+      },
+      "expected": [
+        "0.12",
+        "0.033"
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "full_years": 8
+      },
+      "expected": [
+        "0.18",
+        "0.0495"
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "full_years": 9
+      },
+      "expected": [
+        "0.24",
+        "0.066"
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "full_years": 10
+      },
+      "expected": [
+        "0.3",
+        "0.0825"
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "full_years": 11
+      },
+      "expected": [
+        "0.36",
+        "0.099"
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "full_years": 12
+      },
+      "expected": [
+        "0.42",
+        "0.1155"
+      ]
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "full_years": 13
+      },
+      "expected": [
+        "0.48",
+        "0.132"
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "full_years": 14
+      },
+      "expected": [
+        "0.54",
+        "0.1485"
+      ]
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "full_years": 15
+      },
+      "expected": [
+        "0.6",
+        "0.165"
+      ]
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "full_years": 16
+      },
+      "expected": [
+        "0.66",
+        "0.1815"
+      ]
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "full_years": 17
+      },
+      "expected": [
+        "0.72",
+        "0.198"
+      ]
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "full_years": 18
+      },
+      "expected": [
+        "0.78",
+        "0.2145"
+      ]
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "full_years": 19
+      },
+      "expected": [
+        "0.84",
+        "0.231"
+      ]
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "full_years": 20
+      },
+      "expected": [
+        "0.9",
+        "0.2475"
+      ]
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "full_years": 21
+      },
+      "expected": [
+        "0.96",
+        "0.264"
+      ]
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "full_years": 22
+      },
+      "expected": [
+        "1",
+        "0.28"
+      ]
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "full_years": 23
+      },
+      "expected": [
+        "1",
+        "0.37"
+      ]
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "full_years": 24
+      },
+      "expected": [
+        "1",
+        "0.46"
+      ]
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "full_years": 25
+      },
+      "expected": [
+        "1",
+        "0.55"
+      ]
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "full_years": 26
+      },
+      "expected": [
+        "1",
+        "0.64"
+      ]
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "full_years": 27
+      },
+      "expected": [
+        "1",
+        "0.73"
+      ]
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "full_years": 28
+      },
+      "expected": [
+        "1",
+        "0.82"
+      ]
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "full_years": 29
+      },
+      "expected": [
+        "1",
+        "0.91"
+      ]
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "full_years": 30
+      },
+      "expected": [
+        "1",
+        "1.00"
+      ]
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "full_years": 31
+      },
+      "expected": [
+        "1",
+        "1.00"
+      ]
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "full_years": 32
+      },
+      "expected": [
+        "1",
+        "1.00"
+      ]
+    }
+  ]
+}

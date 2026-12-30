@@ -1,0 +1,17 @@
+{# Detail of a holding over the page, filled by wealth.js. Outside the refreshed part: what is
+   open stays open. #}
+<div id="holding-tip" class="holding-tip" role="tooltip" hidden></div>
+
+<dialog id="holding-sheet" class="bottom-sheet" aria-labelledby="sheet-name">
+  <div class="sheet-head">
+    <span data-icon></span>
+    <h2 class="section-title" id="sheet-name"></h2>
+    <div class="row-value" data-value></div>
+    <button type="button" class="button round-button" data-close aria-label="{{ page.t("wealth.action.close") }}" title="{{ page.t("wealth.action.close") }}">{{ page.icon("close") }}</button>
+  </div>
+  <div data-detail></div>
+  <div class="sheet-actions">
+    <a class="button button-primary" data-asset-link>{{ page.t("wealth.holding.see_curve") }}</a>
+    <a class="button" data-edit-link>{{ page.t("wealth.action.edit") }}</a>
+  </div>
+</dialog>

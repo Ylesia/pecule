@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.name FROM snapshots s JOIN accounts a ON a.id = s.account_id\n         WHERE s.account_id = $1 AND s.date = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d79dc48f9cd8a77ad25cf38a4451b05247ae02dd315a7935c2d1c27b4a2f1b6d"
+}

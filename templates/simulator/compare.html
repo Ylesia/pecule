@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import "simulator/_macros.html" as sim %}
+{# Two or three scenarios. Phone: one at a time. From 768 px on: side by side. #}
+{% block title %}{{ page.t("scenario.compare.short_title") }} · {{ page.t(module.name_key()) }}{% endblock %}
+{% block scripts %}<script src="{{ page.asset("js/simulator.js") }}" defer></script>{% endblock %}
+{% block content %}
+<div class="simulator-head">
+  <h1 class="page-title">{{ comparison.title }}</h1>
+  <a href="{{ module.path() }}/scenarios" class="button">{{ page.t("scenario.saved_ones") }}</a>
+</div>
+<p class="muted-text">{{ comparison.caution }}{% if !comparison.emphasis.is_empty() %} <strong id="compare-warning">{{ comparison.emphasis }}</strong>{{ comparison.after_emphasis }}{% endif %}</p>
+
+<div class="d-md-none">
+  <div class="choice-pills" role="tablist">
+    {% for column in &comparison.columns %}{% call sim::tab("scenario", loop.index, page.shortened(column.scenario.name), loop.first, "") %}{% endcall %}{% endfor %}
+  </div>
+  {% for column in &comparison.columns %}{% let rank = loop.index0 %}{% let scenario = &column.scenario %}
+  <section class="tab-panel" id="scenario-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-scenario-{{ loop.index }}" tabindex="0"{% if !loop.first %} data-not-chosen{% endif %}>
+    <div class="compared-head">
+      <a href="{{ module.path() }}/scenarios/{{ scenario.id }}" class="name-link">{{ scenario.name }}</a>
+      <div class="muted-text">{{ column.subject }} · {{ page.scenario_change(scenario) }}</div>
+      {% call sim::notices(column.notices) %}{% endcall %}
+    </div>
+    {% for section in &comparison.sections %}
+    {% if !section.title.is_empty() %}<h2 class="block-title">{{ section.title }}</h2>{% endif %}
+    <dl class="detail-lines">
+      {% for row in &section.rows %}{% let cell = row.cell(rank) %}
+      <div class="{{ row.class }}{% if cell.is_best %} best-value{% endif %}"><dt>{{ row.label }}</dt><dd>{{ cell.text }}{% if cell.is_best %}<span class="visually-hidden"> ({{ comparison.best }})</span>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+
+<div class="table-frame d-none d-md-block" tabindex="0" role="region" aria-label="{{ page.t("scenario.compare.side_by_side") }}">
+  <table class="figures-table compared-table">
+    <thead>
+      <tr>
+        <td></td>
+        {% for column in &comparison.columns %}{% let scenario = &column.scenario %}
+        <th scope="col">
+          <a href="{{ module.path() }}/scenarios/{{ scenario.id }}" class="name-link">{{ scenario.name }}</a>
+          <div class="muted-text">{{ column.subject }} · {{ page.person(scenario.updated_by) }}, {{ page.day(scenario.updated_at) }}</div>
+          {% call sim::notices(column.notices) %}{% endcall %}
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for section in &comparison.sections %}
+      {% if !section.title.is_empty() %}<tr class="section-line"><th scope="rowgroup" colspan="{{ comparison.columns.len() + 1 }}">{{ section.title }}</th></tr>{% endif %}
+      {% for row in &section.rows %}
+      <tr class="{{ row.class }}"><th scope="row">{{ row.label }}</th>{% for cell in &row.cells %}<td{% if cell.is_best %} class="best-value"{% endif %}>{{ cell.text }}{% if cell.is_best %}<span class="visually-hidden"> ({{ comparison.best }})</span>{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

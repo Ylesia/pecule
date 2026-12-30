@@ -1,0 +1,67 @@
+{# Account whose value is typed by hand: what it returned, its balances, its contributions. #}
+{% let performance = &manual.performance %}
+{% let currency = account.currency.as_str() %}
+<section class="item-block">
+  <h2 class="section-title">{{ page.t("wealth.performance.title") }}</h2>
+  {% if performance.is_value_outdated %}
+  <p class="edit-text mb-0"><strong>{{ page.t("wealth.balance.value_to_update") }}</strong>{{ page.t("wealth.colon") }} {% if let Some((date, _)) = manual.latest %}{{ page.typed_after(performance.contributed_after, currency, date) }}{% else %}{{ page.t("wealth.performance.type_a_balance") }}{% endif %}</p>
+  {% endif %}
+  <dl class="figures">
+    <div><dt>{{ page.t("wealth.performance.contributed") }}</dt><dd>{% if let Some(total) = performance.total_contributed %}{{ page.money_in(total, currency) }}{% else %}–{% endif %}</dd></div>
+    <div><dt>{{ page.t("wealth.gain") }}</dt><dd>{% if let Some(gain) = performance.gain %}{% call wealth::gain_text(page, gain, currency) %}{% endcall %}{% else %}–{% endif %}</dd></div>
+    <div>
+      <dt>{{ page.t("wealth.yearly_return.name") }} {% call info::info(page, "yearly-return", page.t("wealth.yearly_return.about"), page.t("wealth.yearly_return.help_manual")) %}{% endcall %}</dt>
+      <dd>{{ page.yearly_return(view.annualised_return) }}</dd>
+    </div>
+  </dl>
+  {% if view.valued.contributions.is_empty() %}<p class="muted-text mb-0">{{ page.t("wealth.performance.no_contribution") }}</p>{% endif %}
+</section>
+
+<div class="two-lists">
+  <section class="list-block" id="balances">
+    <h2 class="section-title">{{ page.t("wealth.balance.history") }}</h2>
+    {# Open to correct a balance, or when something typed is wrong. #}
+    <details class="balance-form"{% if form.edited.is_some() || !form.state.is_valid() %} open{% endif %}>
+      <summary class="button" title="{{ page.t("wealth.balance.new") }}">{{ page.icon("plus") }} {{ page.t("wealth.value") }}</summary>
+      <form method="post" class="panel stacked-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+        <h3 class="block-title">{% if let Some(edited) = form.edited %}{{ page.with("wealth.balance.edit_title", "date", page.date(edited.date)) }}{% else %}{{ page.t("wealth.balance.new") }}{% endif %}</h3>
+        {% call fields::field("balance", page.t("wealth.value"), "", form.state.error("balance")) %}
+        <button type="button" class="button round-button" data-reverse="balance" aria-label="{{ page.t("wealth.action.reverse_sign") }}">±</button>
+        <input type="text" name="balance" id="balance" class="form-control form-control-lg text-end" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("wealth.field.amount_placeholder") }}" required{% if form.edited.is_some() || !form.state.is_valid() %} autofocus{% endif %} aria-describedby="balance-unit" value="{{ form.state.value("balance") }}">
+        <span class="unit" id="balance-unit">{{ page.unit(currency) }}</span>
+        {% endcall %}
+        {% call fields::field("date", page.t("wealth.balance.date"), "", form.state.error("date")) %}
+        <input type="date" name="date" id="date" class="form-control" min="1900-01-01" max="2100-12-31" required{% if form.edited.is_some() %} disabled{% endif %} value="{{ form.state.value("date") }}">
+        {% endcall %}
+        {% call fields::field("note", page.t("wealth.field.note"), "", form.state.error("note")) %}
+        <input type="text" name="note" id="note" class="form-control" maxlength="200" placeholder="{{ page.t("wealth.field.note_placeholder") }}" value="{{ form.state.value("note") }}">
+        {% endcall %}
+        {% if form.edited.is_none() %}<p class="muted-text mb-0">{{ page.t("wealth.balance.same_date") }}</p>{% endif %}
+        <div class="form-actions">
+          <button type="submit" class="button button-primary">{{ page.t("wealth.action.save") }}</button>
+          {% if form.edited.is_some() %}<a class="button" href="/wealth/accounts/{{ account.id }}">{{ page.t("wealth.action.cancel") }}</a>{% endif %}
+        </div>
+      </form>
+    </details>
+    <ul class="rows balances">
+      {% for balance in manual.balances.iter() %}
+      <li class="typed-row">
+        <div class="row-name">
+          <div>{{ page.date(balance.date) }}</div>
+          {% if !balance.note.is_empty() %}<div class="muted-text">{{ balance.note }}</div>{% endif %}
+        </div>
+        <span class="amount">{{ page.money_in(balance.value, currency) }}</span>
+        <div class="icon-buttons">
+          <a href="?balance={{ balance.id }}#balances" class="icon-button" title="{{ page.t("wealth.action.edit") }}" aria-label="{{ page.with("wealth.balance.edit_title", "date", page.date(balance.date)) }}">{{ page.icon("edit") }}</a>
+          <a href="/wealth/balances/{{ balance.id }}/delete" class="icon-button danger-icon" title="{{ page.t("wealth.action.delete") }}" aria-label="{{ page.with("wealth.balance.delete_label", "date", page.date(balance.date)) }}">{{ page.icon("delete") }}</a>
+        </div>
+      </li>
+      {% else %}
+      <li class="empty-row">{{ page.t("wealth.balance.none") }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% call wealth::contributions(page, view) %}{% endcall %}
+</div>

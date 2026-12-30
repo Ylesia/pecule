@@ -1,0 +1,59 @@
+{# Top of a simulator. The panel is outside the form: typing a name does not start a calculation.
+   The buttons send what is typed in the form with the name, by POST, never in the address. #}
+<div class="simulator-head">
+  <h1 class="page-title">{{ head.title }}{% if let Some(scenario) = &head.scenario %} <span class="scenario-name">· {{ scenario.name }}</span>{% endif %}</h1>
+  {% if let Some(f) = &head.field %}{% call sim::field(page, f) %}{% endcall %}{% endif %}
+  <a href="{{ head.base }}/scenarios" class="button">{{ page.t("scenario.saved_ones") }}</a>
+  {% if let Some(scenario) = &head.scenario %}
+  {# One click is enough: name and notes are sent even when the panel is closed. #}
+  <button type="button" class="button button-primary" id="save-scenario" hx-post="{{ head.base }}/scenarios/{{ scenario.id }}/save" hx-include="#{{ head.form_id }}, #open-scenario" hx-target="#scenario-message">{{ page.t("scenario.save") }}</button>
+  {% endif %}
+  <details class="scenario-panel" id="scenario-panel">
+    <summary class="button{% if head.scenario.is_none() %} button-primary{% endif %}">{% if head.scenario.is_some() %}{{ page.t("scenario.saved_one") }}{% else %}{{ page.t("scenario.save") }}{% endif %} {{ page.icon("chevron") }}</summary>
+    <div class="scenario-menu stacked-form">
+      {% if let Some(scenario) = &head.scenario %}
+      <p class="muted-text mb-0">{{ page.scenario_history(scenario) }}</p>
+      <div id="open-scenario" class="stacked-form">
+        <div class="field">
+          <label for="scenario-name">{{ page.t("scenario.name") }}</label>
+          <div class="field-input"><input type="text" id="scenario-name" name="name" value="{{ scenario.name }}" maxlength="100" required class="form-control" autocomplete="off"></div>
+        </div>
+        {% if head.has_notes %}
+        <div class="field">
+          <label for="scenario-notes">{{ page.t("scenario.notes") }}</label>
+          <div class="field-input"><textarea id="scenario-notes" name="notes" rows="2" class="form-control">{{ scenario.notes }}</textarea></div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="form-actions">
+        <form method="post" action="{{ head.base }}/scenarios/{{ scenario.id }}/duplicate" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+          <button type="submit" class="button" title="{{ page.t("scenario.duplicate_help") }}">{{ page.t("scenario.duplicate") }}</button>
+        </form>
+        <a href="{{ head.base }}" class="button">{{ page.t("scenario.new_simulation") }}</a>
+        <a href="{{ head.base }}/scenarios/{{ scenario.id }}/delete" class="button down-text">{{ page.t("scenario.delete") }}</a>
+      </div>
+      <details class="new-scenario" id="copy-scenario">
+        <summary>{{ page.t("scenario.save_as_new") }}</summary>
+        <div class="stacked-form">
+          <p class="muted-text mb-0">{{ page.with("scenario.save_as_new_help", "name", scenario.name) }}</p>
+          {% call new_scenario(page.t("scenario.new_name"), page.t("scenario.create"), "", "") %}{% endcall %}
+        </div>
+      </details>
+      {% else %}
+      <h2 class="section-title">{{ page.t("scenario.save_this") }}</h2>
+      {% call new_scenario(page.t("scenario.first_name"), page.t("scenario.save_as_scenario"), head.example_name, " button-primary") %}{% endcall %}
+      {% endif %}
+    </div>
+  </details>
+</div>
+{% if head.scenario.is_some() %}<div id="scenario-message" aria-live="polite"></div>{% endif %}
+
+{% macro new_scenario(label, button, example, class) %}
+<div id="new-scenario" class="field">
+  <label for="new-scenario-name">{{ label }}</label>
+  <div class="field-input"><input type="text" id="new-scenario-name" name="name" maxlength="100" required class="form-control"{% if !example.is_empty() %} placeholder="{{ example }}"{% endif %} autocomplete="off"></div>
+</div>
+<div id="new-scenario-message" aria-live="polite"></div>
+<button type="button" class="button{{ class }}" hx-post="{{ head.base }}/scenarios/new" hx-include="#{{ head.form_id }}, #new-scenario" hx-target="#new-scenario-message">{{ button }}</button>
+{% endmacro %}

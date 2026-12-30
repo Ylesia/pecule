@@ -1,0 +1,103 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.id, s.name, s.notes, s.inputs AS \"inputs: Json<BTreeMap<String, String>>\",\n                  COALESCE(mc.name, uc.username) AS created_by,\n                  COALESCE(mu.name, uu.username) AS updated_by,\n                  s.created_at AS \"created_at: SqlTimestamp\",\n                  s.updated_at AS \"updated_at: SqlTimestamp\"\n           FROM scenarios s\n           LEFT JOIN users uc ON uc.id = s.created_by LEFT JOIN members mc ON mc.user_id = uc.id\n           LEFT JOIN users uu ON uu.id = s.updated_by LEFT JOIN members mu ON mu.user_id = uu.id\n           WHERE s.module = $1 AND ($2::bigint[] IS NULL OR s.id = ANY($2))\n           ORDER BY s.updated_at DESC, s.id DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "notes",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "notes"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "inputs: Json<BTreeMap<String, String>>",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "inputs"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "created_by",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "updated_by",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "updated_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "scenarios",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "65625dbc2eea6964948da089ea70b405d32b7b163a90a1d7773226ae72848679"
+}

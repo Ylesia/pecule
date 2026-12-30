@@ -1,0 +1,84 @@
+{
+  "function": "wealth::reference_dates",
+  "reference": "patrimoine.calculs.dates_reference",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "today": "2027-01-01"
+      },
+      "expected": {
+        "previous_day": "2026-12-31",
+        "previous_month_end": "2026-12-31",
+        "previous_year_end": "2026-12-31"
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "today": "2028-03-01"
+      },
+      "expected": {
+        "previous_day": "2028-02-29",
+        "previous_month_end": "2028-02-29",
+        "previous_year_end": "2027-12-31"
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "today": "2026-12-29"
+      },
+      "expected": {
+        "previous_day": "2026-12-28",
+        "previous_month_end": "2026-11-30",
+        "previous_year_end": "2025-12-31"
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "today": "2026-03-31"
+      },
+      "expected": {
+        "previous_day": "2026-03-30",
+        "previous_month_end": "2026-02-28",
+        "previous_year_end": "2025-12-31"
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "today": "2028-02-29"
+      },
+      "expected": {
+        "previous_day": "2028-02-28",
+        "previous_month_end": "2028-01-31",
+        "previous_year_end": "2027-12-31"
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "today": "2026-05-31"
+      },
+      "expected": {
+        "previous_day": "2026-05-30",
+        "previous_month_end": "2026-04-30",
+        "previous_year_end": "2025-12-31"
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "today": "2026-01-08"
+      },
+      "expected": {
+        "previous_day": "2026-01-07",
+        "previous_month_end": "2025-12-31",
+        "previous_year_end": "2025-12-31"
+      }
+    }
+  ]
+}

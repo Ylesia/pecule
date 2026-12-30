@@ -1,0 +1,117 @@
+{# Parts shared by the wealth pages. #}
+
+{# A total in euros, or a dash when nothing could be counted: never a false zero. #}
+{% macro total(page, v) %}
+{% if v.is_complete() || !v.total_eur.is_zero() %}<span class="text-nowrap">{{ page.money(v.total_eur) }}</span>{% else %}–{% endif %}
+{% endmacro %}
+
+{# "+167.07 € (+15.7 %)", green or red. #}
+{% macro gain_text(page, gain, currency) %}
+<span class="{{ page.gain_class(gain.amount) }}"><span class="text-nowrap">{{ page.signed_money_in(gain.amount, currency) }}</span>{% if gain.percentage.is_some() %} <span class="text-nowrap">({{ page.signed_percentage(gain.percentage) }})</span>{% endif %}</span>
+{% endmacro %}
+
+{% macro total_gain(page, v) %}
+{% if let Some(gain) = v.gain() %}{% call gain_text(page, gain, "EUR") %}{% endcall %}{% else %}<span class="muted-text">–</span>{% endif %}
+{% endmacro %}
+
+{# Change of a line of a list. The amount is in euros, when it is known. #}
+{% macro row_change(page, change, amount) %}
+{% if change.amount.is_zero() %}<div class="muted-text">{{ page.t("wealth.stable") }}</div>
+{% else %}<div class="row-change {{ page.change_class(change.amount) }}">{% if let Some(amount) = amount %}<span class="text-nowrap">{{ page.signed_money(amount) }}</span>{% endif %}{% if change.percentage.is_some() %} <span class="text-nowrap">{{ page.signed_percentage(change.percentage) }}</span>{% endif %}</div>{% endif %}
+{% if change.is_fallback %}<div class="muted-text">{{ page.with("wealth.since_date", "date", page.date(change.reference_date)) }}</div>{% endif %}
+{% endmacro %}
+
+{# Part of a total that was converted at the rate of the day. #}
+{% macro converted(page, v) %}
+{% for (currency, sum) in v.converted.iter() %}<div class="converted-line text-body-secondary text-nowrap">{{ page.converted(sum, currency) }}</div>{% endfor %}
+{% endmacro %}
+
+{# What a total leaves aside: currencies without a rate, holdings without a price. #}
+{% macro missing(page, v) %}
+{% for (currency, sum) in v.unconverted.iter() %}<div class="edit-text">{{ page.with("wealth.not_converted", "amount", page.money_in(sum, currency)) }}</div>{% endfor %}
+{% if v.missing_price_count > 0 %}<div class="small-text text-danger">{{ page.count("wealth.price.missing_count", v.missing_price_count as usize) }}</div>{% endif %}
+{% endmacro %}
+
+{# Change over the chosen period, under the main figure. #}
+{% macro period_change(page, curve) %}
+{% if let Some(change) = curve.change %}
+<p class="period-change">
+  <strong class="{{ page.change_class(change.amount) }}"><span class="text-nowrap">{{ change.text }}</span>{% if change.percentage.is_some() %} <span class="text-nowrap">({{ page.signed_percentage(change.percentage) }})</span>{% endif %}</strong>
+  <span class="muted-text">{{ change.since }}{% if !change.mention.is_empty() %} · {{ change.mention }}{% endif %}</span>
+</p>
+{% endif %}
+{% endmacro %}
+
+{# Real links: they work without JavaScript, and the choice is in the address. #}
+{% macro choices(curve, all) %}
+{% for choice in all.iter() %}<a id="{{ choice.id }}" class="choice-pill"{% if choice.is_chosen %} aria-current="true"{% endif %} href="{{ choice.link.page }}" hx-get="{{ choice.link.part }}" hx-replace-url="{{ choice.link.page }}" hx-target="{{ curve.target }}" hx-swap="outerHTML" hx-sync="{{ curve.sync() }}:replace">{{ choice.label }}</a>
+{% endfor %}
+{% endmacro %}
+
+{# The same curve everywhere: wealth, account, asset. The section around it is in the page. #}
+{% macro curve_block(page, curve) %}
+<div class="curve-block">
+  {# Present choices, sent again by the refresh of every minute. #}
+  {% for (name, value) in curve.address.parameters.iter() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+  <h2 class="visually-hidden">{{ curve.title }}</h2>
+  {% if curve.change.is_some() %}
+  <div class="curve-area"><canvas data-curve="curve-data" role="img" aria-label="{{ curve.description(page) }}"></canvas></div>
+  <script type="application/json" id="curve-data">{{ curve.data }}</script>
+  {% if let Some(cost) = curve.average_cost %}<p class="curve-note"><span class="dashed-mark" aria-hidden="true"></span> {{ page.with("wealth.curve.present_cost", "price", cost) }}</p>{% endif %}
+  {% if curve.has_invested %}<p class="curve-note"><span class="solid-mark" aria-hidden="true"></span> {{ page.t("wealth.value") }} <span class="dashed-mark ms-3" aria-hidden="true"></span> {{ page.t("wealth.curve.invested_capital") }}{{ curve.contributions_note }}</p>{% endif %}
+  {% if curve.incomplete_count > 0 %}<p class="curve-note edit-text">◇ {{ page.count("wealth.curve.incomplete_days", curve.incomplete_count) }}</p>{% endif %}
+  {% else %}
+  <p class="curve-note">{{ page.t("wealth.curve.too_short") }}</p>
+  {% endif %}
+  <div class="choice-pills period-pills" role="group" aria-label="{{ page.t("wealth.period.label") }}">
+    {% call choices(curve, curve.periods) %}{% endcall %}
+  </div>
+  {% if curve.change.is_some() %}
+  <details class="curve-values" id="curve-values">
+    <summary>{{ page.t("wealth.curve.table") }}</summary>
+    <div class="values-frame">
+      <table class="table table-sm mb-0">
+        <thead><tr><th scope="col">{{ page.t("wealth.field.date") }}</th><th scope="col" class="text-end">{{ page.t("wealth.value") }}</th>{% if curve.has_invested %}<th scope="col" class="text-end">{{ page.t("wealth.curve.invested_short") }}</th>{% endif %}</tr></thead>
+        <tbody>
+          {% for row in curve.rows.iter().rev() %}
+          <tr><td>{{ row.date }}{% if row.is_current %} {{ page.t("wealth.curve.current") }}{% endif %}</td><td class="text-end">{{ row.text }}{% if !row.is_complete %} <span class="edit-text">{{ page.t("wealth.curve.incomplete") }}</span>{% endif %}</td>{% if curve.has_invested %}<td class="text-end">{% if let Some(invested) = row.invested %}{{ invested }}{% else %}–{% endif %}</td>{% endif %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro back(page, address, text) %}
+<a class="back-link" href="{{ address }}">{{ page.icon("back") }} {{ text }}</a>
+{% endmacro %}
+
+{# Contributions, withdrawals and opening amount of an account. #}
+{% macro contributions(page, view) %}
+{% let currency = view.account().currency.as_str() %}
+<section class="list-block">
+  <h2 class="section-title">{{ page.t("wealth.contribution.many") }}</h2>
+  <a href="/wealth/accounts/{{ view.account().id }}/contributions/new" class="button">{{ page.icon("plus") }} <span><span class="visually-hidden">+ </span>{{ page.t("wealth.contribution.one") }}</span></a>
+  <ul class="rows contributions">
+    {% for contribution in view.valued.contributions.iter() %}
+    {% let left_out = view.left_out(page, contribution) %}
+    <li class="typed-row">
+      <div class="row-name">
+        <div>{{ page.date(contribution.date) }} · {{ page.contribution_kind(contribution.kind) }}</div>
+        {% if !contribution.label.is_empty() %}<div class="muted-text">{{ contribution.label }}</div>{% endif %}
+        {% if !left_out.is_empty() %}<div class="edit-text">{{ left_out }}</div>{% endif %}
+      </div>
+      <span class="amount{% if contribution.amount.is_sign_negative() %} text-danger{% endif %}">{{ page.signed_money_in(contribution.amount, currency) }}</span>
+      <div class="icon-buttons">
+        <a href="/wealth/contributions/{{ contribution.id }}/edit" class="icon-button" title="{{ page.t("wealth.action.edit") }}" aria-label="{{ page.with("wealth.contribution.edit_label", "date", page.date(contribution.date)) }}">{{ page.icon("edit") }}</a>
+        <a href="/wealth/contributions/{{ contribution.id }}/delete" class="icon-button danger-icon" title="{{ page.t("wealth.action.delete") }}" aria-label="{{ page.with("wealth.contribution.delete_label", "date", page.date(contribution.date)) }}">{{ page.icon("delete") }}</a>
+      </div>
+    </li>
+    {% else %}
+    <li class="empty-row">{{ page.t("wealth.contribution.none") }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endmacro %}

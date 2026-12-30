@@ -1,0 +1,26 @@
+{
+  "status": {
+    "timestamp": "2026-12-17T13:05:00.000Z",
+    "error_code": 0,
+    "error_message": null,
+    "credit_count": 1
+  },
+  "data": {
+    "1": {
+      "id": 1,
+      "name": "Bitcoin",
+      "symbol": "BTC",
+      "quote": {
+        "EUR": {"price": 84123.456789123, "last_updated": "2026-12-17T13:02:00.000Z"}
+      }
+    },
+    "1027": {
+      "id": 1027,
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "quote": {
+        "EUR": {"price": 3210.5, "last_updated": "2026-12-17T13:01:00.000Z"}
+      }
+    }
+  }
+}

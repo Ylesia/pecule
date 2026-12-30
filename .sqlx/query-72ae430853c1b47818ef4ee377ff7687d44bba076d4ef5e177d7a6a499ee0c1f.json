@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id AS asset_id, p.date AS \"date!: SqlDate\", p.price AS \"price!\"\n           FROM assets a\n           CROSS JOIN LATERAL (\n               (SELECT date, price, 1 AS choice FROM daily_prices\n                WHERE asset_id = a.id AND currency = a.currency AND date <= $2 AND date < $3\n                ORDER BY date DESC LIMIT 1)\n               UNION ALL\n               (SELECT date, price, 2 FROM daily_prices\n                WHERE asset_id = a.id AND currency = a.currency AND date < $3\n                ORDER BY date LIMIT 1)\n               ORDER BY choice LIMIT 1\n           ) p\n           WHERE a.id = ANY($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "asset_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "date!: SqlDate",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "price!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "72ae430853c1b47818ef4ee377ff7687d44bba076d4ef5e177d7a6a499ee0c1f"
+}

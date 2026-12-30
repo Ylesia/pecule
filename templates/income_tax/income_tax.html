@@ -1,0 +1,64 @@
+{% extends "simulator/page.html" %}
+{% import "simulator/_macros.html" as sim %}
+{% import "income_tax/_macros.html" as tax %}
+{% block title %}{{ page.t("module.income_tax") }}{% endblock %}
+{% block scripts %}<script src="{{ page.asset("js/simulator.js") }}" defer></script>{% endblock %}
+{% block head %}
+{% call tax::tabs(page, tab) %}{% endcall %}
+{% include "simulator/_head.html" %}
+<p class="simulator-intro muted-text">
+  {% if head.scenario.is_some() %}{{ page.t("income_tax.intro.scenario") }}{% else %}{{ page.t("income_tax.intro.example") }}{% endif %}
+  <strong>{{ page.t("income_tax.intro.nothing_saved") }}</strong>{{ page.t("income_tax.intro.unsaved") }}
+  {{ page.t("income_tax.intro.who") }}
+</p>
+{% if let Some(scenario) = &head.scenario %}<p><a class="button" id="see-rates" href="/income-tax/withholding?scenario={{ scenario.id }}">{{ page.t("income_tax.see_rates") }}</a> <span class="muted-text">{{ page.t("income_tax.see_rates_help") }}</span></p>{% endif %}
+{% endblock %}
+{% block width %} wide-simulator{% endblock %}
+{% block form %}
+{# Calculated 0.6 s after the last key, by POST. The year is next to the title, outside the form
+   in the page, but it is one of its fields: hence "from:#year". #}
+<form id="income-tax-form" class="panel" method="post" action="/income-tax/results"
+      hx-post="/income-tax/results"
+      hx-trigger="input delay:600ms, input from:#year delay:600ms, submit"
+      hx-target="#results"
+      hx-sync="this:replace"
+      hx-indicator="#calculating"
+      data-conditional-fields
+      autocomplete="off"
+      novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <input type="hidden" name="open_steps" value="1">
+  <input type="hidden" name="open_advice" value="">
+  {% for f in &form.filing %}{% call sim::buttons(f) %}{% endcall %}{% endfor %}
+  {% call tax::partners(page, form.partners) %}{% endcall %}
+  {% call sim::fold("section-household", page.t("income_tax.section.household"), page.t("income_tax.section.household_summary"), form.household.is_open, "") %}{% for group in &form.household.groups %}{% call sim::fields(page, group.fields) %}{% endcall %}{% endfor %}{% endcall %}
+  {% call sim::fold("section-capital", page.t("income_tax.section.capital"), "", form.capital.is_open, "") %}
+  <p class="muted-text">{{ page.t("income_tax.section.capital_help") }}</p>
+  {% call tax::groups(page, form.capital.groups) %}{% endcall %}
+  {% endcall %}
+  {% call sim::fold("section-benefits", page.t("income_tax.section.benefits"), page.t("income_tax.section.benefits_summary"), form.benefits.is_open, "") %}{% call tax::groups(page, form.benefits.groups) %}{% endcall %}{% endcall %}
+  {% let rental = &form.rental %}
+  {% call sim::fold("section-rental", page.t("income_tax.section.rental"), "", rental.is_open, "") %}
+  {% for f in &rental.mode %}{% call sim::field(page, f) %}{% endcall %}{% endfor %}
+  <div class="rental-choice" data-visible-if="rental_mode:typed">
+    {% for f in &rental.regime %}{% call sim::field(page, f) %}{% endcall %}{% endfor %}
+    {% call sim::fields(page, rental.amounts) %}{% endcall %}
+  </div>
+  {% if rental.is_import_shown %}
+  <div class="rental-choice" data-visible-if="rental_mode:scenario">
+    {% call sim::fields(page, rental.scenario) %}{% endcall %}
+    {% if rental.is_module_enabled && !rental.has_scenarios %}<p class="mb-0">{{ page.t("income_tax.rental.none_saved") }} <a href="/rental">{{ page.t("income_tax.rental.create_one") }}</a>.</p>{% endif %}
+    {% call tax::copy(page, rental.copy, false) %}{% endcall %}
+    {% if rental.is_module_enabled %}
+    {# Not a submit button: the Enter key in a field must not use it. #}
+    <button type="button" class="button" id="refresh-rental" hx-post="/income-tax/results" hx-trigger="click" hx-target="#results" hx-sync="#income-tax-form:replace" hx-indicator="#calculating">{{ page.t("income_tax.rental.refresh") }}</button>
+    <p class="muted-text mb-0">{{ page.t("income_tax.rental.about_import") }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+  <p class="muted-text">{{ page.t("income_tax.rental.one_property") }}</p>
+  {% endcall %}
+  <noscript><button type="submit" class="button button-primary">{{ page.t("simulator.calculate") }}</button></noscript>
+</form>
+{% endblock %}
+{% block results %}{% include "income_tax/_result_body.html" %}{% endblock %}

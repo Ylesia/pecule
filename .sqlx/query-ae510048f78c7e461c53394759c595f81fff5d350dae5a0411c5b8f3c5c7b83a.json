@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM budget_entries WHERE recurring_entry_id = $1 AND status = 'expected' AND month > $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ae510048f78c7e461c53394759c595f81fff5d350dae5a0411c5b8f3c5c7b83a"
+}

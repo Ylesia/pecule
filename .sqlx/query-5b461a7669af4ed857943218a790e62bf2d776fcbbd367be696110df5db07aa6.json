@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE settings SET language = $1, rental_enabled = $2, income_tax_enabled = $3, loan_enabled = $4, setup_done = TRUE, updated_at = now() WHERE NOT setup_done",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bool",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5b461a7669af4ed857943218a790e62bf2d776fcbbd367be696110df5db07aa6"
+}

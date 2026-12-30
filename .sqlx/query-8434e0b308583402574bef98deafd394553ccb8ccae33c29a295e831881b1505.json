@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO login_log (user_id, address, outcome)\n         VALUES ((SELECT id FROM users WHERE lower(username) = lower($1)), $2, $3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8434e0b308583402574bef98deafd394553ccb8ccae33c29a295e831881b1505"
+}

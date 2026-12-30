@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE price_source_incidents SET recovery_sent = TRUE WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3deab6b7be5a6a474b68260f511665014dfaced3b3bcfbeca7ab060562667f90"
+}

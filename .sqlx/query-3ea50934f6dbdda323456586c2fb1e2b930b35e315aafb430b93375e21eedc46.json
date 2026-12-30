@@ -1,0 +1,92 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT agent_name, tool, parameters, called_at AS \"called_at: SqlTimestamp\",\n                  duration_ms, succeeded\n           FROM agent_calls\n           WHERE ($1 = '' OR agent_name = $1) AND ($2 = '' OR tool = $2)\n             AND ($3::boolean IS NULL OR succeeded = $3)\n           ORDER BY called_at DESC, id DESC LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "agent_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "agent_name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "tool",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "tool"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "parameters",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "parameters"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "called_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "called_at"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "duration_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "succeeded",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "agent_calls",
+            "name": "succeeded"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Bool",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3ea50934f6dbdda323456586c2fb1e2b930b35e315aafb430b93375e21eedc46"
+}

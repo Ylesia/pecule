@@ -1,0 +1,44 @@
+{% extends "simulator/page.html" %}
+{% import "simulator/_macros.html" as sim %}
+{% block title %}{{ page.t("module.loan") }}{% endblock %}
+{% block scripts %}
+<script src="{{ page.asset("vendor/chartjs/chart.umd.min.js") }}" defer></script>
+<script src="{{ page.asset("js/curves.js") }}" defer></script>
+<script src="{{ page.asset("js/simulator.js") }}" defer></script>
+{% endblock %}
+{% block head %}
+{% include "simulator/_head.html" %}
+<p class="simulator-intro muted-text">
+  {% if head.scenario.is_some() %}{{ page.t("loan.intro.scenario") }}{% else %}{{ page.t("loan.intro.example") }}{% endif %}
+  <strong>{{ page.t("loan.intro.nothing_saved") }}</strong>{{ page.t("loan.intro.lost") }}
+</p>
+{% endblock %}
+{% block form %}
+{# Calculated 0.6 s after the last key, by POST. The buttons "With" and "Without" of the schedule
+   are in the results, but belong to the form. #}
+<form id="loan-form" class="panel" method="post" action="/loan/results"
+      hx-post="/loan/results"
+      hx-trigger="input delay:600ms, submit, change from:#results"
+      hx-target="#results"
+      hx-sync="this:replace"
+      hx-indicator="#calculating"
+      data-conditional-fields
+      autocomplete="off"
+      novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <input type="hidden" name="open_schedule" value="">
+  {% for f in &form.situation %}{% call sim::buttons(f) %}{% endcall %}{% endfor %}
+  <div class="section-content">
+    <h2 class="section-title table-title">{{ page.t("loan.section.loan") }}</h2>
+    {% call sim::fields(page, form.loan) %}{% endcall %}
+  </div>
+  <details class="simulator-section" id="insurance-section" open>
+    <summary><h2 class="section-title">{{ page.t("loan.section.insurance") }}<span data-visible-if="situation:new"> {{ page.t("loan.section.and_fees") }}</span></h2></summary>
+    <div class="section-content">{% call sim::fields(page, form.insurance) %}{% endcall %}</div>
+  </details>
+  {% call sim::fold("prepayment-section", page.t("loan.section.prepayment"), page.t("loan.section.optional"), form.is_prepayment_open, "") %}{% call sim::fields(page, form.prepayment) %}{% endcall %}{% endcall %}
+  {% call sim::fold("debt-ratio-section", page.t("loan.section.debt_ratio"), page.t("loan.section.optional"), form.is_debt_ratio_open, "") %}{% call sim::fields(page, form.debt_ratio) %}{% endcall %}{% endcall %}
+  <noscript><button type="submit" class="button button-primary">{{ page.t("simulator.calculate") }}</button></noscript>
+</form>
+{% endblock %}
+{% block results %}{% include "loan/_results.html" %}{% endblock %}

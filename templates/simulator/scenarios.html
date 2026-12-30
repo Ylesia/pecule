@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "simulator/_macros.html" as sim %}
+{% block title %}{{ page.t("scenario.list_title") }} · {{ page.t(module.name_key()) }}{% endblock %}
+{% block content %}
+<div class="simulator-head">
+  <h1 class="page-title">{{ title }}</h1>
+  <a href="{{ module.path() }}" class="button">{{ page.t("scenario.new_simulation") }}</a>
+</div>
+{% if scenarios.is_empty() %}
+<p class="empty-row">{{ empty_text }}</p>
+{% else %}
+{# GET: only numbers of scenarios go in the address (?ids=1&ids=2), never an amount. #}
+<form method="get" action="{{ module.path() }}/compare">
+  <p class="muted-text">{{ instructions }}</p>
+  <ul class="rows scenario-rows">
+    {% for listed in &scenarios %}{% let scenario = &listed.scenario %}
+    <li class="scenario-row">
+      <label class="scenario-box"><input class="form-check-input" type="checkbox" name="ids" value="{{ scenario.id }}" id="compare-{{ scenario.id }}" aria-label="{{ page.with("scenario.compare_this", "name", scenario.name) }}"></label>
+      <div class="row-text">
+        <a href="{{ module.path() }}/scenarios/{{ scenario.id }}" class="name-link">{{ scenario.name }}</a>
+        <div class="muted-text">{{ listed.subject }} · {{ page.scenario_authors(scenario) }}</div>
+        {% if !scenario.notes.is_empty() %}<div class="muted-text text-truncate">{{ scenario.notes }}</div>{% endif %}
+      </div>
+      <div class="scenario-figures">
+        {% if !listed.figure.is_empty() %}<div class="amount {{ listed.figure_class }}">{{ listed.figure }}</div>{% endif %}
+        {% for detail in &listed.details %}<div class="muted-text">{{ detail }}</div>{% endfor %}
+        {% call sim::notices(listed.notices) %}{% endcall %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <button type="submit" class="button button-primary">{{ page.t("scenario.compare_selection") }}</button>
+</form>
+{% endif %}
+{% endblock %}

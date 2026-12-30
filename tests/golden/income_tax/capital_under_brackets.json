@@ -1,0 +1,2203 @@
+{
+  "function": "income_tax::capital_under_brackets",
+  "reference": "impots.calculs.capital_au_bareme",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "6918.84",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "3610.69",
+              "dividends": "0",
+              "interest": "6364.81",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "2581.04",
+          "social_contributions": "1581.08",
+          "withheld_tax": "19538.02",
+          "credit_advances": "132.88",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2031,
+          "brackets": [
+            {
+              "above": "9100",
+              "rate": "0.11"
+            },
+            {
+              "above": "20500",
+              "rate": "0.30"
+            },
+            {
+              "above": "41000",
+              "rate": "0.41"
+            },
+            {
+              "above": "60700",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "910",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.095",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "4100",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "6364.81",
+        "426.44227"
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "1341.79",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "5657.75",
+          "per": "2953.32",
+          "support_paid": "0",
+          "deductible_csg": "505.5",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "1132.56",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "16634.93",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "2843.25",
+          "credits": "0",
+          "social_contributions": "1975.19",
+          "withheld_tax": "11969.47",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "0",
+              "actual_work_expenses": "4044.84",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "6753.56",
+              "capital_tax_withheld": "830.51"
+            },
+            {
+              "taxable_salary": "14719.17",
+              "overtime": "0",
+              "actual_work_expenses": "6839.19",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "8242.1",
+              "capital_tax_withheld": "1497.93"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "801.47",
+          "reductions": "0",
+          "credits": "1033.53",
+          "social_contributions": "1809.98",
+          "withheld_tax": "19626.11",
+          "credit_advances": "0",
+          "is_capital_under_brackets": true
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "14995.66",
+        "1004.70922"
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "4191.58",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "194.81",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "392.88",
+          "withheld_tax": "10618.13",
+          "credit_advances": "196.6",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "218323.19",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "6473.73",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 1,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "2637.45",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "735.29",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2031,
+          "brackets": [
+            {
+              "above": "9100",
+              "rate": "0.11"
+            },
+            {
+              "above": "20500",
+              "rate": "0.30"
+            },
+            {
+              "above": "41000",
+              "rate": "0.41"
+            },
+            {
+              "above": "60700",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "910",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.095",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "4100",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "2566.4",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "1802.05"
+            }
+          ],
+          "children": 2,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "341.73",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "1430.16",
+          "social_contributions": "0",
+          "withheld_tax": "1127.85",
+          "credit_advances": "315.25",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "92871.7",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "5184.69",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "251716.76",
+              "overtime": "8703.45",
+              "actual_work_expenses": "8819.41",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "4826.56",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "446.31",
+          "credits": "1657.4",
+          "social_contributions": "0",
+          "withheld_tax": "8605.49",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "12772.45",
+              "overtime": "7300",
+              "actual_work_expenses": "1116.7",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "775.34",
+          "other_deductions": "0",
+          "reductions": "2456.23",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "3875.57",
+          "credit_advances": "207.46",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "34092.16",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "14482.83",
+              "overtime": "10388.01",
+              "actual_work_expenses": "11434.73",
+              "other_income": "0",
+              "dividends": "4820.02",
+              "interest": "0",
+              "capital_tax_withheld": "1317.64"
+            }
+          ],
+          "children": 1,
+          "rental_income": "-7075.02",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "737.97",
+          "other_deductions": "0",
+          "reductions": "316",
+          "credits": "848.4",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "700.86",
+          "is_capital_under_brackets": true
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "2940.2122",
+        "322.94134"
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "18047.18",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 1,
+          "rental_income": "19040.17",
+          "per": "3065.17",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2031,
+          "brackets": [
+            {
+              "above": "9100",
+              "rate": "0.11"
+            },
+            {
+              "above": "20500",
+              "rate": "0.30"
+            },
+            {
+              "above": "41000",
+              "rate": "0.41"
+            },
+            {
+              "above": "60700",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "910",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.095",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "4100",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "7300",
+              "actual_work_expenses": "6690.48",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "1138.78",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "25401.78",
+              "overtime": "0",
+              "actual_work_expenses": "9669.11",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "5763.65",
+          "per": "0",
+          "support_paid": "2178.84",
+          "deductible_csg": "729.68",
+          "other_deductions": "563.49",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "1137.77",
+          "withheld_tax": "7145.61",
+          "credit_advances": "0",
+          "is_capital_under_brackets": true
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "2673.9",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "172426.05",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "2787.31",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "12618.32",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "44649.29",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "18330.43",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "250645.62",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "4150.92",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "1496.81"
+            },
+            {
+              "taxable_salary": "9365.5",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "18145.33",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "602.37",
+          "other_deductions": "0",
+          "reductions": "957.2",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": true
+        },
+        "parameters": {
+          "year": 2031,
+          "brackets": [
+            {
+              "above": "9100",
+              "rate": "0.11"
+            },
+            {
+              "above": "20500",
+              "rate": "0.30"
+            },
+            {
+              "above": "41000",
+              "rate": "0.41"
+            },
+            {
+              "above": "60700",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "910",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.095",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "4100",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "7105.44",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "15550.92",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "764.02",
+          "withheld_tax": "15331.28",
+          "credit_advances": "843.4",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "6019.08",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "156670.76",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "6314.72",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 1,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "715.91",
+          "reductions": "2387.2",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "9822.6",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "1007.19",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "39863.48",
+              "interest": "5192.55",
+              "capital_tax_withheld": "69.79"
+            }
+          ],
+          "children": 2,
+          "rental_income": "3047.41",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "1574.73",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "29509.2728",
+        "3018.75401"
+      ]
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "38077.46",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "20958.95",
+              "overtime": "0",
+              "actual_work_expenses": "5393.52",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 1,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "549.9",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "437.41",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "9883.2",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2031,
+          "brackets": [
+            {
+              "above": "9100",
+              "rate": "0.11"
+            },
+            {
+              "above": "20500",
+              "rate": "0.30"
+            },
+            {
+              "above": "41000",
+              "rate": "0.41"
+            },
+            {
+              "above": "60700",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "910",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.095",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "4100",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "6977.33",
+              "overtime": "0",
+              "actual_work_expenses": "4067.3",
+              "other_income": "0",
+              "dividends": "36374.08",
+              "interest": "0",
+              "capital_tax_withheld": "1754.18"
+            },
+            {
+              "taxable_salary": "4635.02",
+              "overtime": "7300",
+              "actual_work_expenses": "15678.48",
+              "other_income": "0",
+              "dividends": "36640.85",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "90.12",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "1740.09",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": true
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "44539.1073",
+        "4892.00031"
+      ]
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "1173.02",
+              "overtime": "8658.6",
+              "actual_work_expenses": "8991.97",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "0",
+          "per": "687.28",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "633.48",
+          "reductions": "0",
+          "credits": "1290.04",
+          "social_contributions": "1454.63",
+          "withheld_tax": "17613.62",
+          "credit_advances": "592.76",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "288.21",
+              "overtime": "6249.72",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "5473.84",
+              "overtime": "8023.4",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 2,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "1262.97",
+          "deductible_csg": "75.31",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "parameters": {
+          "year": 2030,
+          "brackets": [
+            {
+              "above": "11900",
+              "rate": "0.11"
+            },
+            {
+              "above": "30100",
+              "rate": "0.30"
+            },
+            {
+              "above": "85700",
+              "rate": "0.41"
+            },
+            {
+              "above": "183000",
+              "rate": "0.45"
+            }
+          ],
+          "family_quotient_half_share_cap": "1830",
+          "low_tax_relief_single": "910",
+          "low_tax_relief_couple": "1505",
+          "low_tax_relief_rate": "0.4475",
+          "collection_threshold_before_credits": "63",
+          "collection_threshold_after_credits": "14",
+          "work_expenses_rate": "0.10",
+          "work_expenses_min": "520",
+          "work_expenses_max": "14900",
+          "overtime_exemption_cap": "7300",
+          "adult_child_support_max": "6900",
+          "per_deduction_floor": "4800",
+          "per_salary_rate": "0.10",
+          "home_help_rate": "0.50",
+          "home_help_cap": "11800",
+          "home_help_increase_per_person": "1450",
+          "home_help_cap_max": "14700",
+          "home_help_cap_first_year": "14800",
+          "home_help_cap_max_first_year": "17600",
+          "childcare_rate": "0.50",
+          "childcare_cap": "3400",
+          "donations_rate": "0.65",
+          "donations_income_limit": "0.19",
+          "aid_donations_rate": "0.74",
+          "aid_donations_cap": "1050",
+          "union_dues_rate": "0.64",
+          "union_dues_salary_limit": "0.011",
+          "tax_breaks_overall_cap": "9700",
+          "flat_tax_rate": "0.131",
+          "dividend_allowance": "0.39",
+          "capital_deductible_csg": "0.067",
+          "per_deduction_cap": "38200"
+        }
+      },
+      "expected": [
+        "0.00",
+        "0.000"
+      ]
+    }
+  ]
+}

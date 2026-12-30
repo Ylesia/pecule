@@ -1,0 +1,3463 @@
+{
+  "function": "wealth::is_silent",
+  "reference": "patrimoine.alertes.en_retard",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_091",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_092",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_093",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_094",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_095",
+      "input": {
+        "category": "crypto",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_096",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_097",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_098",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_099",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_100",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_101",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_102",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_103",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_104",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_105",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_106",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_107",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_108",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_109",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_110",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_111",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_112",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_113",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_114",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_115",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_116",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_117",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_118",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_119",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_120",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_121",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_122",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_123",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_124",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_125",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_126",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_127",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_128",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_129",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_130",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_131",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_132",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_133",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_134",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_135",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_136",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_137",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_138",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_139",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_140",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_141",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_142",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_143",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_144",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_145",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_146",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_147",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_148",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_149",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_150",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_151",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_152",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_153",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_154",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_155",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_156",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_157",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_158",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_159",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_160",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_161",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_162",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_163",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_164",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_165",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_166",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_167",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_168",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_169",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_170",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_171",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_172",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_173",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_174",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_175",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_176",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_177",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_178",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_179",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_180",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_181",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_182",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_183",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_184",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_185",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_186",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_187",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_188",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_189",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_190",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_191",
+      "input": {
+        "category": "stocks",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_192",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_193",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_194",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_195",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_196",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_197",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_198",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_199",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_200",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_201",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_202",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_203",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_204",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_205",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_206",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_207",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_208",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_209",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_210",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_211",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_212",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_213",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_214",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_215",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_216",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_217",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_218",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_219",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_220",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_221",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_222",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_223",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_224",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_225",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_226",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_227",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_228",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_229",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_230",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_231",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_232",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_233",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_234",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_235",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_236",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_237",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_238",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_239",
+      "input": {
+        "category": "funds",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_240",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_241",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_242",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_243",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_244",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_245",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_246",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_247",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_248",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_249",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_250",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_251",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_252",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_253",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_254",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_255",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_256",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_257",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_258",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_259",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_260",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_261",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_262",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_263",
+      "input": {
+        "category": "funds",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_264",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_265",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_266",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_267",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_268",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_269",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_270",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_271",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_272",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_273",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_274",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_275",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_276",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_277",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_278",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_279",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_280",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_281",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_282",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_283",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_284",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_285",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_286",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_287",
+      "input": {
+        "category": "funds",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_288",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_289",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-14T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_290",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_291",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-15T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_292",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_293",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-16T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_294",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_295",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-13T23:00:00+00:00",
+        "now": "2026-12-17T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_296",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_297",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_298",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_299",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-15T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_300",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_301",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_302",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_303",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-14T21:00:00+00:00",
+        "now": "2026-12-17T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_304",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_305",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_306",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_307",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-19T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_308",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_309",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-20T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_310",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_311",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_312",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_313",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-19T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_314",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_315",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-20T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_316",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_317",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-21T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_318",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_319",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-18T23:00:00+00:00",
+        "now": "2026-12-22T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_320",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_321",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_322",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_323",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-20T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_324",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_325",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_326",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_327",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-19T21:00:00+00:00",
+        "now": "2026-12-22T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_328",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_329",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_330",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_331",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-21T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_332",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_333",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-22T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_334",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_335",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-12-20T00:30:00+00:00",
+        "now": "2026-12-23T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_336",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_337",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-27T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_338",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_339",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-28T00:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_340",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_341",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-29T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_342",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_343",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-26T23:00:00+00:00",
+        "now": "2026-03-30T00:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_344",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_345",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_346",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_347",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-28T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_348",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_349",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T20:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_350",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_351",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-27T21:00:00+00:00",
+        "now": "2026-03-30T22:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_352",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_353",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_354",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_355",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-30T01:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_356",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_357",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-03-31T23:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_358",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_359",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-03-29T00:30:00+00:00",
+        "now": "2026-04-01T01:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_360",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_361",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T22:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_362",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_363",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-23T23:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_364",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_365",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_366",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_367",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-22T22:00:00+00:00",
+        "now": "2026-10-25T23:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_368",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_369",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T20:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_370",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_371",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-24T21:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_372",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_373",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T19:00:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_374",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_375",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-23T20:00:00+00:00",
+        "now": "2026-10-26T21:00:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_376",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_377",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-25T23:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_378",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:00+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_379",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-26T00:30:01+00:00"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_380",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_381",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-27T22:30:01+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_382",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:00+00:00"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_383",
+      "input": {
+        "category": "exchange_rates",
+        "reference": "2026-10-24T23:30:00+00:00",
+        "now": "2026-10-28T00:30:01+00:00"
+      },
+      "expected": true
+    }
+  ]
+}

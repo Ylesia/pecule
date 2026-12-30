@@ -1,0 +1,363 @@
+{
+  "function": "wealth::valuation_is_complete",
+  "reference": "patrimoine.calculs.complete",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "valuation": {
+          "total_eur": "0.00",
+          "unconverted": {},
+          "converted": {},
+          "missing_price_count": 0,
+          "cost_eur": "0.00",
+          "value_with_cost_eur": "0.00",
+          "has_cost": false
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "valuation": {
+          "total_eur": "7983.28",
+          "unconverted": {
+            "GBP": "7158.87"
+          },
+          "converted": {
+            "JPY": {
+              "original": "14514.83",
+              "eur": "89.01"
+            },
+            "USD": {
+              "original": "8953.68",
+              "eur": "7894.27"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "6150.32",
+          "value_with_cost_eur": "7894.27",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "valuation": {
+          "total_eur": "64789.53",
+          "unconverted": {
+            "BAD": "11550.14"
+          },
+          "converted": {
+            "USD": {
+              "original": "27422.82",
+              "eur": "24178.12"
+            },
+            "JPY": {
+              "original": "12799.14",
+              "eur": "78.49"
+            }
+          },
+          "missing_price_count": 1,
+          "cost_eur": "15142.64",
+          "value_with_cost_eur": "11567.28",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "valuation": {
+          "total_eur": "70846.59",
+          "unconverted": {
+            "GBP": "2062.87"
+          },
+          "converted": {
+            "CHF": {
+              "original": "12892.83",
+              "eur": "13758.22"
+            },
+            "JPY": {
+              "original": "17605.08",
+              "eur": "107.97"
+            },
+            "USD": {
+              "original": "33833.20",
+              "eur": "29830.02"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "34931.23",
+          "value_with_cost_eur": "35408.56",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "valuation": {
+          "total_eur": "39831.26",
+          "unconverted": {
+            "GBP": "24426.91",
+            "BAD": "16111.99"
+          },
+          "converted": {
+            "CHF": {
+              "original": "10711.18",
+              "eur": "11430.13"
+            },
+            "JPY": {
+              "original": "3755.68",
+              "eur": "23.03"
+            },
+            "USD": {
+              "original": "20938.41",
+              "eur": "18460.95"
+            }
+          },
+          "missing_price_count": 1,
+          "cost_eur": "36945.97",
+          "value_with_cost_eur": "29914.11",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "valuation": {
+          "total_eur": "12394.18",
+          "unconverted": {},
+          "converted": {
+            "USD": {
+              "original": "12284.98",
+              "eur": "10831.41"
+            },
+            "CHF": {
+              "original": "1464.47",
+              "eur": "1562.77"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "17736.61",
+          "value_with_cost_eur": "12394.18",
+          "has_cost": true
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "valuation": {
+          "total_eur": "22389.80",
+          "unconverted": {
+            "GBP": "7578.29",
+            "BAD": "16413.96"
+          },
+          "converted": {
+            "CHF": {
+              "original": "16666.95",
+              "eur": "17785.67"
+            },
+            "JPY": {
+              "original": "42626.41",
+              "eur": "261.40"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "18636.04",
+          "value_with_cost_eur": "22389.80",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "valuation": {
+          "total_eur": "50756.05",
+          "unconverted": {
+            "BAD": "32401.31"
+          },
+          "converted": {
+            "USD": {
+              "original": "24653.21",
+              "eur": "21736.21"
+            },
+            "CHF": {
+              "original": "14518.96",
+              "eur": "15493.50"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "49048.71",
+          "value_with_cost_eur": "50756.05",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "valuation": {
+          "total_eur": "55.01",
+          "unconverted": {},
+          "converted": {
+            "JPY": {
+              "original": "8971.12",
+              "eur": "55.01"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "70.34",
+          "value_with_cost_eur": "55.01",
+          "has_cost": true
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "valuation": {
+          "total_eur": "20778.96",
+          "unconverted": {
+            "BAD": "5352.31"
+          },
+          "converted": {
+            "CHF": {
+              "original": "19471.96",
+              "eur": "20778.96"
+            }
+          },
+          "missing_price_count": 1,
+          "cost_eur": "9836.75",
+          "value_with_cost_eur": "20778.96",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "valuation": {
+          "total_eur": "13957.46",
+          "unconverted": {
+            "BAD": "17992.60"
+          },
+          "converted": {
+            "CHF": {
+              "original": "13013.64",
+              "eur": "13887.14"
+            },
+            "JPY": {
+              "original": "11466.84",
+              "eur": "70.32"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "32.77",
+          "value_with_cost_eur": "48.15",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "valuation": {
+          "total_eur": "0.00",
+          "unconverted": {
+            "BAD": "18580.67"
+          },
+          "converted": {},
+          "missing_price_count": 0,
+          "cost_eur": "0.00",
+          "value_with_cost_eur": "0.00",
+          "has_cost": false
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "valuation": {
+          "total_eur": "0.00",
+          "unconverted": {
+            "BAD": "13058.64"
+          },
+          "converted": {},
+          "missing_price_count": 1,
+          "cost_eur": "0.00",
+          "value_with_cost_eur": "0.00",
+          "has_cost": false
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "valuation": {
+          "total_eur": "89.90",
+          "unconverted": {
+            "BAD": "1740.80",
+            "GBP": "6245.05"
+          },
+          "converted": {
+            "JPY": {
+              "original": "14661.01",
+              "eur": "89.90"
+            }
+          },
+          "missing_price_count": 0,
+          "cost_eur": "121.44",
+          "value_with_cost_eur": "89.90",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "valuation": {
+          "total_eur": "59544.62",
+          "unconverted": {
+            "GBP": "17925.04"
+          },
+          "converted": {
+            "CHF": {
+              "original": "29842.92",
+              "eur": "31846.03"
+            },
+            "JPY": {
+              "original": "25449.79",
+              "eur": "156.07"
+            }
+          },
+          "missing_price_count": 1,
+          "cost_eur": "48426.64",
+          "value_with_cost_eur": "59508.06",
+          "has_cost": true
+        }
+      },
+      "expected": false
+    }
+  ]
+}

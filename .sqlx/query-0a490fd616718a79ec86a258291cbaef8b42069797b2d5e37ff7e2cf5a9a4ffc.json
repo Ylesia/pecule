@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE budget_entries SET status = 'skipped', updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0a490fd616718a79ec86a258291cbaef8b42069797b2d5e37ff7e2cf5a9a4ffc"
+}

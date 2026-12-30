@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, frequency AS \"frequency: Frequency\", start_month AS \"start_month: SqlDate\",\n                  end_month AS \"end_month: SqlDate\"\n           FROM recurring_entries WHERE is_active AND start_month <= $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "frequency: Frequency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "frequency"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "start_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "start_month"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "end_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "end_month"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "ecd9dad425cb7c4cbd1eac4e45cf36a5c81aebb82af40ff079a76d5035039780"
+}

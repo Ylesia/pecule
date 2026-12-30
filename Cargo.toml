@@ -1,0 +1,81 @@
+[package]
+name = "pecule"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "Self-hosted household finances: budget, wealth, and optional French modules"
+license = "AGPL-3.0-only"
+publish = false
+
+[dependencies]
+# Web server, templates, languages
+axum = { version = "0.8.9", default-features = false, features = ["form", "http1", "json", "matched-path", "multipart", "query", "tokio"] }
+tokio = { version = "1.55", features = ["macros", "io-util", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.7.1", features = ["catch-panic", "set-header", "timeout", "trace"] }
+askama = "0.16.1"
+rust-i18n = "4.2.4"
+rust-embed = "8.14"
+# Database and sessions
+futures-util = { version = "0.3", default-features = false }
+sqlx = { version = "0.9.1", default-features = false, features = ["json", "macros", "migrate", "postgres", "runtime-tokio", "rust_decimal"] }
+tower-sessions = { version = "0.15.0", default-features = false, features = ["axum-core"] }
+tower-sessions-sqlx-store = { version = "0.16.0", default-features = false, features = ["postgres"] }
+# Passwords, signatures, random values
+argon2 = "0.6.0"
+hmac = "0.13"
+rand = "0.10"
+sha1 = "0.11"
+sha2 = "0.11"
+subtle = "2.6"
+base64 = "0.23"
+# Picture that links a phone to an account
+qrcodegen = "1.8"
+# HTTPS requests to the price sources. ring: the default of rustls compiles a large C library
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+ureq = { version = "3.6.1", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+# Uploaded icons, mails, and the archive of the export
+image = { version = "0.25.10", default-features = false, features = ["png", "webp"] }
+lettre = { version = "0.11.27", default-features = false, features = ["builder", "ring", "rustls-tls", "smtp-transport", "tokio1", "tokio1-rustls", "webpki-roots"] }
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# Server for an AI agent (Model Context Protocol)
+rmcp = { version = "3.17.1", default-features = false, features = ["server", "transport-streamable-http-server"] }
+# Configuration, dates, errors, logs, command line
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+ipnet = "2.12"
+jiff = { version = "1.1", features = ["serde", "tzdb-bundle-always"] }
+rust_decimal = { version = "1.43", default-features = false, features = ["macros", "serde-str", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+jiff-sqlx = { version = "1.0", features = ["postgres"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+todo = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# Faster builds and tests; the line numbers stay in the error traces.
+[profile.dev]
+debug = "line-tables-only"
+
+# Without this, each login of the tests takes seconds.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

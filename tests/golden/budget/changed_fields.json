@@ -1,0 +1,617 @@
+{
+  "function": "budget::changed_fields",
+  "reference": "budget.calculs.champs_modifies",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "before": {
+          "credits": "2919.16",
+          "debits": "11000.43",
+          "balance": "-8081.27",
+          "income": "3278.40",
+          "savings": "2725.82",
+          "fixed_costs": "0.00",
+          "taxes": "985.73",
+          "savings_rate": "83.1",
+          "left_to_live_on": "-433.15"
+        },
+        "after": {
+          "credits": "0.00",
+          "debits": "0.00",
+          "balance": "0.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "2116.83",
+          "savings_rate": null,
+          "left_to_live_on": "-2116.83"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "before": {
+          "credits": "0.00",
+          "debits": "0.00",
+          "balance": "0.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "2116.83",
+          "savings_rate": null,
+          "left_to_live_on": "-2116.83"
+        },
+        "after": {
+          "credits": "5994.61",
+          "debits": "7155.77",
+          "balance": "-1161.16",
+          "income": "9366.03",
+          "savings": "6150.86",
+          "fixed_costs": "4556.26",
+          "taxes": "45.17",
+          "savings_rate": "65.7",
+          "left_to_live_on": "-1386.26"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "before": {
+          "credits": "5994.61",
+          "debits": "7155.77",
+          "balance": "-1161.16",
+          "income": "9366.03",
+          "savings": "6150.86",
+          "fixed_costs": "4556.26",
+          "taxes": "45.17",
+          "savings_rate": "65.7",
+          "left_to_live_on": "-1386.26"
+        },
+        "after": {
+          "credits": "3319.55",
+          "debits": "5281.98",
+          "balance": "-1962.43",
+          "income": "2277.28",
+          "savings": "5581.02",
+          "fixed_costs": "2672.12",
+          "taxes": "0.00",
+          "savings_rate": "245.1",
+          "left_to_live_on": "-5975.86"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "before": {
+          "credits": "3319.55",
+          "debits": "5281.98",
+          "balance": "-1962.43",
+          "income": "2277.28",
+          "savings": "5581.02",
+          "fixed_costs": "2672.12",
+          "taxes": "0.00",
+          "savings_rate": "245.1",
+          "left_to_live_on": "-5975.86"
+        },
+        "after": {
+          "credits": "2808.18",
+          "debits": "4098.66",
+          "balance": "-1290.48",
+          "income": "-185.71",
+          "savings": "-147.75",
+          "fixed_costs": "1142.46",
+          "taxes": "4731.59",
+          "savings_rate": null,
+          "left_to_live_on": "-5912.01"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "before": {
+          "credits": "2808.18",
+          "debits": "4098.66",
+          "balance": "-1290.48",
+          "income": "-185.71",
+          "savings": "-147.75",
+          "fixed_costs": "1142.46",
+          "taxes": "4731.59",
+          "savings_rate": null,
+          "left_to_live_on": "-5912.01"
+        },
+        "after": {
+          "credits": "0.00",
+          "debits": "3439.18",
+          "balance": "-3439.18",
+          "income": "0.00",
+          "savings": "259.36",
+          "fixed_costs": "400.96",
+          "taxes": "1642.41",
+          "savings_rate": null,
+          "left_to_live_on": "-2302.73"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "before": {
+          "credits": "0.00",
+          "debits": "3439.18",
+          "balance": "-3439.18",
+          "income": "0.00",
+          "savings": "259.36",
+          "fixed_costs": "400.96",
+          "taxes": "1642.41",
+          "savings_rate": null,
+          "left_to_live_on": "-2302.73"
+        },
+        "after": {
+          "credits": "6413.08",
+          "debits": "11237.71",
+          "balance": "-4824.63",
+          "income": "0.00",
+          "savings": "7077.20",
+          "fixed_costs": "7622.48",
+          "taxes": "3619.18",
+          "savings_rate": null,
+          "left_to_live_on": "-18318.86"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "left_to_live_on",
+        "savings",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "before": {
+          "credits": "6413.08",
+          "debits": "11237.71",
+          "balance": "-4824.63",
+          "income": "0.00",
+          "savings": "7077.20",
+          "fixed_costs": "7622.48",
+          "taxes": "3619.18",
+          "savings_rate": null,
+          "left_to_live_on": "-18318.86"
+        },
+        "after": {
+          "credits": "2181.22",
+          "debits": "664.35",
+          "balance": "1516.87",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "-23.96",
+          "savings_rate": null,
+          "left_to_live_on": "23.96"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "left_to_live_on",
+        "savings",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "before": {
+          "credits": "2181.22",
+          "debits": "664.35",
+          "balance": "1516.87",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "-23.96",
+          "savings_rate": null,
+          "left_to_live_on": "23.96"
+        },
+        "after": {
+          "credits": "740.67",
+          "debits": "0.00",
+          "balance": "740.67",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "740.67",
+          "savings_rate": null,
+          "left_to_live_on": "-740.67"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "left_to_live_on",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "before": {
+          "credits": "740.67",
+          "debits": "0.00",
+          "balance": "740.67",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "740.67",
+          "savings_rate": null,
+          "left_to_live_on": "-740.67"
+        },
+        "after": {
+          "credits": "2547.94",
+          "debits": "3960.18",
+          "balance": "-1412.24",
+          "income": "0.00",
+          "savings": "2435.59",
+          "fixed_costs": "0.00",
+          "taxes": "1524.59",
+          "savings_rate": null,
+          "left_to_live_on": "-3960.18"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "left_to_live_on",
+        "savings",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "before": {
+          "credits": "2547.94",
+          "debits": "3960.18",
+          "balance": "-1412.24",
+          "income": "0.00",
+          "savings": "2435.59",
+          "fixed_costs": "0.00",
+          "taxes": "1524.59",
+          "savings_rate": null,
+          "left_to_live_on": "-3960.18"
+        },
+        "after": {
+          "credits": "1736.85",
+          "debits": "0.00",
+          "balance": "1736.85",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "left_to_live_on",
+        "savings",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "before": {
+          "credits": "1736.85",
+          "debits": "0.00",
+          "balance": "1736.85",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        },
+        "after": {
+          "credits": "0.00",
+          "debits": "4881.87",
+          "balance": "-4881.87",
+          "income": "2884.87",
+          "savings": "0.00",
+          "fixed_costs": "2884.87",
+          "taxes": "0.00",
+          "savings_rate": "0.0",
+          "left_to_live_on": "0.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "savings_rate"
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "before": {
+          "credits": "0.00",
+          "debits": "4881.87",
+          "balance": "-4881.87",
+          "income": "2884.87",
+          "savings": "0.00",
+          "fixed_costs": "2884.87",
+          "taxes": "0.00",
+          "savings_rate": "0.0",
+          "left_to_live_on": "0.00"
+        },
+        "after": {
+          "credits": "0.00",
+          "debits": "0.00",
+          "balance": "0.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "debits",
+        "fixed_costs",
+        "income",
+        "savings_rate"
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "before": {
+          "credits": "0.00",
+          "debits": "0.00",
+          "balance": "0.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        },
+        "after": {
+          "credits": "6910.40",
+          "debits": "1510.02",
+          "balance": "5400.38",
+          "income": "3025.40",
+          "savings": "499.50",
+          "fixed_costs": "751.25",
+          "taxes": "183.00",
+          "savings_rate": "16.5",
+          "left_to_live_on": "1591.65"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "before": {
+          "credits": "6910.40",
+          "debits": "1510.02",
+          "balance": "5400.38",
+          "income": "3025.40",
+          "savings": "499.50",
+          "fixed_costs": "751.25",
+          "taxes": "183.00",
+          "savings_rate": "16.5",
+          "left_to_live_on": "1591.65"
+        },
+        "after": {
+          "credits": "100.00",
+          "debits": "40.00",
+          "balance": "60.00",
+          "income": "100.00",
+          "savings": "0.00",
+          "fixed_costs": "40.00",
+          "taxes": "0.00",
+          "savings_rate": "0.0",
+          "left_to_live_on": "60.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "before": {
+          "credits": "100.00",
+          "debits": "40.00",
+          "balance": "60.00",
+          "income": "100.00",
+          "savings": "0.00",
+          "fixed_costs": "40.00",
+          "taxes": "0.00",
+          "savings_rate": "0.0",
+          "left_to_live_on": "60.00"
+        },
+        "after": {
+          "credits": "0.00",
+          "debits": "80.00",
+          "balance": "-80.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "fixed_costs",
+        "income",
+        "left_to_live_on",
+        "savings_rate"
+      ]
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "before": {
+          "credits": "0.00",
+          "debits": "80.00",
+          "balance": "-80.00",
+          "income": "0.00",
+          "savings": "0.00",
+          "fixed_costs": "0.00",
+          "taxes": "0.00",
+          "savings_rate": null,
+          "left_to_live_on": "0.00"
+        },
+        "after": {
+          "credits": "3.00",
+          "debits": "2.00",
+          "balance": "1.00",
+          "income": "3.00",
+          "savings": "1.00",
+          "fixed_costs": "0.00",
+          "taxes": "1.00",
+          "savings_rate": "33.3",
+          "left_to_live_on": "1.00"
+        }
+      },
+      "expected": [
+        "balance",
+        "credits",
+        "debits",
+        "income",
+        "left_to_live_on",
+        "savings",
+        "savings_rate",
+        "taxes"
+      ]
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "before": {
+          "credits": "2919.16",
+          "debits": "11000.43",
+          "balance": "-8081.27",
+          "income": "3278.40",
+          "savings": "2725.82",
+          "fixed_costs": "0.00",
+          "taxes": "985.73",
+          "savings_rate": "83.1",
+          "left_to_live_on": "-433.15"
+        },
+        "after": {
+          "credits": "2919.16",
+          "debits": "11000.43",
+          "balance": "-8081.27",
+          "income": "3278.40",
+          "savings": "2725.82",
+          "fixed_costs": "0.00",
+          "taxes": "985.73",
+          "savings_rate": "83.1",
+          "left_to_live_on": "-433.15"
+        }
+      },
+      "expected": []
+    }
+  ]
+}

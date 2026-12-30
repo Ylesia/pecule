@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO two_factor (user_id, salt) VALUES ($1, $2)\n         ON CONFLICT (user_id) DO UPDATE SET salt = EXCLUDED.salt, started_at = now(), last_step = 0\n         WHERE two_factor.confirmed_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fb665511076e62088aa33940e93afbfae5cf2c84f09a6222f9f3dd838f3e53a7"
+}

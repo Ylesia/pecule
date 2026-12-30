@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.name FROM daily_prices d JOIN assets s ON s.id = d.asset_id\n         WHERE d.asset_id = $1 AND d.date = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "1ea0a028ce77e4a5c74f829a92445b08ec5c87bc42645deeea5d4faa925b8938"
+}

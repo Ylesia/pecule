@@ -1,0 +1,55 @@
+{% extends "simulator/page.html" %}
+{% import "simulator/_macros.html" as sim %}
+{% block title %}{{ page.t("module.rental") }}{% endblock %}
+{% block scripts %}<script src="{{ page.asset("js/simulator.js") }}" defer></script>{% endblock %}
+{% block head %}{% include "simulator/_head.html" %}{% endblock %}
+{% block form %}
+{# Calculated 0.6 s after the last key, by POST. #}
+<form id="rental-form" class="panel" method="post" action="/rental/results"
+      hx-post="/rental/results"
+      hx-trigger="input delay:600ms, submit"
+      hx-target="#results"
+      hx-sync="this:replace"
+      hx-indicator="#calculating"
+      data-conditional-fields
+      autocomplete="off"
+      novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {# Panels chosen on a phone, filled by simulator.js. #}
+  <input type="hidden" name="regime_view" value="">
+  <input type="hidden" name="letting_view" value="">
+  {% for f in &situation %}{% call sim::buttons(f) %}{% endcall %}{% endfor %}
+  {% for section in &sections %}
+  <details class="simulator-section" id="section-{{ section.id }}"{% if let Some((code, _)) = &section.situation %} data-visible-if="property_mode:{{ code }}"{% endif %}{% if section.is_open %} open{% endif %}>
+    <summary><h2 class="section-title">{{ section.title }}{% if let Some((_, note)) = &section.situation %}<span class="situation-note muted-text"> ({{ note }})</span>{% endif %}</h2></summary>
+    <div class="section-content">
+      {% if !section.fields.is_empty() %}{% call sim::fields(page, section.fields) %}{% endcall %}{% endif %}
+      {% if !section.loans.is_empty() %}
+      <p class="muted-text">{{ page.t("rental.form.loans") }}</p>
+      {% for loan in &section.loans %}
+      <details class="loan-block" id="form-loan-{{ loan.number }}"{% if loan.is_open %} open{% endif %}>
+        <summary>{{ page.with("rental.loans.name", "number", loan.number.to_string()) }}</summary>
+        {% call sim::fields(page, loan.fields) %}{% endcall %}
+      </details>
+      {% endfor %}
+      {% endif %}
+      {% if !section.components.is_empty() %}
+      {# Open: the section itself is folded. #}
+      <details class="loan-block" id="form-components" open>
+        <summary>{{ page.t("rental.form.components") }}</summary>
+        <p class="muted-text">{{ page.t("rental.form.components_help") }}</p>
+        {% for component in &section.components %}
+        <div class="component-block" role="group" aria-label="{{ component.name }}">
+          <p class="block-title">{{ component.name }}</p>
+          {% call sim::fields(page, component.fields) %}{% endcall %}
+        </div>
+        {% endfor %}
+      </details>
+      {% endif %}
+    </div>
+  </details>
+  {% endfor %}
+  <noscript><button type="submit" class="button button-primary">{{ page.t("simulator.calculate") }}</button></noscript>
+</form>
+{% endblock %}
+{% block results %}{% include "rental/_results.html" %}{% endblock %}

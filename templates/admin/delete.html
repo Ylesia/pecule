@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("wealth.action.delete") }} · {{ page.subject_name(subject) }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <form method="post" class="panel stacked-form">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    <h1 class="page-title">{{ page.t("admin.ask_delete") }}</h1>
+    <p class="mb-0"><span class="muted-text">{{ page.subject_name(subject) }}</span><br><strong>{{ name }}</strong></p>
+    <div class="form-actions">
+      <button type="submit" class="button danger-button">{{ page.t("wealth.action.delete") }}</button>
+      <a href="{{ list_address }}" class="button">{{ page.t("wealth.action.cancel") }}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

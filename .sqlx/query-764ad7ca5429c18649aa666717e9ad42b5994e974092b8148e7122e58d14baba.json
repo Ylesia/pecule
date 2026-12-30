@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH days AS (\n               SELECT date, value_eur FROM daily_prices\n               WHERE asset_id = $1 AND quantity IS NOT NULL AND value_eur IS NOT NULL\n           )\n           SELECT date AS \"date: SqlDate\", value_eur AS \"value!\" FROM days\n           WHERE date >= COALESCE((SELECT MAX(date) FROM days WHERE date <= $2), '-infinity')\n           ORDER BY date",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "value!",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "value_eur"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "764ad7ca5429c18649aa666717e9ad42b5994e974092b8148e7122e58d14baba"
+}

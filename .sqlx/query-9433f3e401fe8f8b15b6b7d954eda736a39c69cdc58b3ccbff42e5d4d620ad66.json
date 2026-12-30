@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM scenarios WHERE id = $1 AND module = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9433f3e401fe8f8b15b6b7d954eda736a39c69cdc58b3ccbff42e5d4d620ad66"
+}

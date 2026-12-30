@@ -1,0 +1,809 @@
+{
+  "function": "wealth::group_shares",
+  "reference": "patrimoine.calculs.regrouper_parts",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "shares": [
+          {
+            "key": "charlie",
+            "amount": "30603.98",
+            "percentage": "25.3"
+          },
+          {
+            "key": "alpha",
+            "amount": "28268.22",
+            "percentage": "23.4"
+          },
+          {
+            "key": "golf",
+            "amount": "27289.10",
+            "percentage": "22.5"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "14509.03",
+            "percentage": "12.0"
+          },
+          {
+            "key": "bravo",
+            "amount": "13814.95",
+            "percentage": "11.4"
+          },
+          {
+            "key": "echo",
+            "amount": "6514.63",
+            "percentage": "5.4"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "charlie",
+            "amount": "30603.98",
+            "percentage": "25.3"
+          },
+          {
+            "key": "alpha",
+            "amount": "28268.22",
+            "percentage": "23.4"
+          },
+          {
+            "key": "golf",
+            "amount": "27289.10",
+            "percentage": "22.5"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "14509.03",
+            "percentage": "12.0"
+          },
+          {
+            "key": "bravo",
+            "amount": "13814.95",
+            "percentage": "11.4"
+          }
+        ],
+        "others_total": [
+          "6514.63",
+          "5.40"
+        ],
+        "others": [
+          {
+            "key": "echo",
+            "amount": "6514.63",
+            "percentage": "5.4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "shares": [
+          {
+            "key": "alpha",
+            "amount": "34651.70",
+            "percentage": "44.1"
+          },
+          {
+            "key": "golf",
+            "amount": "30160.06",
+            "percentage": "38.4"
+          },
+          {
+            "key": "echo",
+            "amount": "13779.65",
+            "percentage": "17.5"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "alpha",
+            "amount": "34651.70",
+            "percentage": "44.1"
+          },
+          {
+            "key": "golf",
+            "amount": "30160.06",
+            "percentage": "38.4"
+          },
+          {
+            "key": "echo",
+            "amount": "13779.65",
+            "percentage": "17.5"
+          }
+        ],
+        "others_total": null,
+        "others": []
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "shares": []
+      },
+      "expected": {
+        "main": [],
+        "others_total": null,
+        "others": []
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "shares": [
+          {
+            "key": "echo",
+            "amount": "56892.53",
+            "percentage": "41.7"
+          },
+          {
+            "key": "bravo",
+            "amount": "32743.91",
+            "percentage": "24.0"
+          },
+          {
+            "key": "charlie",
+            "amount": "20511.32",
+            "percentage": "15.0"
+          },
+          {
+            "key": "delta",
+            "amount": "15399.99",
+            "percentage": "11.3"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "10955.98",
+            "percentage": "8.0"
+          },
+          {
+            "key": "golf",
+            "amount": "41.89",
+            "percentage": "0.0"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "echo",
+            "amount": "56892.53",
+            "percentage": "41.7"
+          },
+          {
+            "key": "bravo",
+            "amount": "32743.91",
+            "percentage": "24.0"
+          },
+          {
+            "key": "charlie",
+            "amount": "20511.32",
+            "percentage": "15.0"
+          },
+          {
+            "key": "delta",
+            "amount": "15399.99",
+            "percentage": "11.3"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "10955.98",
+            "percentage": "8.0"
+          }
+        ],
+        "others_total": [
+          "41.89",
+          "0.00"
+        ],
+        "others": [
+          {
+            "key": "golf",
+            "amount": "41.89",
+            "percentage": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "shares": [
+          {
+            "key": "echo",
+            "amount": "32528.33",
+            "percentage": "30.9"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "21191.11",
+            "percentage": "20.1"
+          },
+          {
+            "key": "charlie",
+            "amount": "20147.86",
+            "percentage": "19.1"
+          },
+          {
+            "key": "delta",
+            "amount": "15986.70",
+            "percentage": "15.2"
+          },
+          {
+            "key": "alpha",
+            "amount": "15181.57",
+            "percentage": "14.4"
+          },
+          {
+            "key": "golf",
+            "amount": "147.77",
+            "percentage": "0.2"
+          },
+          {
+            "key": "bravo",
+            "amount": "80.96",
+            "percentage": "0.1"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "echo",
+            "amount": "32528.33",
+            "percentage": "30.9"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "21191.11",
+            "percentage": "20.1"
+          },
+          {
+            "key": "charlie",
+            "amount": "20147.86",
+            "percentage": "19.1"
+          },
+          {
+            "key": "delta",
+            "amount": "15986.70",
+            "percentage": "15.2"
+          },
+          {
+            "key": "alpha",
+            "amount": "15181.57",
+            "percentage": "14.4"
+          }
+        ],
+        "others_total": [
+          "228.73",
+          "0.30"
+        ],
+        "others": [
+          {
+            "key": "golf",
+            "amount": "147.77",
+            "percentage": "0.2"
+          },
+          {
+            "key": "bravo",
+            "amount": "80.96",
+            "percentage": "0.1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "shares": [
+          {
+            "key": "golf",
+            "amount": "31393.50",
+            "percentage": "37.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "19244.47",
+            "percentage": "23.1"
+          },
+          {
+            "key": "charlie",
+            "amount": "13533.93",
+            "percentage": "16.3"
+          },
+          {
+            "key": "delta",
+            "amount": "13124.93",
+            "percentage": "15.8"
+          },
+          {
+            "key": "bravo",
+            "amount": "4583.22",
+            "percentage": "5.5"
+          },
+          {
+            "key": "echo",
+            "amount": "713.58",
+            "percentage": "0.9"
+          },
+          {
+            "key": "alpha",
+            "amount": "516.60",
+            "percentage": "0.6"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "golf",
+            "amount": "31393.50",
+            "percentage": "37.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "19244.47",
+            "percentage": "23.1"
+          },
+          {
+            "key": "charlie",
+            "amount": "13533.93",
+            "percentage": "16.3"
+          },
+          {
+            "key": "delta",
+            "amount": "13124.93",
+            "percentage": "15.8"
+          },
+          {
+            "key": "bravo",
+            "amount": "4583.22",
+            "percentage": "5.5"
+          }
+        ],
+        "others_total": [
+          "1230.18",
+          "1.50"
+        ],
+        "others": [
+          {
+            "key": "echo",
+            "amount": "713.58",
+            "percentage": "0.9"
+          },
+          {
+            "key": "alpha",
+            "amount": "516.60",
+            "percentage": "0.6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "shares": [
+          {
+            "key": "bravo",
+            "amount": "26236.95",
+            "percentage": "63.5"
+          },
+          {
+            "key": "echo",
+            "amount": "7252.19",
+            "percentage": "17.6"
+          },
+          {
+            "key": "charlie",
+            "amount": "2812.91",
+            "percentage": "6.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "2561.27",
+            "percentage": "6.2"
+          },
+          {
+            "key": "delta",
+            "amount": "2456.89",
+            "percentage": "5.9"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "bravo",
+            "amount": "26236.95",
+            "percentage": "63.5"
+          },
+          {
+            "key": "echo",
+            "amount": "7252.19",
+            "percentage": "17.6"
+          },
+          {
+            "key": "charlie",
+            "amount": "2812.91",
+            "percentage": "6.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "2561.27",
+            "percentage": "6.2"
+          },
+          {
+            "key": "delta",
+            "amount": "2456.89",
+            "percentage": "5.9"
+          }
+        ],
+        "others_total": null,
+        "others": []
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "shares": [
+          {
+            "key": "golf",
+            "amount": "32342.10",
+            "percentage": "39.9"
+          },
+          {
+            "key": "alpha",
+            "amount": "13636.90",
+            "percentage": "16.8"
+          },
+          {
+            "key": "echo",
+            "amount": "11147.39",
+            "percentage": "13.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "9529.04",
+            "percentage": "11.8"
+          },
+          {
+            "key": "charlie",
+            "amount": "8711.99",
+            "percentage": "10.7"
+          },
+          {
+            "key": "delta",
+            "amount": "5703.40",
+            "percentage": "7.0"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "golf",
+            "amount": "32342.10",
+            "percentage": "39.9"
+          },
+          {
+            "key": "alpha",
+            "amount": "13636.90",
+            "percentage": "16.8"
+          },
+          {
+            "key": "echo",
+            "amount": "11147.39",
+            "percentage": "13.8"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "9529.04",
+            "percentage": "11.8"
+          },
+          {
+            "key": "charlie",
+            "amount": "8711.99",
+            "percentage": "10.7"
+          }
+        ],
+        "others_total": [
+          "5703.40",
+          "7.00"
+        ],
+        "others": [
+          {
+            "key": "delta",
+            "amount": "5703.40",
+            "percentage": "7.0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "shares": [
+          {
+            "key": "foxtrot",
+            "amount": "22179.29",
+            "percentage": "33.7"
+          },
+          {
+            "key": "echo",
+            "amount": "19239.23",
+            "percentage": "29.2"
+          },
+          {
+            "key": "bravo",
+            "amount": "12321.46",
+            "percentage": "18.7"
+          },
+          {
+            "key": "delta",
+            "amount": "8581.81",
+            "percentage": "13.0"
+          },
+          {
+            "key": "charlie",
+            "amount": "2515.69",
+            "percentage": "3.8"
+          },
+          {
+            "key": "golf",
+            "amount": "1068.09",
+            "percentage": "1.6"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "foxtrot",
+            "amount": "22179.29",
+            "percentage": "33.7"
+          },
+          {
+            "key": "echo",
+            "amount": "19239.23",
+            "percentage": "29.2"
+          },
+          {
+            "key": "bravo",
+            "amount": "12321.46",
+            "percentage": "18.7"
+          },
+          {
+            "key": "delta",
+            "amount": "8581.81",
+            "percentage": "13.0"
+          },
+          {
+            "key": "charlie",
+            "amount": "2515.69",
+            "percentage": "3.8"
+          }
+        ],
+        "others_total": [
+          "1068.09",
+          "1.60"
+        ],
+        "others": [
+          {
+            "key": "golf",
+            "amount": "1068.09",
+            "percentage": "1.6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "shares": [
+          {
+            "key": "echo",
+            "amount": "23374.50",
+            "percentage": "67.2"
+          },
+          {
+            "key": "golf",
+            "amount": "6615.78",
+            "percentage": "19.0"
+          },
+          {
+            "key": "alpha",
+            "amount": "3951.55",
+            "percentage": "11.4"
+          },
+          {
+            "key": "delta",
+            "amount": "755.24",
+            "percentage": "2.2"
+          },
+          {
+            "key": "charlie",
+            "amount": "69.42",
+            "percentage": "0.2"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "echo",
+            "amount": "23374.50",
+            "percentage": "67.2"
+          },
+          {
+            "key": "golf",
+            "amount": "6615.78",
+            "percentage": "19.0"
+          },
+          {
+            "key": "alpha",
+            "amount": "3951.55",
+            "percentage": "11.4"
+          },
+          {
+            "key": "delta",
+            "amount": "755.24",
+            "percentage": "2.2"
+          },
+          {
+            "key": "charlie",
+            "amount": "69.42",
+            "percentage": "0.2"
+          }
+        ],
+        "others_total": null,
+        "others": []
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "shares": [
+          {
+            "key": "foxtrot",
+            "amount": "16634.64",
+            "percentage": "31.5"
+          },
+          {
+            "key": "bravo",
+            "amount": "9997.67",
+            "percentage": "18.9"
+          },
+          {
+            "key": "charlie",
+            "amount": "9866.05",
+            "percentage": "18.6"
+          },
+          {
+            "key": "golf",
+            "amount": "9392.25",
+            "percentage": "17.8"
+          },
+          {
+            "key": "delta",
+            "amount": "6964.49",
+            "percentage": "13.2"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "foxtrot",
+            "amount": "16634.64",
+            "percentage": "31.5"
+          },
+          {
+            "key": "bravo",
+            "amount": "9997.67",
+            "percentage": "18.9"
+          },
+          {
+            "key": "charlie",
+            "amount": "9866.05",
+            "percentage": "18.6"
+          },
+          {
+            "key": "golf",
+            "amount": "9392.25",
+            "percentage": "17.8"
+          },
+          {
+            "key": "delta",
+            "amount": "6964.49",
+            "percentage": "13.2"
+          }
+        ],
+        "others_total": null,
+        "others": []
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "shares": [
+          {
+            "key": "delta",
+            "amount": "47229.58",
+            "percentage": "44.1"
+          },
+          {
+            "key": "bravo",
+            "amount": "26124.45",
+            "percentage": "24.4"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "13129.23",
+            "percentage": "12.2"
+          },
+          {
+            "key": "charlie",
+            "amount": "8324.08",
+            "percentage": "7.8"
+          },
+          {
+            "key": "golf",
+            "amount": "8010.81",
+            "percentage": "7.5"
+          },
+          {
+            "key": "alpha",
+            "amount": "4287.85",
+            "percentage": "4.0"
+          }
+        ]
+      },
+      "expected": {
+        "main": [
+          {
+            "key": "delta",
+            "amount": "47229.58",
+            "percentage": "44.1"
+          },
+          {
+            "key": "bravo",
+            "amount": "26124.45",
+            "percentage": "24.4"
+          },
+          {
+            "key": "foxtrot",
+            "amount": "13129.23",
+            "percentage": "12.2"
+          },
+          {
+            "key": "charlie",
+            "amount": "8324.08",
+            "percentage": "7.8"
+          },
+          {
+            "key": "golf",
+            "amount": "8010.81",
+            "percentage": "7.5"
+          }
+        ],
+        "others_total": [
+          "4287.85",
+          "4.00"
+        ],
+        "others": [
+          {
+            "key": "alpha",
+            "amount": "4287.85",
+            "percentage": "4.0"
+          }
+        ]
+      }
+    }
+  ]
+}

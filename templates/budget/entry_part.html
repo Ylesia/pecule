@@ -1,0 +1,6 @@
+{% import "_fields.html" as fields %}
+{% import "budget/_macros.html" as budget %}
+{% let is_part = true %}
+{% include "budget/_entry_list.html" %}
+{% if with_month_choice %}{% include "budget/_entry_month.html" %}{% endif %}
+{% if let Some(form) = form %}{% include "budget/_entry_form.html" %}{% endif %}

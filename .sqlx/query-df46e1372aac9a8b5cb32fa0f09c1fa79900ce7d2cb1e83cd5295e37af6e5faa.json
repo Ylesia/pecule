@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO budget_entries (month, status, source, recurring_entry_id, category_id, amount, member_id, note) SELECT $1, 'expected', 'recurring', id, category_id, amount, member_id, note FROM recurring_entries WHERE id = ANY($2) ORDER BY id ON CONFLICT (recurring_entry_id, month) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "df46e1372aac9a8b5cb32fa0f09c1fa79900ce7d2cb1e83cd5295e37af6e5faa"
+}

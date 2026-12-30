@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH days AS (\n               SELECT p.date, p.price FROM daily_prices p\n               JOIN assets a ON a.id = p.asset_id AND a.currency = p.currency\n               WHERE p.asset_id = $1\n           )\n           SELECT date AS \"date: SqlDate\", price FROM days\n           WHERE date >= COALESCE((SELECT MAX(date) FROM days WHERE date <= $2), '-infinity')\n           ORDER BY date",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "price",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "daily_prices",
+            "name": "price"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "68954abd8f6204470792363fb90539a2f42b3fa5f15089cf9653a333ee9bdb7a"
+}

@@ -1,0 +1,50 @@
+{% extends "simulator/page.html" %}
+{% import "simulator/_macros.html" as sim %}
+{% import "income_tax/_macros.html" as tax %}
+{% block title %}{{ page.t("income_tax.tab.withholding") }} · {{ page.t("module.income_tax") }}{% endblock %}
+{% block scripts %}<script src="{{ page.asset("js/simulator.js") }}" defer></script>{% endblock %}
+{% block head %}
+{% call tax::tabs(page, tab) %}{% endcall %}
+<div class="simulator-head">
+  <h1 class="page-title">{{ page.t("withholding.title") }}</h1>
+  {% if let Some(f) = &year %}{% call sim::field(page, f) %}{% endcall %}{% endif %}
+</div>
+{% if is_not_found %}<div class="alert alert-warning" role="alert">{{ page.t("withholding.not_found") }}</div>{% endif %}
+{% call tax::rates(page, rates, false) %}{% endcall %}
+{# GET: only the number of the scenario goes in the address, never an amount. #}
+<form method="get" action="/income-tax/withholding" class="scenario-choice">
+  <label for="scenario-choice">{{ page.t("withholding.from_scenario") }}</label>
+  <select id="scenario-choice" name="scenario" class="form-select" data-send-at-once autocomplete="off">
+    <option value="">{{ page.t("withholding.no_scenario") }}</option>
+    {% for (id, label) in &scenarios %}<option value="{{ id }}"{% if *id == chosen %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <noscript><button type="submit" class="button">{{ page.t("withholding.open") }}</button></noscript>
+</form>
+<p class="simulator-intro muted-text">
+  {% if !chosen.is_empty() %}{{ page.t("withholding.intro_scenario") }}{% else %}{{ page.t("income_tax.intro.example") }}{% endif %}
+  <strong>{{ page.t("withholding.nothing_saved") }}</strong>
+</p>
+{% endblock %}
+{% block width %} wide-simulator{% endblock %}
+{% block form %}
+<form id="{{ form_id }}" class="panel" method="post" action="/income-tax/withholding/results"
+      hx-post="/income-tax/withholding/results"
+      hx-trigger="input delay:600ms, input from:#year delay:600ms, submit"
+      hx-target="#results"
+      hx-sync="this:replace"
+      hx-indicator="#calculating"
+      data-conditional-fields
+      autocomplete="off"
+      novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {% if !chosen.is_empty() %}<input type="hidden" name="scenario" value="{{ chosen }}">{% endif %}
+  {% for f in &filing %}{% call sim::buttons(f) %}{% endcall %}{% endfor %}
+  {% call tax::partners(page, partners) %}{% endcall %}
+  <div class="two-fields">
+    {% for f in &children %}{% call sim::field(page, f) %}{% endcall %}{% endfor %}
+    {% for f in &declared_by %}{% call sim::field(page, f) %}{% endcall %}{% endfor %}
+  </div>
+  <noscript><button type="submit" class="button button-primary">{{ page.t("simulator.calculate") }}</button></noscript>
+</form>
+{% endblock %}
+{% block results %}{% include "income_tax/_withholding_body.html" %}{% endblock %}

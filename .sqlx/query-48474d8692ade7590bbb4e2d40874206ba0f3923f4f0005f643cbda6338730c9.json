@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE two_factor SET confirmed_at = now(), last_step = $3\n         WHERE user_id = $1 AND salt = $2 AND confirmed_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Bytea",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "48474d8692ade7590bbb4e2d40874206ba0f3923f4f0005f643cbda6338730c9"
+}

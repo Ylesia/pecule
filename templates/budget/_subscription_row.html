@@ -1,0 +1,30 @@
+{# "card" comes from the loop. The eye only for a subscription that is in the totals. #}
+{% let subscription = &card.subscription %}
+{% let recurring = &card.subscription.recurring %}
+<li class="entry-row{% if card.is_hidden %} hidden-row{% endif %}">
+  {{ page.item_icon(subscription.icon, subscription.name, 42) }}
+  <div class="row-text">
+    <a class="subscription-name" href="{{ filter.item(subscription.id, "") }}">{{ subscription.name }}</a>
+    <div class="muted-text"><span class="swatch part-{{ panel.colors.of(recurring.group_id) }}" aria-hidden="true"></span> {{ page.member(recurring.member_name) }} · {{ recurring.category_name }}{% if let Some(next) = card.next %} · <span class="text-nowrap">{{ page.date(*next) }}</span>{% endif %}</div>
+    {% if card.is_ending() %}{% if let Some(end) = recurring.end_month %}<div class="muted-text">{{ page.with("budget.subscription.ends_in", "month", page.month_year(*end)) }}</div>{% endif %}{% endif %}
+    {% if card.is_deadline_near %}{% if let Some(deadline) = subscription.decision_deadline %}<div class="edit-text">{{ page.with("budget.subscription.decide_before", "date", page.date(*deadline)) }}</div>{% endif %}{% endif %}
+    {% if let Some(amount) = card.amount_paid %}
+    <form method="post" action="{{ filter.item(subscription.id, "/amount") }}" class="edit-text m-0">
+      <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+      {% call budget::filter_field(filter) %}{% endcall %}
+      {{ page.with("budget.subscription.last_paid", "amount", page.money(*amount)) }} <button type="submit" class="link-button" aria-label="{{ page.with("budget.subscription.update_amount_label", "name", subscription.name) }}">{{ page.t("budget.subscription.update_amount") }}</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="row-end">
+    <div class="row-amount">
+      <div class="amount">{{ page.money(recurring.amount) }}</div>
+      <div class="muted-text"><span class="text-nowrap">{{ page.period(recurring.frequency) }}{% if !card.is_monthly() %} ·{% endif %}</span>{% if !card.is_monthly() %} <span class="text-nowrap">{{ page.with("budget.subscription.monthly_cost", "amount", page.money(card.monthly_cost)) }}</span>{% endif %}</div>
+    </div>
+    <div class="row-buttons">
+      {% if card.counts() %}{% call budget::eye(page, subscription.id, filter.address("/panel"), page.with("budget.eye.subscription_label", "name", subscription.name), card.is_hidden) %}{% endcall %}{% endif %}
+      <a href="{{ filter.item(subscription.id, "/edit") }}" class="icon-button" title="{{ page.t("budget.action.edit") }}" aria-label="{{ page.with("budget.subscription.edit_label", "name", subscription.name) }}">{{ page.icon("edit") }}</a>
+      <a href="{{ filter.item(subscription.id, "/delete") }}" class="icon-button danger-icon" title="{{ page.t("budget.action.delete") }}" aria-label="{{ page.with("budget.subscription.delete_label", "name", subscription.name) }}">{{ page.icon("delete") }}</a>
+    </div>
+  </div>
+</li>

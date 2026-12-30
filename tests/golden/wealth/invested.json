@@ -1,0 +1,20 @@
+{
+  "function": "wealth::invested",
+  "reference": "patrimoine.calculs.investi",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "since_start": {
+          "contributed": "5",
+          "withdrawn": "8",
+          "gain": null,
+          "percentage": null,
+          "annualised_return": null
+        }
+      },
+      "expected": "-3"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id, a.name, a.kind AS \"kind: AccountKind\", a.institution, a.owner_id,\n                  m.name AS \"owner_name?\", a.currency,\n                  a.tracking_mode AS \"tracking_mode: TrackingMode\", a.is_active, a.sort_order,\n                  a.icon_choice AS \"icon_choice: IconChoice\",\n                  a.pictogram AS \"pictogram: Pictogram\", a.logo_hash,\n                  d.pictogram AS \"of_kind?: Pictogram\"\n           FROM accounts a JOIN members m ON m.id = a.owner_id\n           LEFT JOIN default_icons d ON d.kind = 'account.' || a.kind\n           WHERE $1::bigint IS NULL OR a.id = $1\n           ORDER BY m.sort_order, a.sort_order, a.name, a.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind: AccountKind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "institution",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "institution"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "owner_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "owner_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "owner_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "currency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "currency"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "tracking_mode: TrackingMode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "tracking_mode"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "sort_order",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "sort_order"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "icon_choice: IconChoice",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "icon_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "pictogram: Pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "pictogram"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "logo_hash",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "logo_hash"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "of_kind?: Pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "default_icons",
+            "name": "pictogram"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "c100e935c15684df984c9069166bd28f5a180134f7f5924733b299937994dc06"
+}

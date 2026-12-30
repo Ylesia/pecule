@@ -1,0 +1,7 @@
+{# Boxes "rental", "income_tax" and "loan". The page gives `switches`. #}
+{% for (name, module, is_on) in switches %}
+<div class="form-check form-switch">
+  <input type="checkbox" role="switch" name="{{ name }}" id="{{ name }}" class="form-check-input"{% if *is_on %} checked{% endif %}>
+  <label for="{{ name }}" class="form-check-label">{{ page.t(module.name_key()) }}</label>
+</div>
+{% endfor %}

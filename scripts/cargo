@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# cargo inside a container: nothing to install on the dev machine but Docker.
+#   scripts/cargo test            scripts/cargo clippy --all-targets -- -D warnings
+#   scripts/cargo sqlx prepare    refreshes .sqlx/ after a change of SQL (needs the dev database)
+# Compiled files and downloads stay in target/ and .cache/, both ignored by git.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+image=pecule-tools:1.101.0
+docker image inspect "$image" >/dev/null 2>&1 || docker build -t "$image" "$root/tools/dev"
+mkdir -p "$root/.cache/cargo"
+args=(--rm --init --user "$(id -u):$(id -g)" -v "$root:/src" -v "$root/.cache:/cache" -w /src
+      -e HOME=/cache -e CARGO_TERM_COLOR=${CARGO_TERM_COLOR:-auto})
+[ -t 0 ] && args+=(-it)
+# Queries are checked against .sqlx/, except when that folder is being refreshed.
+[ "${1:-}" = sqlx ] || args+=(-e SQLX_OFFLINE=true)
+# The dev database server, when it runs. Its password is a throwaway one, valid only on this network.
+# Never the database of the application: `sqlx migrate run` would change it without a backup.
+network=pecule-rs-dev_default
+if docker network inspect "$network" >/dev/null 2>&1; then
+  if [ -z "${DATABASE_URL:-}" ]; then
+    docker compose --project-directory "$root" exec -T db createdb -U pecule pecule_build 2>/dev/null || true
+    DATABASE_URL=postgres://pecule:dev@db:5432/pecule_build
+  fi
+  args+=(--network "$network" -e "DATABASE_URL=$DATABASE_URL")
+fi
+exec docker run "${args[@]}" "$image" cargo "$@"

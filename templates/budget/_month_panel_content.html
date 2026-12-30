@@ -1,0 +1,103 @@
+{% let address = panel.address() %}
+{% if panel.hidden_count > 0 %}
+<div class="alert alert-info hidden-notice" role="status">
+  <span>{{ page.count("budget.month.hidden", panel.hidden_count) }}</span>
+  <button type="button" class="button" data-show-all hx-get="{{ address }}">{{ page.t("budget.eye.show_all") }}</button>
+</div>
+{% endif %}
+
+{# The main figure and the ones beside it count the confirmed entries only. #}
+<section class="month-top" aria-label="{{ page.t("budget.month.summary") }}">
+  <div>
+    <div class="muted-text">{{ page.t("budget.month.left_to_live_on") }}</div>
+    <p class="main-figure{% if panel.left_to_live_on.is_negative %} down-text{% endif %}"><span{% if panel.left_to_live_on.is_changed %} class="changed-figure"{% endif %}>{{ panel.left_to_live_on.text }}</span></p>
+    <p class="muted-text mb-0">{{ page.with("budget.month.of_income", "amount", panel.income) }}</p>
+  </div>
+  <dl class="month-figures">
+    {% for figure in panel.figures %}
+    <div><dt>{{ page.t(figure.name_key) }}</dt><dd><span{% if figure.is_changed %} class="changed-figure"{% endif %}>{{ figure.text }}</span></dd></div>
+    {% endfor %}
+  </dl>
+  {# Stays open after a new calculation or another month: see app.js. #}
+  <details id="month-detail" class="month-detail" data-keep-open>
+    <summary class="button"><span class="if-closed">{{ page.t("budget.month.detail") }}</span><span class="if-open">{{ page.t("budget.month.hide_detail") }}</span> {{ page.icon("chevron") }}</summary>
+    <div class="panel">
+      <table class="month-table">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">{{ page.t("budget.month.actual") }}</th>
+            {% if panel.has_expected %}<th scope="col">{{ page.t("budget.month.planned") }}</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in panel.detail %}
+          <tr{% if row.is_total %} class="strong-row"{% endif %}>
+            <th scope="row">{{ page.t(row.name_key) }}</th>
+            {% for cell in row.cells %}
+            <td class="{% if row.is_total && cell.figure.is_negative %}text-danger{% endif %}{% if cell.figure.is_changed %} changed-cell{% endif %}">{% if row.is_rate %}{% call budget::rate(page, cell.value) %}{% endcall %}{% else %}{{ cell.figure.text }}{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="muted-text mb-0">
+        {% if panel.expected_count > 0 %}{{ page.count("budget.month.planned_help", panel.expected_count) }}{% if panel.is_current_month %} ({{ page.t("budget.month.confirm_from") }} <a href="/budget">{{ page.t("budget.tab.entry") }}</a>){% endif %}.{% endif %}
+        {{ page.t("budget.month.help") }}
+      </p>
+    </div>
+  </details>
+</section>
+
+{% if !panel.groups.is_empty() %}
+<section class="income-split" aria-label="{{ page.t("budget.month.split") }}">
+  {% if panel.split.is_deficit %}<p class="down-text amount mb-2">{{ page.t("budget.month.deficit") }}</p>{% endif %}
+  {% if panel.split.has_bar %}
+  <svg class="split-bar" width="100%" height="12" aria-hidden="true">
+    {% for share in panel.shares %}{% if let Some((start, width)) = share.bar %}<rect class="part-{{ share.color }}" x="{{ start }}%" y="0" width="{{ width }}%" height="12"/>{% endif %}{% endfor %}
+  </svg>
+  {% endif %}
+  <ul class="split-legend">
+    {% for share in panel.shares %}
+    <li><span class="swatch part-{{ share.color }}" aria-hidden="true"></span> {{ page.t(share.figure.name_key) }} <span class="amount{% if share.figure.is_changed %} changed-figure{% endif %}">{{ share.figure.text }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="panel month-entries">
+  <h2 class="section-title">{{ page.t("budget.month.entries") }}</h2>
+  {% if panel.groups.is_empty() %}
+  <p class="empty-row">{{ page.t("budget.month.no_entry") }}</p>
+  {% else %}
+  <div class="month-groups">
+    {% for group in panel.groups %}
+    <div class="month-group">
+      <h3 class="group-name"><span class="swatch part-{{ panel.colors.of(group.id) }}" aria-hidden="true"></span> {{ group.name }}</h3>
+      <ul class="rows">
+        {% for shown in group.entries %}
+        {% let entry = &shown.entry %}
+        <li class="entry-row{% if entry.is_expected() %} expected-row{% endif %}{% if shown.is_hidden %} hidden-row{% endif %}">
+          <div class="row-text">
+            <div>
+              {{ entry.category_name }}
+              {% if entry.is_expected() %}<span class="tag">{{ page.t("budget.month.expected_tag") }}</span>{% endif %}
+              {% if entry.is_off_account %}<span class="tag">{{ page.t("budget.month.off_account_tag") }}</span>{% endif %}
+            </div>
+            {% call budget::entry_text(page, entry) %}{% endcall %}
+          </div>
+          <div class="row-end">
+            <span class="row-amount amount{% if entry.is_gain() && !entry.is_expected() %} text-success{% endif %}">{{ page.signed_money(entry.effect()) }}</span>
+            <div class="row-buttons">
+              {% call budget::eye(page, entry.reference(), address, page.with("budget.eye.entry_label", "category", entry.category_name), shown.is_hidden) %}{% endcall %}
+              {% call budget::entry_buttons(page, entry, page.month_code(panel.month)) %}{% endcall %}
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

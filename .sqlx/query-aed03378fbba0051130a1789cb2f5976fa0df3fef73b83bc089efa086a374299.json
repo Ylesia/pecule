@@ -1,0 +1,182 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH shown AS (\n               SELECT e.id, e.recurring_entry_id, e.status, e.created_at,\n                      COALESCE(r.amount, e.amount) AS amount, COALESCE(r.note, e.note) AS note,\n                      COALESCE(r.category_id, e.category_id) AS category_id,\n                      COALESCE(r.member_id, e.member_id) AS member_id\n               FROM budget_entries e\n               LEFT JOIN recurring_entries r\n                      ON r.id = e.recurring_entry_id AND e.status = 'expected' AND $2\n               WHERE e.month = $1 AND e.status <> 'skipped'\n                 AND (e.status <> 'expected' OR NOT $2 OR e.recurring_entry_id = ANY($3))\n               UNION ALL\n               SELECT NULL, r.id, 'expected', NULL, r.amount, r.note, r.category_id, r.member_id\n               FROM recurring_entries r\n               WHERE $2 AND r.id = ANY($3) AND NOT EXISTS (\n                   SELECT 1 FROM budget_entries e\n                   WHERE e.recurring_entry_id = r.id AND e.month = $1)\n           )\n           SELECT s.id, s.recurring_entry_id, $1 AS \"month!: SqlDate\",\n                  s.status AS \"status!: Status\", s.amount AS \"amount!\", s.note AS \"note!\",\n                  c.id AS \"category_id!\", c.name AS \"category_name!\",\n                  c.direction = 'credit' AS \"is_credit!\", c.kind AS \"kind!: Kind\",\n                  c.is_fixed_cost AS \"is_fixed_cost!\", c.is_off_account AS \"is_off_account!\",\n                  g.id AS \"group_id!\", g.name AS \"group_name!\",\n                  m.id AS \"member_id!\", m.name AS \"member_name?\",\n                  row_number() OVER (ORDER BY s.created_at DESC NULLS FIRST, s.id DESC) AS \"recency!\"\n           FROM shown s\n           JOIN categories c ON c.id = s.category_id\n           JOIN category_groups g ON g.id = c.group_id\n           JOIN members m ON m.id = s.member_id\n           ORDER BY g.sort_order, g.name, c.sort_order, c.name, s.status = 'actual',\n                    CASE WHEN s.status = 'expected' THEN m.sort_order END,\n                    CASE WHEN s.status = 'expected' THEN s.recurring_entry_id END,\n                    \"recency!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "recurring_entry_id",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "month!: SqlDate",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "status!: Status",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "amount!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "note!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "category_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "category_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "is_credit!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "kind!: Kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "is_fixed_cost!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "is_fixed_cost"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "is_off_account!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "is_off_account"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "group_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "category_groups",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "group_name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "category_groups",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "member_id!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "recency!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Bool",
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "aed03378fbba0051130a1789cb2f5976fa0df3fef73b83bc089efa086a374299"
+}

@@ -1,0 +1,165 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, agent_name, form, object_key, proposed, before, reason, summary,\n                  status AS \"status: Status\", created_at AS \"created_at: SqlTimestamp\",\n                  processed_at AS \"processed_at: SqlTimestamp\", result_key\n           FROM agent_proposals\n           WHERE ($1::bigint IS NULL OR id = $1) AND ($2::bigint IS NULL OR token_id = $2)\n             AND ($3::text IS NULL OR status = $3) AND ($4 = '' OR agent_name = $4)\n           ORDER BY id DESC LIMIT $5 OFFSET $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "agent_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "agent_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "form",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "form"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "object_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "object_key"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "proposed",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "proposed"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "before",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "before"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "reason"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "status: Status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "processed_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "processed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "result_key",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "agent_proposals",
+            "name": "result_key"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "7bdc2d94bde27ab346291f783184150c6da8b147e9759dd061506eb388505a8a"
+}

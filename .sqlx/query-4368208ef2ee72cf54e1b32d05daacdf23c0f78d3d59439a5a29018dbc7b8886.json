@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET password_hash = $2, session_version = session_version + 1 WHERE lower(username) = lower($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4368208ef2ee72cf54e1b32d05daacdf23c0f78d3d59439a5a29018dbc7b8886"
+}

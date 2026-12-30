@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "admin/_macros.html" as admin %}
+{% block title %}{{ page.t("admin.reset.title") }} · {{ page.t("admin.title") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="/admin/daily-prices">{{ page.icon("back") }} {{ page.subject_name("daily_prices") }}</a>
+<h1 class="page-title">{{ page.t("admin.reset.title") }}</h1>
+{% if histories.is_empty() %}
+<p>{{ page.t("admin.reset.nothing") }}</p>
+{% else %}
+<form method="post" action="/admin/price-history/reset" class="panel stacked-form">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <p class="mb-0">{{ page.count("admin.reset.text", self.total()) }}</p>
+  <fieldset class="field radio-field">
+    <legend>{{ page.t("admin.reset.assets") }}</legend>
+    {% for (history, is_ticked) in histories.iter() %}
+    <div class="form-check"><input type="checkbox" class="form-check-input" name="asset" id="asset-{{ history.asset_id }}" value="{{ history.asset_id }}"{% if *is_ticked %} checked{% endif %}><label class="form-check-label" for="asset-{{ history.asset_id }}">{{ history.name }} <span class="muted-text">{{ page.count("admin.rows", history.count as usize) }}</span></label></div>
+    {% endfor %}
+    {% if is_unanswered %}<div class="error-text">{{ page.t("admin.reset.none_chosen") }}</div>{% endif %}
+  </fieldset>
+  <div>
+    <h2 class="section-title">{{ page.t("admin.reset.kept") }}</h2>
+    <ul>
+      <li>{{ page.t("admin.reset.kept_holdings") }}</li>
+      <li>{{ page.t("admin.reset.kept_prices") }}</li>
+      <li>{{ page.t("admin.reset.kept_balances") }}</li>
+      <li>{{ page.t("admin.reset.kept_snapshots") }}</li>
+    </ul>
+    <p class="mb-0">{{ page.t("admin.reset.after") }}</p>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="button danger-button">{{ page.t("admin.reset.yes") }}</button>
+    <a href="/admin/daily-prices" class="button">{{ page.t("wealth.action.cancel") }}</a>
+  </div>
+</form>
+{% endif %}
+</div>
+{% endblock %}

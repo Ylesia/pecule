@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "admin/_macros.html" as admin %}
+{% block title %}{{ page.subject_name("logins") }} · {{ page.t("admin.title") }}{% endblock %}
+{% block content %}
+{% call admin::back(page) %}{% endcall %}
+<h1 class="page-title">{{ page.subject_name("logins") }}</h1>
+<section class="mb-4">
+  <h2 class="section-title">{{ page.t("admin.login.failures") }}</h2>
+  <p class="muted-text">{{ page.t("admin.login.failures_help") }}</p>
+  {% if failures.is_empty() %}
+  <p class="empty-row">{{ page.t("admin.login.no_failure") }}</p>
+  {% else %}
+  <ul class="panel rows">
+    {% for shown in failures.iter() %}{% let failed = &shown.failures %}
+    <li class="entry-row">
+      <div class="row-text"><strong>{% if let Some(username) = &shown.username %}{{ username }}{% else %}{{ page.t("admin.login.unknown_name") }}{% endif %}</strong>
+        <div class="muted-text">{{ failed.address }} · {{ page.count("admin.login.count", failed.count as usize) }} · {{ page.date_time(failed.last_at) }}</div>
+        {% if failed.is_locked %}<div class="down-text">{{ page.t("admin.login.locked") }}</div>{% endif %}
+      </div>
+      <div class="row-end">
+        <form method="post" action="/admin/logins/{{ failed.id }}/unlock" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+          <button type="submit" class="button">{{ page.t("admin.login.unlock") }}</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+<section>
+  <h2 class="section-title">{{ page.t("admin.login.log") }}</h2>
+  <p class="muted-text">{{ page.t("admin.about.logins") }}</p>
+  {% include "admin/_list_body.html" %}
+</section>
+{% endblock %}

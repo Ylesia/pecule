@@ -1,0 +1,49 @@
+{# Filters, buttons and rows of `list`. On a phone, each row is a card. #}
+{% if !list.filters.is_empty() %}
+<form method="get" class="admin-filters">
+  {% for filter in list.filters.iter() %}
+  {% match filter %}
+  {% when Filter::Search { value } %}
+  <div class="field"><label for="search">{{ page.t("admin.list.search") }}</label><input type="search" name="search" id="search" class="form-control" maxlength="100" value="{{ value }}"></div>
+  {% when Filter::Select { name, label, choices } %}
+  <div class="field"><label for="{{ name }}">{{ label }}</label><select name="{{ name }}" id="{{ name }}" class="form-select">{% for choice in choices.iter() %}<option value="{{ choice.value }}"{% if choice.is_chosen %} selected{% endif %}>{{ choice.label }}</option>{% endfor %}</select></div>
+  {% endmatch %}
+  {% endfor %}
+  <button type="submit" class="button">{{ page.t("admin.list.filter") }}</button>
+</form>
+{% endif %}
+{% if !list.actions.is_empty() %}<div class="form-actions mb-3">{% for button in list.actions.iter() %}{% call admin::action(page, button) %}{% endcall %}{% endfor %}</div>{% endif %}
+{% if list.rows.is_empty() %}
+<p class="empty-row">{{ page.t("admin.list.empty") }}</p>
+{% else %}
+<div class="panel admin-table-frame">
+<table class="admin-table">
+  <thead><tr>{% if list.selection.is_some() %}<th scope="col"><span class="visually-hidden">{{ page.t("admin.list.select") }}</span></th>{% endif %}{% for column in list.columns.iter() %}<th scope="col">{{ page.field_name(column) }}</th>{% endfor %}{% if list.has_row_actions() %}<th scope="col"><span class="visually-hidden">{{ page.t("wealth.holding.actions") }}</span></th>{% endif %}</tr></thead>
+  <tbody>
+    {% for row in list.rows.iter() %}
+    <tr>
+      {% if list.selection.is_some() %}<td class="action-cell">{% if let Some(choice) = &row.choice %}<input type="checkbox" class="form-check-input" name="choice" value="{{ choice }}" form="selection" aria-label="{{ page.t("admin.list.select") }}">{% endif %}</td>{% endif %}
+      {% for (rank, column, cell) in list.cells(row) %}
+      <td data-label="{{ page.field_name(column) }}"{% if cell.is_number() %} class="number-cell"{% endif %}>
+        {%- if let (0, Some(address)) = (rank, &row.address) %}<a href="{{ address }}">{% call admin::cell(page, cell) %}{% endcall %}</a>{% else %}<span>{% call admin::cell(page, cell) %}{% endcall %}</span>{% endif -%}
+      </td>
+      {% endfor %}
+      {% if list.has_row_actions() %}<td class="action-cell">{% if let Some(button) = &row.action %}{% call admin::action(page, button) %}{% endcall %}{% endif %}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if let Some(selection) = &list.selection %}
+<form method="post" action="{{ selection.address }}" id="selection" class="form-actions mt-3">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <button type="submit" class="button button-primary">{{ selection.text }}</button>
+</form>
+{% endif %}
+{% endif %}
+{% if list.previous.is_some() || list.next.is_some() %}
+<nav class="form-actions mt-3" aria-label="{{ page.t("admin.list.pages") }}">
+  {% if let Some(address) = &list.previous %}<a class="button" href="{{ address }}">{{ page.icon("back") }} {{ page.t("admin.list.previous") }}</a>{% endif %}
+  {% if let Some(address) = &list.next %}<a class="button" href="{{ address }}">{{ page.t("admin.list.next") }} {{ page.icon("next") }}</a>{% endif %}
+</nav>
+{% endif %}

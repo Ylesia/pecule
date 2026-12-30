@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE price_source_incidents SET alert_sent = TRUE WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "829b866594ca5921b608f235616feae6ba8e0d22f4394f1b7e7dbf98ab1f62a4"
+}

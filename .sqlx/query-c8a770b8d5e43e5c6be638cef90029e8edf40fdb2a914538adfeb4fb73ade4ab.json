@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE agent_tokens SET name = $2, is_active = $3, expires_on = $4, can_read_admin = $5,\n             can_propose = $6 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Bool",
+        "Date",
+        "Bool",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c8a770b8d5e43e5c6be638cef90029e8edf40fdb2a914538adfeb4fb73ade4ab"
+}

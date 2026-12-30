@@ -1,0 +1,1207 @@
+{
+  "function": "budget::should_send_reminder",
+  "reference": "budget.calculs.rappel_a_envoyer",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "due": null,
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "due": null,
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "due": null,
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "due": "2027-01-14",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "due": "2027-01-14",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "due": "2027-01-14",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "due": "2026-12-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "due": "2026-12-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": true
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "due": "2026-12-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_091",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_092",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_093",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_094",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_095",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_096",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_097",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_098",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_099",
+      "input": {
+        "due": "2028-02-29",
+        "days": 0,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_100",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_101",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_102",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_103",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_104",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_105",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_106",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_107",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_108",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_109",
+      "input": {
+        "due": "2028-02-29",
+        "days": 1,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_110",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_111",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_112",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_113",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_114",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": null,
+        "today": "2027-01-15"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_115",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-29"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_116",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2026-12-30"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_117",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-13"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_118",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-14"
+      },
+      "expected": false
+    },
+    {
+      "name": "case_119",
+      "input": {
+        "due": "2028-02-29",
+        "days": 15,
+        "last_reminder": "2027-01-14",
+        "today": "2027-01-15"
+      },
+      "expected": false
+    }
+  ]
+}

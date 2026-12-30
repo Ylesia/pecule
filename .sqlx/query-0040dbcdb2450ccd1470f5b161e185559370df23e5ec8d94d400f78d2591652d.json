@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE budget_entries e SET category_id = r.category_id, amount = r.amount, member_id = r.member_id, note = r.note, updated_at = now() FROM recurring_entries r WHERE r.id = e.recurring_entry_id AND e.month = $1 AND e.status = 'expected' AND r.id = ANY($2) AND (e.category_id, e.amount, e.member_id, e.note) IS DISTINCT FROM (r.category_id, r.amount, r.member_id, r.note)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0040dbcdb2450ccd1470f5b161e185559370df23e5ec8d94d400f78d2591652d"
+}

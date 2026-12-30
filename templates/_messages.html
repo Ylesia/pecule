@@ -1,0 +1,3 @@
+{% for message in page.messages %}
+<div class="alert alert-{% if message.is_error %}danger{% else %}success{% endif %} py-2" role="status">{{ message.text }}</div>
+{% endfor %}

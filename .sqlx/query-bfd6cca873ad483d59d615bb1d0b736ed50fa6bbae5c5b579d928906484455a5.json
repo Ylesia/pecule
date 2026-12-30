@@ -1,0 +1,114 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT h.id, h.account_id, a.name AS account_name, m.name AS \"owner_name?\",\n                  h.asset_id, s.name AS asset_name, h.quantity, h.average_cost\n           FROM holdings h\n           JOIN accounts a ON a.id = h.account_id\n           JOIN members m ON m.id = a.owner_id\n           JOIN assets s ON s.id = h.asset_id\n           WHERE h.id = $1 OR h.account_id = ANY($2) OR (h.asset_id = $3 AND a.is_active)\n           ORDER BY m.sort_order, a.sort_order, a.name, s.name, h.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "account_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "account_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "owner_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "asset_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "asset_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "asset_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "assets",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "quantity",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "quantity"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "average_cost",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "holdings",
+            "name": "average_cost"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "bfd6cca873ad483d59d615bb1d0b736ed50fa6bbae5c5b579d928906484455a5"
+}

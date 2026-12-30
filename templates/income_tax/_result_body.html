@@ -1,0 +1,119 @@
+{# Results of the income tax simulator. Nothing is saved here. #}
+{% import "simulator/_macros.html" as sim %}
+{% import "income_tax/_macros.html" as tax %}
+{% import "_info.html" as parts %}
+{% match &results %}
+{% when Results::Wrong(mistakes) %}
+{% call sim::mistakes(page, page.t("income_tax.fix"), mistakes) %}{% endcall %}
+<p class="muted-text">{{ page.t("income_tax.disclaimer") }}</p>
+{% when Results::Missing(reason) %}
+<div class="alert alert-info" role="alert">{{ reason }}{% if page.is_admin() %} <a href="/admin/tax-parameters">{{ page.t("tax_parameters.open") }}</a>{% endif %}</div>
+<p class="muted-text">{{ page.t("income_tax.disclaimer") }}</p>
+{% when Results::Done(r) %}
+{# What to know before reading the figures: never in a folded section. #}
+{% call tax::alerts(r.alerts) %}{% endcall %}
+
+<section class="simulator-figure">
+  <p class="muted-text">{{ r.main_label }}</p>
+  <p class="main-figure{% if r.is_refund %} text-success{% endif %}" id="tax">{{ r.tax }}</p>
+  <p>{{ r.year }}{% if r.is_estimated %} <span class="tag" id="estimate">{{ page.t("income_tax.main.estimate") }}</span>{% endif %}</p>
+  {% if r.is_estimated %}<p class="edit-text">{{ page.t("income_tax.main.estimate_text") }}</p>{% endif %}
+  <p class="muted-text">{{ page.t("income_tax.disclaimer") }}</p>
+  <dl class="figures">
+    <div><dt>{{ r.balance_label }}</dt><dd{% if r.is_balance_received %} class="text-success"{% endif %} id="balance">{{ r.balance }}</dd></div>
+    <div><dt>{{ page.t("income_tax.main.marginal") }} {% call parts::info(page, "marginal", page.t("income_tax.main.about_marginal"), page.t("income_tax.main.marginal_info")) %}{% endcall %}</dt><dd id="marginal-rate">{{ r.marginal_rate }}</dd><dd class="muted-text" id="next-bracket">{{ r.next_bracket }}</dd></div>
+    <div><dt>{{ page.t("income_tax.main.average") }} {% call parts::info(page, "average", page.t("income_tax.main.about_average"), page.t("income_tax.main.average_info")) %}{% endcall %}</dt><dd id="average-rate">{{ r.average_rate }}</dd></div>
+  </dl>
+  {% if !r.total_lines.is_empty() %}
+  {% call tax::lines(r.total_lines) %}{% endcall %}
+  {% if r.has_rounding_gap %}<p class="muted-text">{{ page.t("income_tax.main.rounding") }}</p>{% endif %}
+  {% endif %}
+</section>
+
+{# The same household with one more child. #}
+<section class="panel result-panel" id="one-more-child">
+  <h2 class="block-title">{{ page.t("income_tax.child.title") }}</h2>
+  {% if !r.child.no_change.is_empty() %}
+  <p class="mb-0">{{ r.child.no_change }}</p>
+  {% else %}
+  {% call tax::lines(r.child.lines) %}{% endcall %}
+  {% if !r.child.cap.is_empty() %}<p class="muted-text">{{ r.child.cap }}</p>{% endif %}
+  {% if r.child.is_refund %}<p class="muted-text">{{ page.t("income_tax.child.negative") }}</p>{% endif %}
+  {% endif %}
+  <p class="muted-text">{{ r.child.childcare }}</p>
+</section>
+
+{% if let Some(effect) = &r.effect %}
+{# Difference between the tax with and without the letting. #}
+<section class="panel result-panel" id="rental-effect">
+  <h2 class="block-title">{% if effect.is_saving %}{{ page.t("income_tax.effect.saves") }}{% else %}{{ page.t("income_tax.effect.adds") }}{% endif %}
+    {% call parts::info(page, "effect", page.t("income_tax.effect.about"), page.t("income_tax.effect.info")) %}{% endcall %}</h2>
+  {% call tax::lines(effect.lines) %}{% endcall %}
+  {% if effect.is_saving %}<p class="muted-text">{{ page.t("income_tax.effect.negative") }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if let Some(capital) = &r.capital %}
+{# The tax of the household with each option: the best one is used. #}
+<section class="panel result-panel" id="capital-choice">
+  <h2 class="block-title">{{ page.t("income_tax.section.capital") }}
+    {% call parts::info(page, "capital", page.t("income_tax.capital.about"), page.t("income_tax.capital.info")) %}{% endcall %}</h2>
+  <dl class="detail-lines">
+    <div{% if !capital.are_brackets_chosen %} class="fw-semibold"{% endif %}><dt>{{ page.t("income_tax.capital.flat") }}{% if !capital.are_brackets_chosen %} <span class="tag">{{ page.t("income_tax.capital.chosen") }}</span>{% endif %}</dt><dd>{{ capital.flat }}</dd></div>
+    <div{% if capital.are_brackets_chosen %} class="fw-semibold"{% endif %}><dt>{{ page.t("income_tax.capital.brackets") }}{% if capital.are_brackets_chosen %} <span class="tag">{{ page.t("income_tax.capital.chosen") }}</span>{% endif %}</dt><dd>{{ capital.brackets }}</dd></div>
+  </dl>
+  <p class="muted-text">{% if capital.are_brackets_chosen %}{{ page.t("income_tax.capital.tick") }}{% else %}{{ page.t("income_tax.capital.no_tick") }}{% endif %} {{ page.t("income_tax.capital.social") }}</p>
+</section>
+{% endif %}
+
+<div class="simulator-sections">
+  {% call sim::fold("steps", page.t("income_tax.fold.steps"), "", r.are_steps_open, "open_steps") %}
+  {% call tax::steps(r.steps) %}{% endcall %}
+  <h3 class="block-title">{{ page.t("income_tax.bracket.title") }}</h3>
+  <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("income_tax.bracket.title") }}">
+    <table class="figures-table" id="brackets">
+      <caption>{{ page.t("income_tax.bracket.caption") }}</caption>
+      <thead><tr><th scope="col">{{ page.t("income_tax.bracket.rate") }}</th><th scope="col">{{ page.t("income_tax.bracket.from") }}</th><th scope="col">{{ page.t("income_tax.bracket.to") }}</th><th scope="col">{{ page.t("income_tax.bracket.income") }}</th><th scope="col">{{ page.t("income_tax.bracket.tax") }}</th></tr></thead>
+      <tbody>
+        {% for line in &r.brackets.lines %}
+        <tr{% if line.is_reached %} class="best-regime"{% endif %}><th scope="row">{{ line.rate }}{% if line.is_reached %}<div class="cell-note">{{ page.t("income_tax.bracket.here") }}</div>{% endif %}</th>{% for cell in &line.cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+        <tr class="fw-semibold"><th scope="row">{{ page.t("income_tax.main.total") }}</th><td></td><td></td><td>{{ r.brackets.income }}</td><td>{{ r.brackets.total }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted-text">{{ page.t("income_tax.bracket.total") }}</p>
+  {% for sentence in &r.brackets.sentences %}<p class="muted-text">{{ sentence }}</p>{% endfor %}
+  {% endcall %}
+  {% if let Some(savings) = &r.savings %}
+  {% call sim::fold("savings", page.t("income_tax.fold.benefits"), savings.summary, false, "") %}
+  <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("income_tax.saving.table") }}">
+    <table class="figures-table">
+      <thead><tr><th scope="col">{{ page.t("income_tax.saving.benefit") }}</th><th scope="col">{{ page.t("income_tax.saving.kept") }}</th><th scope="col">{{ page.t("income_tax.saving.calculated") }}</th><th scope="col">{{ page.t("income_tax.saving.real") }}</th></tr></thead>
+      <tbody>
+        {% for line in &savings.lines %}
+        <tr><th scope="row">{{ line.benefit }}</th><td>{{ line.kept }}</td><td>{% if line.calculated.is_empty() %}<span class="muted-text">{{ page.t("income_tax.saving.deducted") }}</span>{% else %}{{ line.calculated }}{% endif %}</td><td class="amount text-success">{{ line.saving }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted-text">{{ page.t("income_tax.saving.about") }} {% call parts::info(page, "saving", page.t("income_tax.saving.about"), page.t("income_tax.saving.info")) %}{% endcall %}</p>
+  {% if savings.has_per %}<p class="muted-text">{{ page.t("income_tax.saving.per_note") }}</p>{% endif %}
+  {% if !savings.losses.is_empty() %}
+  <h3 class="block-title">{{ page.t("income_tax.saving.lost_title") }}</h3>
+  <ul class="bullet-list">{% for sentence in &savings.losses %}<li>{{ sentence }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endcall %}
+  {% endif %}
+  {% call sim::fold("advice", page.t("income_tax.fold.advice"), page.t("income_tax.fold.advice_summary"), r.is_advice_open, "open_advice") %}
+  {% if !r.advice.unused.is_empty() %}
+  <h3 class="block-title">{{ page.t("income_tax.advice.unused") }}</h3>
+  {% call tax::advice(r.advice.unused) %}{% endcall %}
+  {% endif %}
+  <h3 class="block-title">{{ page.t("income_tax.advice.exempt") }}</h3>
+  {% call tax::advice(r.advice.exempt) %}{% endcall %}
+  <h3 class="block-title">{{ page.t("income_tax.advice.removed") }}</h3>
+  <ul class="bullet-list"><li><strong>{{ r.advice.removed.title }}.</strong> {{ r.advice.removed.text }}</li></ul>
+  {% endcall %}
+</div>
+{% endmatch %}

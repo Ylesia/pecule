@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ page.t("setup.title") }}{% endblock %}
+{% block content %}
+<div class="form-page mx-auto">
+  <div class="brand brand-login">
+    <img src="{{ page.asset("brand/coin.svg") }}" alt="" width="72" height="72">
+    <span>Pécule</span>
+  </div>
+  <h1 class="page-title">{{ page.t("setup.title") }}</h1>
+  <p>{{ page.t("setup.intro") }}</p>
+  <p>{% for lang in page.languages() %}<a class="button me-2" href="/setup?lang={{ lang.code() }}"{% if lang == page.lang %} aria-current="true"{% endif %}>{{ lang.own_name() }}</a>{% endfor %}</p>
+  {% if !problems.is_empty() %}
+  <div class="alert alert-danger" role="alert">
+    <ul class="mb-0 ps-3">{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <form method="post" action="/setup">
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    <input type="hidden" name="language" value="{{ page.lang.code() }}">
+    <section class="panel mb-3">
+      <label for="setup_code" class="form-label">{{ page.t("setup.code") }}</label>
+      <input type="text" name="setup_code" id="setup_code" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="setup_code_help" value="{{ form.setup_code }}">
+      <p class="form-text mb-0" id="setup_code_help">{{ page.t("setup.code_help") }}</p>
+    </section>
+    {% for partner in partners %}
+    {% let prefix = partner.prefix %}
+    <fieldset class="panel mb-3">
+      <legend class="h5">{{ partner.title }}</legend>
+      <div class="mb-3">
+        <label for="{{ prefix }}_name" class="form-label">{{ page.t("setup.name") }}</label>
+        <input type="text" name="{{ prefix }}_name" id="{{ prefix }}_name" class="form-control" maxlength="50" autocomplete="off" required value="{{ partner.name }}">
+      </div>
+      <div class="mb-3">
+        <label for="{{ prefix }}_username" class="form-label">{{ page.t("login.username") }}</label>
+        <input type="text" name="{{ prefix }}_username" id="{{ prefix }}_username" class="form-control" maxlength="150" autocomplete="off" autocapitalize="none" spellcheck="false" required value="{{ partner.username }}">
+      </div>
+      <div class="mb-3">
+        <label for="{{ prefix }}_password" class="form-label">{{ page.t("login.password") }}</label>
+        <input type="password" name="{{ prefix }}_password" id="{{ prefix }}_password" class="form-control" minlength="12" autocomplete="new-password" required aria-describedby="{{ prefix }}_password_help">
+        <p class="form-text mb-0" id="{{ prefix }}_password_help">{{ page.t("setup.password_help") }}</p>
+      </div>
+      <div class="mb-3">
+        <label for="{{ prefix }}_password_again" class="form-label">{{ page.t("setup.password_again") }}</label>
+        <input type="password" name="{{ prefix }}_password_again" id="{{ prefix }}_password_again" class="form-control" minlength="12" autocomplete="new-password" required>
+      </div>
+      {% if partner.always_admin %}
+      <p class="small text-body-secondary mb-0">{{ page.t("setup.is_admin") }}</p>
+      {% else %}
+      <div class="form-check">
+        <input type="checkbox" name="{{ prefix }}_is_admin" id="{{ prefix }}_is_admin" class="form-check-input"{% if partner.is_admin %} checked{% endif %}>
+        <label for="{{ prefix }}_is_admin" class="form-check-label">{{ page.t("setup.also_admin") }}</label>
+      </div>
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+    <section class="panel mb-3">
+      <h2 class="h5">{{ page.t("admin.modules") }}</h2>
+      <p class="small text-body-secondary">{{ page.t("admin.modules_help") }}</p>
+      {% include "_module_switches.html" %}
+    </section>
+    <button type="submit" class="button button-primary w-100">{{ page.t("setup.submit") }}</button>
+  </form>
+</div>
+{% endblock %}

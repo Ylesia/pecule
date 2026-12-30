@@ -1,0 +1,167 @@
+{
+  "function": "rental::add_years",
+  "reference": "locatif.calculs.ajouter_annees",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "date": "2016-03-05",
+        "count": 0
+      },
+      "expected": "2016-03-05"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "date": "2016-03-05",
+        "count": 1
+      },
+      "expected": "2017-03-05"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "date": "2016-03-05",
+        "count": 4
+      },
+      "expected": "2020-03-05"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "date": "2016-03-05",
+        "count": 30
+      },
+      "expected": "2046-03-05"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "date": "2028-02-29",
+        "count": 0
+      },
+      "expected": "2028-02-29"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "date": "2028-02-29",
+        "count": 1
+      },
+      "expected": "2029-02-28"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "date": "2028-02-29",
+        "count": 4
+      },
+      "expected": "2032-02-29"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "date": "2028-02-29",
+        "count": 30
+      },
+      "expected": "2058-02-28"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "date": "2030-01-01",
+        "count": 0
+      },
+      "expected": "2030-01-01"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "date": "2030-01-01",
+        "count": 1
+      },
+      "expected": "2031-01-01"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "date": "2030-01-01",
+        "count": 4
+      },
+      "expected": "2034-01-01"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "date": "2030-01-01",
+        "count": 30
+      },
+      "expected": "2060-01-01"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "date": "2030-12-31",
+        "count": 0
+      },
+      "expected": "2030-12-31"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "date": "2030-12-31",
+        "count": 1
+      },
+      "expected": "2031-12-31"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "date": "2030-12-31",
+        "count": 4
+      },
+      "expected": "2034-12-31"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "date": "2030-12-31",
+        "count": 30
+      },
+      "expected": "2060-12-31"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "date": "1999-07-14",
+        "count": 0
+      },
+      "expected": "1999-07-14"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "date": "1999-07-14",
+        "count": 1
+      },
+      "expected": "2000-07-14"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "date": "1999-07-14",
+        "count": 4
+      },
+      "expected": "2003-07-14"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "date": "1999-07-14",
+        "count": 30
+      },
+      "expected": "2029-07-14"
+    }
+  ]
+}

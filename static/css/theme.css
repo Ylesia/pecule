@@ -1,0 +1,96 @@
+/* Colours, fonts and shapes. The only file where a colour is written. */
+
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* Dark theme, the default. */
+:root,
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0c09;
+  --card: #1b1f1a;
+  --recess: #262c24;
+  --line: #30382d;
+  --ink: #f1f4ec;
+  --muted: #a5af9c;
+  --brand: #3c6d58;
+  --on-brand: #ffffff;
+  --accent: #8cb31d;
+  --selected: #2d3f0e;
+  --on-selected: #d5ec94;
+  --link: #a9cf3c;
+  --up: #a3cc35;
+  --down: #f28b7c;
+  --info: #82b1ff;
+  --edit: #e5ae4d;
+  --curve-line: #8cb31d;
+  --curve-fill: rgb(140 179 29 / 9%);
+  --curve-grid: #262c24;
+  --cat-1: #85aa1b;
+  --cat-2: #3f87d9;
+  --cat-3: #c9861a;
+  --cat-4: #9a78dd;
+  --cat-5: #2f9c86;
+}
+
+/* Light theme. */
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --background: #f4f6f0;
+  --card: #ffffff;
+  --recess: #e9ede2;
+  --line: #dce2d3;
+  --ink: #1b1f1a;
+  --muted: #59624f;
+  --brand: #3c6d58;
+  --on-brand: #ffffff;
+  --accent: #6f9313;
+  --selected: #dcebb4;
+  --on-selected: #2d3f0e;
+  --link: #4c6a08;
+  --up: #4c6a08;
+  --down: #b23a2a;
+  --info: #1f5fbf;
+  --edit: #8f5a00;
+  --curve-line: #6f9313;
+  --curve-fill: rgb(140 179 29 / 9%);
+  --curve-grid: #e3e8da;
+  --cat-1: #6f9313;
+  --cat-2: #2f6fd6;
+  --cat-3: #c9581f;
+  --cat-4: #7d55c7;
+  --cat-5: #00897b;
+}
+
+/* Shapes and spacing, the same in both themes. */
+:root {
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --radius-card: 18px;
+  --radius-field: 12px;
+  --radius-button: 22px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --target: 44px;
+}
+
+/* Bootstrap uses the colours above. */
+:root,
+[data-bs-theme="dark"],
+[data-bs-theme="light"] {
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--font);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--link);
+  --bs-link-hover-color: var(--link);
+}
+
+body { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pixel { image-rendering: pixelated; flex: none; }

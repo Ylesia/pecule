@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE subscriptions SET name = $2, day_of_month = $3, decision_deadline = $4, reminder_days = $5, note = $6 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int2",
+        "Date",
+        "Int2",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5e6f25a5f6d5498e2da9814a945d06abcf10cf2cf0cb1759900f1bb4810dc054"
+}

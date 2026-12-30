@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE budget_entries SET month = $2, category_id = $3, amount = $4, member_id = $5, note = $6, updated_at = now(), status = 'actual', created_by = CASE WHEN status = 'expected' THEN $7 ELSE created_by END WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Date",
+        "Int8",
+        "Numeric",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c6bb8b61a013628dcf2b28e380af7af6e3736a1d2715f4b9b47dc61fc0f521fa"
+}

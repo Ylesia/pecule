@@ -1,0 +1,26 @@
+{# Parts shared by the administration pages. #}
+
+{% macro back(page) %}
+<a class="back-link" href="/admin">{{ page.icon("back") }} {{ page.t("admin.title") }}</a>
+{% endmacro %}
+
+{% macro action(page, action) %}
+{% match action %}
+{% when RowAction::Open { address, text } %}<a class="button" href="{{ address }}">{{ text }}</a>
+{% when RowAction::Post { address, text } %}
+<form method="post" action="{{ address }}" class="m-0">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <button type="submit" class="button">{{ text }}</button>
+</form>
+{% endmatch %}
+{% endmacro %}
+
+{% macro cell(page, cell) %}
+{% match cell %}
+{% when Cell::Text(text) %}{{ text }}
+{% when Cell::Number(text) %}{{ text }}
+{% when Cell::Flag(is_on) %}{% if *is_on %}{{ page.t("admin.choice.yes") }}{% else %}<span class="muted-text">{{ page.t("admin.choice.no") }}</span>{% endif %}
+{% when Cell::Color(color) %}<svg class="color-dot" viewBox="0 0 10 10" role="img" aria-label="{{ color }}"><circle cx="5" cy="5" r="5" fill="{{ color }}"/></svg>
+{% when Cell::Drawing(drawing) %}{{ drawing }}
+{% endmatch %}
+{% endmacro %}

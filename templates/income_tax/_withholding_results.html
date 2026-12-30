@@ -1,0 +1,3 @@
+{% import "income_tax/_macros.html" as tax %}
+{% call tax::rates(page, rates, true) %}{% endcall %}
+{% include "income_tax/_withholding_body.html" %}

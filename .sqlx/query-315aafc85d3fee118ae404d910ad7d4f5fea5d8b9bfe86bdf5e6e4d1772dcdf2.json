@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE agent_proposals SET status = 'approved', processed_by = $2, processed_at = now(),\n             result_key = $3 WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "315aafc85d3fee118ae404d910ad7d4f5fea5d8b9bfe86bdf5e6e4d1772dcdf2"
+}

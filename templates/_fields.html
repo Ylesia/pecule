@@ -1,0 +1,16 @@
+{# Parts of a form, for every module. #}
+
+{# A field: label above, control, help, mistake. The control is the content of the call. #}
+{% macro field(name, label, help, error) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <div class="field-input">{{ caller() }}</div>
+  {% if !help.is_empty() %}<div class="muted-text" id="{{ name }}_help">{{ help }}</div>{% endif %}
+  {% call problem(name, error) %}{% endcall %}
+</div>
+{% endmacro %}
+
+{% macro problem(name, error) %}
+{% if !error.is_empty() %}<div class="error-text" id="{{ name }}_error">{{ error }}</div>{% endif %}
+{% endmacro %}
+

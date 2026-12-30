@@ -1,0 +1,43 @@
+{# Active accounts. The name opens the account, the arrow unfolds its holdings. #}
+<section id="account-list">
+  <h2 class="section-title">{{ page.t("wealth.account.many") }}</h2>
+  {% if !board.wealth.members.is_empty() %}
+  <ul class="rows">
+    {% for valued in board.wealth.accounts() %}{% let account = &valued.account %}
+    <li>
+      <div class="list-row">
+        {{ page.item_icon(account.icon, account.name, 42) }}
+        <div class="row-name">
+          <a class="row-link" href="/wealth/accounts/{{ account.id }}" title="{{ account.name }}">{{ account.name }}</a>
+          <div class="muted-text">{{ page.member(account.owner_name) }} · {{ page.account_kind(account) }}{% if !account.institution.is_empty() %} · {{ account.institution }}{% endif %}{% if let Some(manual) = valued.manual() %} · {% if let Some((date, _)) = manual.latest %}{{ page.with("wealth.balance.of", "date", page.date(date)) }}{% else %}{{ page.t("wealth.balance.none_yet") }}{% endif %}{% endif %}</div>
+        </div>
+        <div class="row-value">
+          <div class="amount">{% call wealth::total(page, valued.valuation) %}{% endcall %}</div>
+          {% if let Some(change) = valued.change %}{% call wealth::row_change(page, change, Some(change.amount)) %}{% endcall %}{% endif %}
+        </div>
+        <div class="small-text row-alerts">
+          {% if let Some(manual) = valued.manual() %}
+          {% if manual.is_outdated %}<div class="edit-text">{{ page.t("wealth.balance.to_update") }}</div>{% endif %}
+          {% if manual.performance.is_value_outdated && manual.latest.is_some() %}<div class="edit-text">{{ page.t("wealth.balance.value_to_update") }}</div>{% endif %}
+          {% endif %}
+          {% call wealth::missing(page, valued.valuation) %}{% endcall %}
+        </div>
+      </div>
+      {% if !valued.holdings().is_empty() %}
+      <details class="foldable" id="holdings-{{ account.id }}" data-keep-open>
+        <summary aria-label="{{ page.with("wealth.holding.of_account", "account", account.name) }}" title="{{ page.t("wealth.holding.many") }}">{{ page.icon("down") }}</summary>
+        <ul class="rows holding-rows">
+          {% for held in valued.holdings().iter() %}{% include "wealth/_holding_row.html" %}{% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else if let Some(member) = board.member %}
+  <p class="muted-text">{{ page.with("wealth.account.none_for", "member", page.member(member.name)) }}</p>
+  {% else %}
+  <p class="muted-text">{{ page.t("wealth.account.none") }}{% if page.is_admin() %} {{ page.t("wealth.account.create_one") }}{% endif %}</p>
+  {% if page.is_admin() %}<a class="button" href="/admin/accounts/new">{{ page.icon("plus") }} {{ page.t("wealth.account.add") }}</a>{% endif %}
+  {% endif %}
+</section>

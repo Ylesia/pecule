@@ -1,0 +1,4330 @@
+{
+  "function": "loan::debt_ratio",
+  "reference": "credit.calculs.endettement",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0016",
+          "principal": "94214",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "57.54"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4274.4",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4274.4",
+        "costs": "3581.06",
+        "ratio": "0.8377924387048474639715515628",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "638.78",
+        "principal_max": "20873",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.02582",
+          "principal": "43470",
+          "months": null,
+          "monthly_payment": "912.87",
+          "insurance": {
+            "mode": "amount",
+            "value": "48.79"
+          },
+          "is_insurance_required": false,
+          "fees": "640",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6150.21",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "6150.21",
+        "costs": "1106.66",
+        "ratio": "0.1799385712032597260906538151",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0375",
+          "principal": "1400",
+          "months": 420,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0048"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3845.01",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "3845.01",
+        "costs": "6.55",
+        "ratio": "0.001703506622869641431361686966",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1384.20",
+        "principal_max": "295829",
+        "months_max": 310,
+        "is_too_long": true,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.17946",
+          "principal": "120",
+          "months": 120,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.001"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2615.67",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2615.67",
+        "costs": "147.17",
+        "ratio": "0.05626474287658611369171187497",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "796.64",
+        "principal_max": "44093",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0347",
+          "principal": null,
+          "months": 300,
+          "monthly_payment": "1561.98",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0025"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "2702.76",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.05777",
+          "principal": "3822",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.002"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "8526.46",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "9136.46",
+        "costs": "27.53",
+        "ratio": "0.003013202049809225892741827798",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "1038",
+          "months": 12,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5609.78",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.075",
+          "principal": "4777",
+          "months": 13,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "2410",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4534.88",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4534.88",
+        "costs": "528.74",
+        "ratio": "0.1165940443848569311646614684",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1487.56",
+        "principal_max": "18518",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0491",
+          "principal": "280335",
+          "months": null,
+          "monthly_payment": "24669.48",
+          "insurance": {
+            "mode": "amount",
+            "value": "9.19"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6841.55",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0",
+          "principal": null,
+          "months": 24,
+          "monthly_payment": "1632.35",
+          "insurance": {
+            "mode": "amount",
+            "value": "49.51"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6086.39",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "6086.39",
+        "costs": "1632.34",
+        "ratio": "0.2681951041586227632471793625",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.01616",
+          "principal": null,
+          "months": 60,
+          "monthly_payment": "1527.23",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0065"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": true
+        },
+        "asked": {
+          "income": "149.37",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0172",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "2319.11",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2546.63",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.02",
+          "principal": "3831",
+          "months": null,
+          "monthly_payment": "268.17",
+          "insurance": {
+            "mode": "amount",
+            "value": "51.92"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "7427.58",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7427.58",
+        "costs": "320.09",
+        "ratio": "0.04309478995850600060854275551",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "1241",
+          "months": 13,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0011"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4867.96",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "124527",
+          "months": 12,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "750",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "644.03",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "644.03",
+        "costs": "10377.25",
+        "ratio": "16.11299163082465102557334286",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "231.85",
+        "principal_max": "2782",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0",
+          "principal": "4429",
+          "months": null,
+          "monthly_payment": "70.86",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": true
+        },
+        "asked": {
+          "income": "4573.28",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4573.28",
+        "costs": "970.86",
+        "ratio": "0.2122896476926844627925690096",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "746.38",
+        "principal_max": "47021",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.09656",
+          "principal": "5151",
+          "months": 48,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0019"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "7810.27",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "8237.27",
+        "costs": "130.61",
+        "ratio": "0.01585598141131709899032082231",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.13706",
+          "principal": "2400",
+          "months": 120,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "17.63"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4041.3",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "4041.3",
+        "costs": "54.47",
+        "ratio": "0.01347833617895231732363348427",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.18921",
+          "principal": "811",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0007"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3390.29",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "3390.29",
+        "costs": "1023.33",
+        "ratio": "0.3018414353934324202354370865",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "320.50",
+        "principal_max": "2107",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0344",
+          "principal": "2758",
+          "months": null,
+          "monthly_payment": "262.01",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0007"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6824.12",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "6824.12",
+        "costs": "1162.17",
+        "ratio": "0.1703032771991113872557926883",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.19214",
+          "principal": "193404",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0021"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7939.77",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "3412",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "8.37"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5889.07",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "5889.07",
+        "costs": "22.59",
+        "ratio": "0.003835919763222376368424895612",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2120.07",
+        "principal_max": "506808",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.06016",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "1670.04",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "2576.23",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2576.23",
+        "costs": "1670.04",
+        "ratio": "0.6482495739898999701113642804",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "927.44",
+        "principal_max": "129286",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0",
+          "principal": "815336",
+          "months": null,
+          "monthly_payment": "69303.56",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5918.53",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "5918.53",
+        "costs": "69303.56",
+        "ratio": "11.70959005023206776006880087",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0291",
+          "principal": "9179",
+          "months": 13,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "11.49"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7958.56",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7958.56",
+        "costs": "729.61",
+        "ratio": "0.09167613236565408817675559398",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2865.08",
+        "principal_max": "36474",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0762",
+          "principal": "42373",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "1476.46",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "1476.46",
+        "costs": "1465.40",
+        "ratio": "0.9925091096270809910190591008",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "386.53",
+        "principal_max": "12404",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0016",
+          "principal": "94214",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "57.54"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4782.25",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4782.25",
+        "costs": "3581.06",
+        "ratio": "0.7488232526530398870824402739",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0224",
+          "principal": "202502",
+          "months": null,
+          "monthly_payment": "9517.59",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0027"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1770.98",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "1770.98",
+        "costs": "9563.15",
+        "ratio": "5.399919818405628522061231634",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "637.55",
+        "principal_max": "13663",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.19641",
+          "principal": "2096",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "42.9"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7374",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7374",
+        "costs": "507.25",
+        "ratio": "0.06878898833740168158394358557",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2509.64",
+        "principal_max": "16190",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.06572",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "600.01",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0025"
+          },
+          "is_insurance_required": false,
+          "fees": "640",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "4413.07",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4413.07",
+        "costs": "1500.01",
+        "ratio": "0.3399017010833727994344073400",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0",
+          "principal": null,
+          "months": 6,
+          "monthly_payment": "2462.79",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7363.16",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7363.16",
+        "costs": "2607.67",
+        "ratio": "0.3541509351963015879051928791",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2505.74",
+        "principal_max": "15034",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.01616",
+          "principal": null,
+          "months": 60,
+          "monthly_payment": "1527.23",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0065"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": true
+        },
+        "asked": {
+          "income": "1605.89",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "1605.89",
+        "costs": "1672.22",
+        "ratio": "1.041304198917734091376121652",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0762",
+          "principal": "42373",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "606.66",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "606.66",
+        "costs": "2220.40",
+        "ratio": "3.660040220222200243958724821",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "0",
+        "principal_max": "0",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0474",
+          "principal": "47012",
+          "months": 84,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0026"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6528.52",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "6528.52",
+        "costs": "1568.93",
+        "ratio": "0.2403193985773192086414685105",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1450.27",
+        "principal_max": "101925",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0269",
+          "principal": "800",
+          "months": 1,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0005"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5018.62",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "5628.62",
+        "costs": "946.82",
+        "ratio": "0.1682152996649267493630765623",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1881.30",
+        "principal_max": "1877",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0123",
+          "principal": "2070",
+          "months": null,
+          "monthly_payment": "37.26",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.004"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2027-01-31",
+          "is_running": true
+        },
+        "asked": {
+          "income": "8718.22",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.03391",
+          "principal": "48265",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2382.5",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "2382.5",
+        "costs": "422.22",
+        "ratio": "0.1772172088142707240293809024",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0",
+          "principal": "4429",
+          "months": null,
+          "monthly_payment": "70.86",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": true
+        },
+        "asked": {
+          "income": "8914.72",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "8914.72",
+        "costs": "970.86",
+        "ratio": "0.1089052712816555090905827665",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.00612",
+          "principal": "35295",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0025"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "4669.42",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "4669.42",
+        "costs": "1063.63",
+        "ratio": "0.2277863203567038304543176669",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0254",
+          "principal": null,
+          "months": 300,
+          "monthly_payment": "1699.64",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4541.15",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4541.15",
+        "costs": "2599.64",
+        "ratio": "0.5724629223875009634123514969",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0346",
+          "principal": "118590",
+          "months": null,
+          "monthly_payment": "8894.25",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2089.2",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0178",
+          "principal": null,
+          "months": 180,
+          "monthly_payment": "290.93",
+          "insurance": {
+            "mode": "amount",
+            "value": "53.23"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1182.93",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "1182.93",
+        "costs": "435.92",
+        "ratio": "0.3685087029663631829440457170",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "280.85",
+        "principal_max": "35934",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0705",
+          "principal": "40589",
+          "months": 120,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1796.61",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "1796.61",
+        "costs": "631.19",
+        "ratio": "0.3513227689927140559164203695",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "52",
+          "months": 420,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "5049.25",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0",
+          "principal": null,
+          "months": 6,
+          "monthly_payment": "142.27",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0075"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3104.84",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "818927",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0005"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6367.2",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "6977.2",
+        "costs": "3591.32",
+        "ratio": "0.5147222381471077222954766955",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2366.79",
+        "principal_max": "562405",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0",
+          "principal": null,
+          "months": 300,
+          "monthly_payment": "1932.16",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0052"
+          },
+          "is_insurance_required": false,
+          "fees": "640",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1404.64",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "1404.64",
+        "costs": "1932.15",
+        "ratio": "1.375548183164369518168356305",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0531",
+          "principal": "402",
+          "months": 1,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "6325.26",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "6325.26",
+        "costs": "1303.78",
+        "ratio": "0.2061227522663100014861049190",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.21988",
+          "principal": "30259",
+          "months": null,
+          "monthly_payment": "1573.47",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0062"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1085.92",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0",
+          "principal": "360482",
+          "months": null,
+          "monthly_payment": "29199.04",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7829.87",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7829.87",
+        "costs": "29344.04",
+        "ratio": "3.747704623448409743712219999",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2673.75",
+        "principal_max": "34758",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0467",
+          "principal": null,
+          "months": 180,
+          "monthly_payment": "905.39",
+          "insurance": {
+            "mode": "amount",
+            "value": "3.68"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "7303.19",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7913.19",
+        "costs": "905.38",
+        "ratio": "0.1144140353005551490612508988",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0375",
+          "principal": "2786",
+          "months": 120,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "37.01"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "1908.38",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0111",
+          "principal": "14284",
+          "months": 84,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0053"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1615.01",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.20933",
+          "principal": "562218",
+          "months": 48,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0043"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4244.91",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4244.91",
+        "costs": "17590.68",
+        "ratio": "4.143946514767097535636797953",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0221",
+          "principal": "8099",
+          "months": 2,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": true
+        },
+        "asked": {
+          "income": "2097",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "2097",
+        "costs": "4960.69",
+        "ratio": "2.365612780162136385312350978",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0097",
+          "principal": "14900",
+          "months": 84,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "2410",
+          "first_payment_on": null,
+          "is_running": true
+        },
+        "asked": {
+          "income": "1811.37",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0777",
+          "principal": "53885",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3814",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4241.0",
+        "costs": "7898.52",
+        "ratio": "1.862419240745107286017448715",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1526.76",
+        "principal_max": "10415",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.08644",
+          "principal": "298865",
+          "months": 1,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0056"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3585.31",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0178",
+          "principal": null,
+          "months": 180,
+          "monthly_payment": "290.93",
+          "insurance": {
+            "mode": "amount",
+            "value": "53.23"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "8899.46",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "8899.46",
+        "costs": "290.92",
+        "ratio": "0.03268962386481876428457456969",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.20933",
+          "principal": "562218",
+          "months": 48,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0043"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "878.2",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "878.2",
+        "costs": "18490.68",
+        "ratio": "21.05520382600774311090867684",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "0",
+        "principal_max": "0",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.02",
+          "principal": "3831",
+          "months": null,
+          "monthly_payment": "268.17",
+          "insurance": {
+            "mode": "amount",
+            "value": "51.92"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "8929.48",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "9356.48",
+        "costs": "1220.09",
+        "ratio": "0.1304005352440233934129074182",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0451",
+          "principal": null,
+          "months": 24,
+          "monthly_payment": "684.14",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0014"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "1493.05",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2103.05",
+        "costs": "684.11",
+        "ratio": "0.3252942155440907253750505219",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "55025",
+          "months": 120,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "18.72"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2731.67",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2731.67",
+        "costs": "477.26",
+        "ratio": "0.1747136367130729553716224873",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "983.40",
+        "principal_max": "115761",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0268",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "2199.36",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0062"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3771.4",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.024",
+          "principal": "532074",
+          "months": null,
+          "monthly_payment": "19154.66",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0039"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "8011.26",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "8011.26",
+        "costs": "20227.58",
+        "ratio": "2.524893712100218941839361099",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0",
+          "principal": "58693",
+          "months": null,
+          "monthly_payment": "6691.00",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0059"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2631.03",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2631.03",
+        "costs": "6719.86",
+        "ratio": "2.554079581000596724476725845",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "947.17",
+        "principal_max": "8486",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "1547",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "39.54"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": true
+        },
+        "asked": {
+          "income": "7620.29",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7620.29",
+        "costs": "82.51",
+        "ratio": "0.01082767191274872741063660307",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2743.30",
+        "principal_max": "97335",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "2264.05",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0035"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "659.89",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "659.89",
+        "costs": "2264.05",
+        "ratio": "3.430950612980951370682992620",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0438",
+          "principal": "94595",
+          "months": 84,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "90",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5060.1",
+          "other_loans": "900",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "5060.1",
+        "costs": "2209.61",
+        "ratio": "0.4366731882769115234876781091",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0681",
+          "principal": "802117",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0075"
+          },
+          "is_insurance_required": false,
+          "fees": "750",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "4109.57",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "4109.57",
+        "costs": "117705.33",
+        "ratio": "28.64176300683526500339451573",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0339",
+          "principal": "57153",
+          "months": null,
+          "monthly_payment": "6458.29",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2797.66",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "3224.66",
+        "costs": "6458.29",
+        "ratio": "2.002781688612132751980053711",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.0705",
+          "principal": "1870",
+          "months": null,
+          "monthly_payment": "35.53",
+          "insurance": {
+            "mode": "amount",
+            "value": "24.27"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "6113.84",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.06016",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "1670.04",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "7101.61",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7101.61",
+        "costs": "1670.04",
+        "ratio": "0.2351635755835648536036194609",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2556.58",
+        "principal_max": "356390",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0268",
+          "principal": null,
+          "months": 240,
+          "monthly_payment": "2199.36",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0062"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2234.9",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0102",
+          "principal": "811",
+          "months": 36,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0069"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6539.29",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "6539.29",
+        "costs": "168.35",
+        "ratio": "0.02574438509379458626242298476",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.016",
+          "principal": "292276",
+          "months": 48,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "90",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "831.22",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "831.22",
+        "costs": "6290.07",
+        "ratio": "7.567274608406919948990640264",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0752",
+          "principal": null,
+          "months": 6,
+          "monthly_payment": "713.4",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0021"
+          },
+          "is_insurance_required": false,
+          "fees": "640",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "386.51",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "386.51",
+        "costs": "858.27",
+        "ratio": "2.220563504178417117280277354",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "0",
+        "principal_max": "0",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0254",
+          "principal": null,
+          "months": 300,
+          "monthly_payment": "1699.64",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "1426.64",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.075",
+          "principal": "4777",
+          "months": 13,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "2410",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "3297.97",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "3907.97",
+        "costs": "383.74",
+        "ratio": "0.09819420312847846836081136754",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1406.87",
+        "principal_max": "17513",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0467",
+          "principal": null,
+          "months": 180,
+          "monthly_payment": "905.39",
+          "insurance": {
+            "mode": "amount",
+            "value": "3.68"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "8989.71",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0566",
+          "principal": "761985",
+          "months": 300,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0009"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "5092.39",
+          "other_loans": "145",
+          "rents": "610",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.06023",
+          "principal": "1499",
+          "months": 300,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "48.83"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2026-12-05",
+          "is_running": false
+        },
+        "asked": {
+          "income": "2585.38",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "2585.38",
+        "costs": "58.51",
+        "ratio": "0.02263110258453302802682777773",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.0229",
+          "principal": null,
+          "months": 24,
+          "monthly_payment": "2053.11",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": true
+        },
+        "asked": {
+          "income": "3406.56",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "3406.56",
+        "costs": "2198.09",
+        "ratio": "0.6452521018270630782959936123",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "1081.36",
+        "principal_max": "25343",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "request": {
+          "solve_for": "duration",
+          "rate": "0.03987",
+          "principal": "1629",
+          "months": null,
+          "monthly_payment": "131.95",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0015"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "8740.75",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2029,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": 280,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": "0.02",
+          "consumer_early_fee_threshold": "7000",
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2029,
+          "missing": [
+            "loan_debt_ratio_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.05777",
+          "principal": "3822",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.002"
+          },
+          "is_insurance_required": true,
+          "fees": "750",
+          "first_payment_on": "2027-01-31",
+          "is_running": false
+        },
+        "asked": {
+          "income": "6712.27",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "error": "missing_parameters",
+        "value": {
+          "year": 2030,
+          "missing": [
+            "loan_debt_ratio_max",
+            "mortgage_duration_max"
+          ]
+        }
+      }
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.068",
+          "principal": null,
+          "months": 24,
+          "monthly_payment": "1469.32",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0071"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": "2025-02-28",
+          "is_running": true
+        },
+        "asked": {
+          "income": "6823.99",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": false
+        },
+        "parameters": {
+          "year": 2030,
+          "debt_ratio_max": null,
+          "mortgage_duration_max": null,
+          "mortgage_early_fee_months": null,
+          "mortgage_early_fee_rate": null,
+          "consumer_early_fee_threshold": null,
+          "consumer_early_fee_rate": null,
+          "consumer_early_fee_rate_short": null
+        }
+      },
+      "expected": {
+        "counted_income": "6823.99",
+        "costs": "1469.31",
+        "ratio": "0.2153153800049531139406710737",
+        "ratio_max": null,
+        "monthly_payment_max": null,
+        "principal_max": null,
+        "months_max": null,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "request": {
+          "solve_for": "principal",
+          "rate": "0.20115",
+          "principal": null,
+          "months": 6,
+          "monthly_payment": "1343.58",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0033"
+          },
+          "is_insurance_required": true,
+          "fees": "640",
+          "first_payment_on": "2025-02-28",
+          "is_running": false
+        },
+        "asked": {
+          "income": "8337.18",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "1",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "8337.18",
+        "costs": "1343.57",
+        "ratio": "0.1611540113083800517681038433",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "3001.38",
+        "principal_max": "16970",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0",
+          "principal": "3449",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "90",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "8012.88",
+          "other_loans": "0",
+          "rents": "610",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "8012.88",
+        "costs": "492.71",
+        "ratio": "0.06148975150008486336997434131",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2884.64",
+        "principal_max": "20192",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": false
+      }
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0681",
+          "principal": "802117",
+          "months": 7,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0075"
+          },
+          "is_insurance_required": false,
+          "fees": "750",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7538.6",
+          "other_loans": "145",
+          "rents": "0",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "7538.6",
+        "costs": "117850.33",
+        "ratio": "15.63291990555275515347677288",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2568.90",
+        "principal_max": "17506",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.0566",
+          "principal": "761985",
+          "months": 300,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0009"
+          },
+          "is_insurance_required": false,
+          "fees": "0",
+          "first_payment_on": "2024-02-29",
+          "is_running": false
+        },
+        "asked": {
+          "income": "7631.93",
+          "other_loans": "900",
+          "rents": "610",
+          "rent_share_counted": "0.7",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "counted_income": "8058.93",
+        "costs": "5709.49",
+        "ratio": "0.7084675012687788577391787744",
+        "ratio_max": "0.36",
+        "monthly_payment_max": "2001.21",
+        "principal_max": "317058",
+        "months_max": 310,
+        "is_too_long": false,
+        "is_above_benchmark": true
+      }
+    },
+    {
+      "name": "case_090",
+      "input": {
+        "request": {
+          "solve_for": "monthly_payment",
+          "rate": "0.037",
+          "principal": "150000",
+          "months": 240,
+          "monthly_payment": null,
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "is_insurance_required": true,
+          "fees": "0",
+          "first_payment_on": null,
+          "is_running": false
+        },
+        "asked": {
+          "income": "0",
+          "other_loans": "0",
+          "rents": "0",
+          "rent_share_counted": "0",
+          "is_mortgage": true
+        },
+        "parameters": {
+          "year": 2031,
+          "debt_ratio_max": "0.36",
+          "mortgage_duration_max": 310,
+          "mortgage_early_fee_months": 5,
+          "mortgage_early_fee_rate": "0.027",
+          "consumer_early_fee_threshold": "8700",
+          "consumer_early_fee_rate": "0.012",
+          "consumer_early_fee_rate_short": "0.004"
+        }
+      },
+      "expected": {
+        "error": "no_income"
+      }
+    }
+  ]
+}

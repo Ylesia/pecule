@@ -1,0 +1,6335 @@
+{
+  "function": "loan::repayment_schedule",
+  "reference": "credit.calculs.echeancier",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "terms": {
+          "principal": "9752",
+          "rate": "0.0358",
+          "months": 1,
+          "monthly_payment": "3912.436",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "29.09",
+          "principal": "9752",
+          "insurance": "0",
+          "remaining_capital": "0"
+        }
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "terms": {
+          "principal": "160864",
+          "rate": "0.0366",
+          "months": 1,
+          "monthly_payment": "161354.64",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "321728"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": null,
+          "interest": "490.64",
+          "principal": "160864",
+          "insurance": "91.16",
+          "remaining_capital": "0"
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "terms": {
+          "principal": "44023",
+          "rate": "0.0131",
+          "months": 1,
+          "monthly_payment": "88142.12",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "48.06",
+          "principal": "44023",
+          "insurance": "15.04",
+          "remaining_capital": "0"
+        }
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "terms": {
+          "principal": "4413",
+          "rate": "0.0568",
+          "months": 2,
+          "monthly_payment": "888.872",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 5,
+          "initial_capital": "8826"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "20.89",
+          "principal": "867.982",
+          "insurance": "0",
+          "remaining_capital": "3545.018"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "16.78",
+          "principal": "3545.018",
+          "insurance": "0",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "terms": {
+          "principal": "532236",
+          "rate": "0.0398",
+          "months": 2,
+          "monthly_payment": "267442.67",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 5,
+          "initial_capital": "1064472"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2027-05-05",
+          "interest": "1765.25",
+          "principal": "265677.42",
+          "insurance": "301.60",
+          "remaining_capital": "266558.58"
+        },
+        {
+          "number": 7,
+          "date": "2027-06-05",
+          "interest": "884.09",
+          "principal": "266558.58",
+          "insurance": "301.60",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "terms": {
+          "principal": "16801",
+          "rate": "0.0995",
+          "months": 2,
+          "monthly_payment": "3402.052",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "33602"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "139.31",
+          "principal": "3262.742",
+          "insurance": "5.74",
+          "remaining_capital": "13538.258"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "112.25",
+          "principal": "13538.258",
+          "insurance": "4.63",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "terms": {
+          "principal": "53585",
+          "rate": "0.0298",
+          "months": 3,
+          "monthly_payment": "17950.45",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 5,
+          "initial_capital": "107170"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "133.07",
+          "principal": "17817.38",
+          "insurance": "0",
+          "remaining_capital": "35767.62"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "88.82",
+          "principal": "17861.63",
+          "insurance": "0",
+          "remaining_capital": "17905.99"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "44.47",
+          "principal": "17905.99",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "terms": {
+          "principal": "4099",
+          "rate": "0.11281",
+          "months": 3,
+          "monthly_payment": "1392.10",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 27,
+          "initial_capital": "8198"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": null,
+          "interest": "38.53",
+          "principal": "1353.57",
+          "insurance": "2.32",
+          "remaining_capital": "2745.43"
+        },
+        {
+          "number": 29,
+          "date": null,
+          "interest": "25.81",
+          "principal": "1366.29",
+          "insurance": "2.32",
+          "remaining_capital": "1379.14"
+        },
+        {
+          "number": 30,
+          "date": null,
+          "interest": "12.97",
+          "principal": "1379.14",
+          "insurance": "2.32",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "terms": {
+          "principal": "55713",
+          "rate": "0.0662",
+          "months": 3,
+          "monthly_payment": "18776.28",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "111426"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2026-05-29",
+          "interest": "307.35",
+          "principal": "18468.93",
+          "insurance": "19.04",
+          "remaining_capital": "37244.07"
+        },
+        {
+          "number": 29,
+          "date": "2026-06-29",
+          "interest": "205.46",
+          "principal": "18570.82",
+          "insurance": "12.73",
+          "remaining_capital": "18673.25"
+        },
+        {
+          "number": 30,
+          "date": "2026-07-29",
+          "interest": "103.01",
+          "principal": "18673.25",
+          "insurance": "6.38",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "terms": {
+          "principal": "20800",
+          "rate": "0",
+          "months": 5,
+          "monthly_payment": "4160.00",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "41600"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2026-05-29",
+          "interest": "0.00",
+          "principal": "4160.00",
+          "insurance": "0",
+          "remaining_capital": "16640.00"
+        },
+        {
+          "number": 29,
+          "date": "2026-06-29",
+          "interest": "0.00",
+          "principal": "4160.00",
+          "insurance": "0",
+          "remaining_capital": "12480.00"
+        },
+        {
+          "number": 30,
+          "date": "2026-07-29",
+          "interest": "0.00",
+          "principal": "4160.00",
+          "insurance": "0",
+          "remaining_capital": "8320.00"
+        },
+        {
+          "number": 31,
+          "date": "2026-08-29",
+          "interest": "0.00",
+          "principal": "4160.00",
+          "insurance": "0",
+          "remaining_capital": "4160.00"
+        },
+        {
+          "number": 32,
+          "date": "2026-09-29",
+          "interest": "0.00",
+          "principal": "4160.00",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "terms": {
+          "principal": "60",
+          "rate": "0.2054",
+          "months": 5,
+          "monthly_payment": "5.048",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "1.03",
+          "principal": "4.018",
+          "insurance": "0.02",
+          "remaining_capital": "55.982"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "0.96",
+          "principal": "4.088",
+          "insurance": "0.02",
+          "remaining_capital": "51.894"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "0.89",
+          "principal": "4.158",
+          "insurance": "0.02",
+          "remaining_capital": "47.736"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "0.82",
+          "principal": "4.228",
+          "insurance": "0.02",
+          "remaining_capital": "43.508"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "0.74",
+          "principal": "43.508",
+          "insurance": "0.02",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "terms": {
+          "principal": "4430",
+          "rate": "0.09635",
+          "months": 5,
+          "monthly_payment": "907.46",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "35.57",
+          "principal": "871.89",
+          "insurance": "1.51",
+          "remaining_capital": "3558.11"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "28.57",
+          "principal": "878.89",
+          "insurance": "1.22",
+          "remaining_capital": "2679.22"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "21.51",
+          "principal": "885.95",
+          "insurance": "0.92",
+          "remaining_capital": "1793.27"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "14.40",
+          "principal": "893.06",
+          "insurance": "0.61",
+          "remaining_capital": "900.21"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "7.23",
+          "principal": "900.21",
+          "insurance": "0.31",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "terms": {
+          "principal": "2485",
+          "rate": "0.0216",
+          "months": 9,
+          "monthly_payment": "111.440",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 5,
+          "initial_capital": "4970"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2024-07-29",
+          "interest": "4.47",
+          "principal": "106.970",
+          "insurance": "0",
+          "remaining_capital": "2378.030"
+        },
+        {
+          "number": 7,
+          "date": "2024-08-29",
+          "interest": "4.28",
+          "principal": "107.160",
+          "insurance": "0",
+          "remaining_capital": "2270.870"
+        },
+        {
+          "number": 8,
+          "date": "2024-09-29",
+          "interest": "4.09",
+          "principal": "107.350",
+          "insurance": "0",
+          "remaining_capital": "2163.520"
+        },
+        {
+          "number": 9,
+          "date": "2024-10-29",
+          "interest": "3.89",
+          "principal": "107.550",
+          "insurance": "0",
+          "remaining_capital": "2055.970"
+        },
+        {
+          "number": 10,
+          "date": "2024-11-29",
+          "interest": "3.70",
+          "principal": "107.740",
+          "insurance": "0",
+          "remaining_capital": "1948.230"
+        },
+        {
+          "number": 11,
+          "date": "2024-12-29",
+          "interest": "3.51",
+          "principal": "107.930",
+          "insurance": "0",
+          "remaining_capital": "1840.300"
+        },
+        {
+          "number": 12,
+          "date": "2025-01-29",
+          "interest": "3.31",
+          "principal": "108.130",
+          "insurance": "0",
+          "remaining_capital": "1732.170"
+        },
+        {
+          "number": 13,
+          "date": "2025-02-28",
+          "interest": "3.12",
+          "principal": "108.320",
+          "insurance": "0",
+          "remaining_capital": "1623.850"
+        },
+        {
+          "number": 14,
+          "date": "2025-03-29",
+          "interest": "2.92",
+          "principal": "1623.850",
+          "insurance": "0",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "terms": {
+          "principal": "3042",
+          "rate": "0.0426",
+          "months": 9,
+          "monthly_payment": "137.612",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "10.80",
+          "principal": "126.812",
+          "insurance": "0.86",
+          "remaining_capital": "2915.188"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "10.35",
+          "principal": "127.262",
+          "insurance": "0.86",
+          "remaining_capital": "2787.926"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "9.90",
+          "principal": "127.712",
+          "insurance": "0.86",
+          "remaining_capital": "2660.214"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "9.44",
+          "principal": "128.172",
+          "insurance": "0.86",
+          "remaining_capital": "2532.042"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "8.99",
+          "principal": "128.622",
+          "insurance": "0.86",
+          "remaining_capital": "2403.420"
+        },
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "8.53",
+          "principal": "129.082",
+          "insurance": "0.86",
+          "remaining_capital": "2274.338"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "8.07",
+          "principal": "129.542",
+          "insurance": "0.86",
+          "remaining_capital": "2144.796"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "7.61",
+          "principal": "130.002",
+          "insurance": "0.86",
+          "remaining_capital": "2014.794"
+        },
+        {
+          "number": 9,
+          "date": "2027-09-30",
+          "interest": "7.15",
+          "principal": "2014.794",
+          "insurance": "0.86",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "terms": {
+          "principal": "2284",
+          "rate": "0.0476",
+          "months": 9,
+          "monthly_payment": "258.84",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "4568"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "9.06",
+          "principal": "249.78",
+          "insurance": "0.78",
+          "remaining_capital": "2034.22"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "8.07",
+          "principal": "250.77",
+          "insurance": "0.70",
+          "remaining_capital": "1783.45"
+        },
+        {
+          "number": 30,
+          "date": "2029-06-30",
+          "interest": "7.07",
+          "principal": "251.77",
+          "insurance": "0.61",
+          "remaining_capital": "1531.68"
+        },
+        {
+          "number": 31,
+          "date": "2029-07-31",
+          "interest": "6.08",
+          "principal": "252.76",
+          "insurance": "0.52",
+          "remaining_capital": "1278.92"
+        },
+        {
+          "number": 32,
+          "date": "2029-08-31",
+          "interest": "5.07",
+          "principal": "253.77",
+          "insurance": "0.44",
+          "remaining_capital": "1025.15"
+        },
+        {
+          "number": 33,
+          "date": "2029-09-30",
+          "interest": "4.07",
+          "principal": "254.77",
+          "insurance": "0.35",
+          "remaining_capital": "770.38"
+        },
+        {
+          "number": 34,
+          "date": "2029-10-31",
+          "interest": "3.06",
+          "principal": "255.78",
+          "insurance": "0.26",
+          "remaining_capital": "514.60"
+        },
+        {
+          "number": 35,
+          "date": "2029-11-30",
+          "interest": "2.04",
+          "principal": "256.80",
+          "insurance": "0.18",
+          "remaining_capital": "257.80"
+        },
+        {
+          "number": 36,
+          "date": "2029-12-31",
+          "interest": "1.02",
+          "principal": "257.80",
+          "insurance": "0.09",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "terms": {
+          "principal": "839064",
+          "rate": "0.14422",
+          "months": 12,
+          "monthly_payment": "151007.68",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2025-02-28",
+          "interest": "10084.15",
+          "principal": "140923.53",
+          "insurance": "0",
+          "remaining_capital": "698140.47"
+        },
+        {
+          "number": 2,
+          "date": "2025-03-28",
+          "interest": "8390.48",
+          "principal": "142617.20",
+          "insurance": "0",
+          "remaining_capital": "555523.27"
+        },
+        {
+          "number": 3,
+          "date": "2025-04-28",
+          "interest": "6676.46",
+          "principal": "144331.22",
+          "insurance": "0",
+          "remaining_capital": "411192.05"
+        },
+        {
+          "number": 4,
+          "date": "2025-05-28",
+          "interest": "4941.84",
+          "principal": "146065.84",
+          "insurance": "0",
+          "remaining_capital": "265126.21"
+        },
+        {
+          "number": 5,
+          "date": "2025-06-28",
+          "interest": "3186.38",
+          "principal": "147821.30",
+          "insurance": "0",
+          "remaining_capital": "117304.91"
+        },
+        {
+          "number": 6,
+          "date": "2025-07-28",
+          "interest": "1409.81",
+          "principal": "117304.91",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "terms": {
+          "principal": "633336",
+          "rate": "0",
+          "months": 12,
+          "monthly_payment": "52778.00",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "1266672"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "580558.00"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "527780.00"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "475002.00"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "422224.00"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "369446.00"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "316668.00"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "263890.00"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "211112.00"
+        },
+        {
+          "number": 14,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "158334.00"
+        },
+        {
+          "number": 15,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "105556.00"
+        },
+        {
+          "number": 16,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "52778.00"
+        },
+        {
+          "number": 17,
+          "date": null,
+          "interest": "0.00",
+          "principal": "52778.00",
+          "insurance": "358.89",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "terms": {
+          "principal": "12210",
+          "rate": "0.0432",
+          "months": 12,
+          "monthly_payment": "1041.47",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2024-02-29",
+          "interest": "43.96",
+          "principal": "997.51",
+          "insurance": "4.17",
+          "remaining_capital": "11212.49"
+        },
+        {
+          "number": 2,
+          "date": "2024-03-29",
+          "interest": "40.36",
+          "principal": "1001.11",
+          "insurance": "3.83",
+          "remaining_capital": "10211.38"
+        },
+        {
+          "number": 3,
+          "date": "2024-04-29",
+          "interest": "36.76",
+          "principal": "1004.71",
+          "insurance": "3.49",
+          "remaining_capital": "9206.67"
+        },
+        {
+          "number": 4,
+          "date": "2024-05-29",
+          "interest": "33.14",
+          "principal": "1008.33",
+          "insurance": "3.15",
+          "remaining_capital": "8198.34"
+        },
+        {
+          "number": 5,
+          "date": "2024-06-29",
+          "interest": "29.51",
+          "principal": "1011.96",
+          "insurance": "2.80",
+          "remaining_capital": "7186.38"
+        },
+        {
+          "number": 6,
+          "date": "2024-07-29",
+          "interest": "25.87",
+          "principal": "1015.60",
+          "insurance": "2.46",
+          "remaining_capital": "6170.78"
+        },
+        {
+          "number": 7,
+          "date": "2024-08-29",
+          "interest": "22.21",
+          "principal": "1019.26",
+          "insurance": "2.11",
+          "remaining_capital": "5151.52"
+        },
+        {
+          "number": 8,
+          "date": "2024-09-29",
+          "interest": "18.55",
+          "principal": "1022.92",
+          "insurance": "1.76",
+          "remaining_capital": "4128.60"
+        },
+        {
+          "number": 9,
+          "date": "2024-10-29",
+          "interest": "14.86",
+          "principal": "1026.61",
+          "insurance": "1.41",
+          "remaining_capital": "3101.99"
+        },
+        {
+          "number": 10,
+          "date": "2024-11-29",
+          "interest": "11.17",
+          "principal": "1030.30",
+          "insurance": "1.06",
+          "remaining_capital": "2071.69"
+        },
+        {
+          "number": 11,
+          "date": "2024-12-29",
+          "interest": "7.46",
+          "principal": "1034.01",
+          "insurance": "0.71",
+          "remaining_capital": "1037.68"
+        },
+        {
+          "number": 12,
+          "date": "2025-01-29",
+          "interest": "3.74",
+          "principal": "1037.68",
+          "insurance": "0.35",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "terms": {
+          "principal": "3302",
+          "rate": "0.022",
+          "months": 14,
+          "monthly_payment": "239.11",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2025-02-28",
+          "interest": "6.05",
+          "principal": "233.06",
+          "insurance": "0",
+          "remaining_capital": "3068.94"
+        },
+        {
+          "number": 2,
+          "date": "2025-03-28",
+          "interest": "5.63",
+          "principal": "233.48",
+          "insurance": "0",
+          "remaining_capital": "2835.46"
+        },
+        {
+          "number": 3,
+          "date": "2025-04-28",
+          "interest": "5.20",
+          "principal": "233.91",
+          "insurance": "0",
+          "remaining_capital": "2601.55"
+        },
+        {
+          "number": 4,
+          "date": "2025-05-28",
+          "interest": "4.77",
+          "principal": "234.34",
+          "insurance": "0",
+          "remaining_capital": "2367.21"
+        },
+        {
+          "number": 5,
+          "date": "2025-06-28",
+          "interest": "4.34",
+          "principal": "234.77",
+          "insurance": "0",
+          "remaining_capital": "2132.44"
+        },
+        {
+          "number": 6,
+          "date": "2025-07-28",
+          "interest": "3.91",
+          "principal": "235.20",
+          "insurance": "0",
+          "remaining_capital": "1897.24"
+        },
+        {
+          "number": 7,
+          "date": "2025-08-28",
+          "interest": "3.48",
+          "principal": "235.63",
+          "insurance": "0",
+          "remaining_capital": "1661.61"
+        },
+        {
+          "number": 8,
+          "date": "2025-09-28",
+          "interest": "3.05",
+          "principal": "236.06",
+          "insurance": "0",
+          "remaining_capital": "1425.55"
+        },
+        {
+          "number": 9,
+          "date": "2025-10-28",
+          "interest": "2.61",
+          "principal": "236.50",
+          "insurance": "0",
+          "remaining_capital": "1189.05"
+        },
+        {
+          "number": 10,
+          "date": "2025-11-28",
+          "interest": "2.18",
+          "principal": "236.93",
+          "insurance": "0",
+          "remaining_capital": "952.12"
+        },
+        {
+          "number": 11,
+          "date": "2025-12-28",
+          "interest": "1.75",
+          "principal": "237.36",
+          "insurance": "0",
+          "remaining_capital": "714.76"
+        },
+        {
+          "number": 12,
+          "date": "2026-01-28",
+          "interest": "1.31",
+          "principal": "237.80",
+          "insurance": "0",
+          "remaining_capital": "476.96"
+        },
+        {
+          "number": 13,
+          "date": "2026-02-28",
+          "interest": "0.87",
+          "principal": "238.24",
+          "insurance": "0",
+          "remaining_capital": "238.72"
+        },
+        {
+          "number": 14,
+          "date": "2026-03-28",
+          "interest": "0.44",
+          "principal": "238.72",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "terms": {
+          "principal": "2321",
+          "rate": "0.0162",
+          "months": 14,
+          "monthly_payment": "167.47",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "3.13",
+          "principal": "164.34",
+          "insurance": "0.66",
+          "remaining_capital": "2156.66"
+        },
+        {
+          "number": 2,
+          "date": null,
+          "interest": "2.91",
+          "principal": "164.56",
+          "insurance": "0.66",
+          "remaining_capital": "1992.10"
+        },
+        {
+          "number": 3,
+          "date": null,
+          "interest": "2.69",
+          "principal": "164.78",
+          "insurance": "0.66",
+          "remaining_capital": "1827.32"
+        },
+        {
+          "number": 4,
+          "date": null,
+          "interest": "2.47",
+          "principal": "165.00",
+          "insurance": "0.66",
+          "remaining_capital": "1662.32"
+        },
+        {
+          "number": 5,
+          "date": null,
+          "interest": "2.24",
+          "principal": "165.23",
+          "insurance": "0.66",
+          "remaining_capital": "1497.09"
+        },
+        {
+          "number": 6,
+          "date": null,
+          "interest": "2.02",
+          "principal": "165.45",
+          "insurance": "0.66",
+          "remaining_capital": "1331.64"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "1.80",
+          "principal": "165.67",
+          "insurance": "0.66",
+          "remaining_capital": "1165.97"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "1.57",
+          "principal": "165.90",
+          "insurance": "0.66",
+          "remaining_capital": "1000.07"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "1.35",
+          "principal": "166.12",
+          "insurance": "0.66",
+          "remaining_capital": "833.95"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "1.13",
+          "principal": "166.34",
+          "insurance": "0.66",
+          "remaining_capital": "667.61"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "0.90",
+          "principal": "166.57",
+          "insurance": "0.66",
+          "remaining_capital": "501.04"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "0.68",
+          "principal": "166.79",
+          "insurance": "0.66",
+          "remaining_capital": "334.25"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "0.45",
+          "principal": "167.02",
+          "insurance": "0.66",
+          "remaining_capital": "167.23"
+        },
+        {
+          "number": 14,
+          "date": null,
+          "interest": "0.23",
+          "principal": "167.23",
+          "insurance": "0.66",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "terms": {
+          "principal": "419904",
+          "rate": "0.0415",
+          "months": 14,
+          "monthly_payment": "30776.91",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 5,
+          "initial_capital": "839808"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2025-07-28",
+          "interest": "1452.17",
+          "principal": "29324.74",
+          "insurance": "143.47",
+          "remaining_capital": "390579.26"
+        },
+        {
+          "number": 7,
+          "date": "2025-08-28",
+          "interest": "1350.75",
+          "principal": "29426.16",
+          "insurance": "133.45",
+          "remaining_capital": "361153.10"
+        },
+        {
+          "number": 8,
+          "date": "2025-09-28",
+          "interest": "1248.99",
+          "principal": "29527.92",
+          "insurance": "123.39",
+          "remaining_capital": "331625.18"
+        },
+        {
+          "number": 9,
+          "date": "2025-10-28",
+          "interest": "1146.87",
+          "principal": "29630.04",
+          "insurance": "113.31",
+          "remaining_capital": "301995.14"
+        },
+        {
+          "number": 10,
+          "date": "2025-11-28",
+          "interest": "1044.40",
+          "principal": "29732.51",
+          "insurance": "103.18",
+          "remaining_capital": "272262.63"
+        },
+        {
+          "number": 11,
+          "date": "2025-12-28",
+          "interest": "941.57",
+          "principal": "29835.34",
+          "insurance": "93.02",
+          "remaining_capital": "242427.29"
+        },
+        {
+          "number": 12,
+          "date": "2026-01-28",
+          "interest": "838.39",
+          "principal": "29938.52",
+          "insurance": "82.83",
+          "remaining_capital": "212488.77"
+        },
+        {
+          "number": 13,
+          "date": "2026-02-28",
+          "interest": "734.86",
+          "principal": "30042.05",
+          "insurance": "72.60",
+          "remaining_capital": "182446.72"
+        },
+        {
+          "number": 14,
+          "date": "2026-03-28",
+          "interest": "630.96",
+          "principal": "30145.95",
+          "insurance": "62.34",
+          "remaining_capital": "152300.77"
+        },
+        {
+          "number": 15,
+          "date": "2026-04-28",
+          "interest": "526.71",
+          "principal": "30250.20",
+          "insurance": "52.04",
+          "remaining_capital": "122050.57"
+        },
+        {
+          "number": 16,
+          "date": "2026-05-28",
+          "interest": "422.09",
+          "principal": "30354.82",
+          "insurance": "41.70",
+          "remaining_capital": "91695.75"
+        },
+        {
+          "number": 17,
+          "date": "2026-06-28",
+          "interest": "317.11",
+          "principal": "30459.80",
+          "insurance": "31.33",
+          "remaining_capital": "61235.95"
+        },
+        {
+          "number": 18,
+          "date": "2026-07-28",
+          "interest": "211.77",
+          "principal": "30565.14",
+          "insurance": "20.92",
+          "remaining_capital": "30670.81"
+        },
+        {
+          "number": 19,
+          "date": "2026-08-28",
+          "interest": "106.07",
+          "principal": "30670.81",
+          "insurance": "10.48",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "terms": {
+          "principal": "2671",
+          "rate": "0.0335",
+          "months": 18,
+          "monthly_payment": "152.36",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "7.46",
+          "principal": "144.90",
+          "insurance": "0",
+          "remaining_capital": "2526.10"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "7.05",
+          "principal": "145.31",
+          "insurance": "0",
+          "remaining_capital": "2380.79"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "6.65",
+          "principal": "145.71",
+          "insurance": "0",
+          "remaining_capital": "2235.08"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "6.24",
+          "principal": "146.12",
+          "insurance": "0",
+          "remaining_capital": "2088.96"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "5.83",
+          "principal": "146.53",
+          "insurance": "0",
+          "remaining_capital": "1942.43"
+        },
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "5.42",
+          "principal": "146.94",
+          "insurance": "0",
+          "remaining_capital": "1795.49"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "5.01",
+          "principal": "147.35",
+          "insurance": "0",
+          "remaining_capital": "1648.14"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "4.60",
+          "principal": "147.76",
+          "insurance": "0",
+          "remaining_capital": "1500.38"
+        },
+        {
+          "number": 9,
+          "date": "2027-09-30",
+          "interest": "4.19",
+          "principal": "148.17",
+          "insurance": "0",
+          "remaining_capital": "1352.21"
+        },
+        {
+          "number": 10,
+          "date": "2027-10-31",
+          "interest": "3.77",
+          "principal": "148.59",
+          "insurance": "0",
+          "remaining_capital": "1203.62"
+        },
+        {
+          "number": 11,
+          "date": "2027-11-30",
+          "interest": "3.36",
+          "principal": "149.00",
+          "insurance": "0",
+          "remaining_capital": "1054.62"
+        },
+        {
+          "number": 12,
+          "date": "2027-12-31",
+          "interest": "2.94",
+          "principal": "149.42",
+          "insurance": "0",
+          "remaining_capital": "905.20"
+        },
+        {
+          "number": 13,
+          "date": "2028-01-31",
+          "interest": "2.53",
+          "principal": "149.83",
+          "insurance": "0",
+          "remaining_capital": "755.37"
+        },
+        {
+          "number": 14,
+          "date": "2028-02-29",
+          "interest": "2.11",
+          "principal": "150.25",
+          "insurance": "0",
+          "remaining_capital": "605.12"
+        },
+        {
+          "number": 15,
+          "date": "2028-03-31",
+          "interest": "1.69",
+          "principal": "150.67",
+          "insurance": "0",
+          "remaining_capital": "454.45"
+        },
+        {
+          "number": 16,
+          "date": "2028-04-30",
+          "interest": "1.27",
+          "principal": "151.09",
+          "insurance": "0",
+          "remaining_capital": "303.36"
+        },
+        {
+          "number": 17,
+          "date": "2028-05-31",
+          "interest": "0.85",
+          "principal": "151.51",
+          "insurance": "0",
+          "remaining_capital": "151.85"
+        },
+        {
+          "number": 18,
+          "date": "2028-06-30",
+          "interest": "0.42",
+          "principal": "151.85",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "terms": {
+          "principal": "3151",
+          "rate": "0",
+          "months": 18,
+          "monthly_payment": "175.06",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2975.94"
+        },
+        {
+          "number": 2,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2800.88"
+        },
+        {
+          "number": 3,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2625.82"
+        },
+        {
+          "number": 4,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2450.76"
+        },
+        {
+          "number": 5,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2275.70"
+        },
+        {
+          "number": 6,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "2100.64"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1925.58"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1750.52"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1575.46"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1400.40"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1225.34"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "1050.28"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "875.22"
+        },
+        {
+          "number": 14,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "700.16"
+        },
+        {
+          "number": 15,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "525.10"
+        },
+        {
+          "number": 16,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "350.04"
+        },
+        {
+          "number": 17,
+          "date": null,
+          "interest": "0.00",
+          "principal": "175.06",
+          "insurance": "0.89",
+          "remaining_capital": "174.98"
+        },
+        {
+          "number": 18,
+          "date": null,
+          "interest": "0.00",
+          "principal": "174.98",
+          "insurance": "0.89",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "terms": {
+          "principal": "400",
+          "rate": "0.18345",
+          "months": 18,
+          "monthly_payment": "25.59",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2025-02-28",
+          "interest": "6.12",
+          "principal": "19.47",
+          "insurance": "0.14",
+          "remaining_capital": "380.53"
+        },
+        {
+          "number": 2,
+          "date": "2025-03-28",
+          "interest": "5.82",
+          "principal": "19.77",
+          "insurance": "0.13",
+          "remaining_capital": "360.76"
+        },
+        {
+          "number": 3,
+          "date": "2025-04-28",
+          "interest": "5.52",
+          "principal": "20.07",
+          "insurance": "0.12",
+          "remaining_capital": "340.69"
+        },
+        {
+          "number": 4,
+          "date": "2025-05-28",
+          "interest": "5.21",
+          "principal": "20.38",
+          "insurance": "0.12",
+          "remaining_capital": "320.31"
+        },
+        {
+          "number": 5,
+          "date": "2025-06-28",
+          "interest": "4.90",
+          "principal": "20.69",
+          "insurance": "0.11",
+          "remaining_capital": "299.62"
+        },
+        {
+          "number": 6,
+          "date": "2025-07-28",
+          "interest": "4.58",
+          "principal": "21.01",
+          "insurance": "0.10",
+          "remaining_capital": "278.61"
+        },
+        {
+          "number": 7,
+          "date": "2025-08-28",
+          "interest": "4.26",
+          "principal": "21.33",
+          "insurance": "0.10",
+          "remaining_capital": "257.28"
+        },
+        {
+          "number": 8,
+          "date": "2025-09-28",
+          "interest": "3.93",
+          "principal": "21.66",
+          "insurance": "0.09",
+          "remaining_capital": "235.62"
+        },
+        {
+          "number": 9,
+          "date": "2025-10-28",
+          "interest": "3.60",
+          "principal": "21.99",
+          "insurance": "0.08",
+          "remaining_capital": "213.63"
+        },
+        {
+          "number": 10,
+          "date": "2025-11-28",
+          "interest": "3.27",
+          "principal": "22.32",
+          "insurance": "0.07",
+          "remaining_capital": "191.31"
+        },
+        {
+          "number": 11,
+          "date": "2025-12-28",
+          "interest": "2.92",
+          "principal": "22.67",
+          "insurance": "0.07",
+          "remaining_capital": "168.64"
+        },
+        {
+          "number": 12,
+          "date": "2026-01-28",
+          "interest": "2.58",
+          "principal": "23.01",
+          "insurance": "0.06",
+          "remaining_capital": "145.63"
+        },
+        {
+          "number": 13,
+          "date": "2026-02-28",
+          "interest": "2.23",
+          "principal": "23.36",
+          "insurance": "0.05",
+          "remaining_capital": "122.27"
+        },
+        {
+          "number": 14,
+          "date": "2026-03-28",
+          "interest": "1.87",
+          "principal": "23.72",
+          "insurance": "0.04",
+          "remaining_capital": "98.55"
+        },
+        {
+          "number": 15,
+          "date": "2026-04-28",
+          "interest": "1.51",
+          "principal": "24.08",
+          "insurance": "0.03",
+          "remaining_capital": "74.47"
+        },
+        {
+          "number": 16,
+          "date": "2026-05-28",
+          "interest": "1.14",
+          "principal": "24.45",
+          "insurance": "0.03",
+          "remaining_capital": "50.02"
+        },
+        {
+          "number": 17,
+          "date": "2026-06-28",
+          "interest": "0.76",
+          "principal": "24.83",
+          "insurance": "0.02",
+          "remaining_capital": "25.19"
+        },
+        {
+          "number": 18,
+          "date": "2026-07-28",
+          "interest": "0.39",
+          "principal": "25.19",
+          "insurance": "0.01",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "terms": {
+          "principal": "25907",
+          "rate": "0.0303",
+          "months": 25,
+          "monthly_payment": "2141.28",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "65.42",
+          "principal": "2075.86",
+          "insurance": "0",
+          "remaining_capital": "23831.14"
+        },
+        {
+          "number": 2,
+          "date": null,
+          "interest": "60.17",
+          "principal": "2081.11",
+          "insurance": "0",
+          "remaining_capital": "21750.03"
+        },
+        {
+          "number": 3,
+          "date": null,
+          "interest": "54.92",
+          "principal": "2086.36",
+          "insurance": "0",
+          "remaining_capital": "19663.67"
+        },
+        {
+          "number": 4,
+          "date": null,
+          "interest": "49.65",
+          "principal": "2091.63",
+          "insurance": "0",
+          "remaining_capital": "17572.04"
+        },
+        {
+          "number": 5,
+          "date": null,
+          "interest": "44.37",
+          "principal": "2096.91",
+          "insurance": "0",
+          "remaining_capital": "15475.13"
+        },
+        {
+          "number": 6,
+          "date": null,
+          "interest": "39.07",
+          "principal": "2102.21",
+          "insurance": "0",
+          "remaining_capital": "13372.92"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "33.77",
+          "principal": "2107.51",
+          "insurance": "0",
+          "remaining_capital": "11265.41"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "28.45",
+          "principal": "2112.83",
+          "insurance": "0",
+          "remaining_capital": "9152.58"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "23.11",
+          "principal": "2118.17",
+          "insurance": "0",
+          "remaining_capital": "7034.41"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "17.76",
+          "principal": "2123.52",
+          "insurance": "0",
+          "remaining_capital": "4910.89"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "12.40",
+          "principal": "2128.88",
+          "insurance": "0",
+          "remaining_capital": "2782.01"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "7.02",
+          "principal": "2134.26",
+          "insurance": "0",
+          "remaining_capital": "647.75"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "1.64",
+          "principal": "647.75",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "terms": {
+          "principal": "54731",
+          "rate": "0.02",
+          "months": 25,
+          "monthly_payment": "4473.98",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 27,
+          "initial_capital": "109462"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2027-05-28",
+          "interest": "91.22",
+          "principal": "4382.76",
+          "insurance": "31.01",
+          "remaining_capital": "50348.24"
+        },
+        {
+          "number": 29,
+          "date": "2027-06-28",
+          "interest": "83.91",
+          "principal": "4390.07",
+          "insurance": "31.01",
+          "remaining_capital": "45958.17"
+        },
+        {
+          "number": 30,
+          "date": "2027-07-28",
+          "interest": "76.60",
+          "principal": "4397.38",
+          "insurance": "31.01",
+          "remaining_capital": "41560.79"
+        },
+        {
+          "number": 31,
+          "date": "2027-08-28",
+          "interest": "69.27",
+          "principal": "4404.71",
+          "insurance": "31.01",
+          "remaining_capital": "37156.08"
+        },
+        {
+          "number": 32,
+          "date": "2027-09-28",
+          "interest": "61.93",
+          "principal": "4412.05",
+          "insurance": "31.01",
+          "remaining_capital": "32744.03"
+        },
+        {
+          "number": 33,
+          "date": "2027-10-28",
+          "interest": "54.57",
+          "principal": "4419.41",
+          "insurance": "31.01",
+          "remaining_capital": "28324.62"
+        },
+        {
+          "number": 34,
+          "date": "2027-11-28",
+          "interest": "47.21",
+          "principal": "4426.77",
+          "insurance": "31.01",
+          "remaining_capital": "23897.85"
+        },
+        {
+          "number": 35,
+          "date": "2027-12-28",
+          "interest": "39.83",
+          "principal": "4434.15",
+          "insurance": "31.01",
+          "remaining_capital": "19463.70"
+        },
+        {
+          "number": 36,
+          "date": "2028-01-28",
+          "interest": "32.44",
+          "principal": "4441.54",
+          "insurance": "31.01",
+          "remaining_capital": "15022.16"
+        },
+        {
+          "number": 37,
+          "date": "2028-02-28",
+          "interest": "25.04",
+          "principal": "4448.94",
+          "insurance": "31.01",
+          "remaining_capital": "10573.22"
+        },
+        {
+          "number": 38,
+          "date": "2028-03-28",
+          "interest": "17.62",
+          "principal": "4456.36",
+          "insurance": "31.01",
+          "remaining_capital": "6116.86"
+        },
+        {
+          "number": 39,
+          "date": "2028-04-28",
+          "interest": "10.19",
+          "principal": "4463.79",
+          "insurance": "31.01",
+          "remaining_capital": "1653.07"
+        },
+        {
+          "number": 40,
+          "date": "2028-05-28",
+          "interest": "2.76",
+          "principal": "1653.07",
+          "insurance": "31.01",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "terms": {
+          "principal": "14975",
+          "rate": "0.20235",
+          "months": 25,
+          "monthly_payment": "295.628",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 5,
+          "initial_capital": "29950"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": "2025-07-28",
+          "interest": "252.52",
+          "principal": "43.108",
+          "insurance": "5.12",
+          "remaining_capital": "14931.892"
+        },
+        {
+          "number": 7,
+          "date": "2025-08-28",
+          "interest": "251.79",
+          "principal": "43.838",
+          "insurance": "5.10",
+          "remaining_capital": "14888.054"
+        },
+        {
+          "number": 8,
+          "date": "2025-09-28",
+          "interest": "251.05",
+          "principal": "44.578",
+          "insurance": "5.09",
+          "remaining_capital": "14843.476"
+        },
+        {
+          "number": 9,
+          "date": "2025-10-28",
+          "interest": "250.30",
+          "principal": "45.328",
+          "insurance": "5.07",
+          "remaining_capital": "14798.148"
+        },
+        {
+          "number": 10,
+          "date": "2025-11-28",
+          "interest": "249.53",
+          "principal": "46.098",
+          "insurance": "5.06",
+          "remaining_capital": "14752.050"
+        },
+        {
+          "number": 11,
+          "date": "2025-12-28",
+          "interest": "248.76",
+          "principal": "46.868",
+          "insurance": "5.04",
+          "remaining_capital": "14705.182"
+        },
+        {
+          "number": 12,
+          "date": "2026-01-28",
+          "interest": "247.97",
+          "principal": "47.658",
+          "insurance": "5.02",
+          "remaining_capital": "14657.524"
+        },
+        {
+          "number": 13,
+          "date": "2026-02-28",
+          "interest": "247.16",
+          "principal": "48.468",
+          "insurance": "5.01",
+          "remaining_capital": "14609.056"
+        },
+        {
+          "number": 14,
+          "date": "2026-03-28",
+          "interest": "246.35",
+          "principal": "49.278",
+          "insurance": "4.99",
+          "remaining_capital": "14559.778"
+        },
+        {
+          "number": 15,
+          "date": "2026-04-28",
+          "interest": "245.51",
+          "principal": "50.118",
+          "insurance": "4.97",
+          "remaining_capital": "14509.660"
+        },
+        {
+          "number": 16,
+          "date": "2026-05-28",
+          "interest": "244.67",
+          "principal": "50.958",
+          "insurance": "4.96",
+          "remaining_capital": "14458.702"
+        },
+        {
+          "number": 17,
+          "date": "2026-06-28",
+          "interest": "243.81",
+          "principal": "51.818",
+          "insurance": "4.94",
+          "remaining_capital": "14406.884"
+        },
+        {
+          "number": 18,
+          "date": "2026-07-28",
+          "interest": "242.94",
+          "principal": "52.688",
+          "insurance": "4.92",
+          "remaining_capital": "14354.196"
+        },
+        {
+          "number": 19,
+          "date": "2026-08-28",
+          "interest": "242.05",
+          "principal": "53.578",
+          "insurance": "4.90",
+          "remaining_capital": "14300.618"
+        },
+        {
+          "number": 20,
+          "date": "2026-09-28",
+          "interest": "241.14",
+          "principal": "54.488",
+          "insurance": "4.89",
+          "remaining_capital": "14246.130"
+        },
+        {
+          "number": 21,
+          "date": "2026-10-28",
+          "interest": "240.23",
+          "principal": "55.398",
+          "insurance": "4.87",
+          "remaining_capital": "14190.732"
+        },
+        {
+          "number": 22,
+          "date": "2026-11-28",
+          "interest": "239.29",
+          "principal": "56.338",
+          "insurance": "4.85",
+          "remaining_capital": "14134.394"
+        },
+        {
+          "number": 23,
+          "date": "2026-12-28",
+          "interest": "238.34",
+          "principal": "57.288",
+          "insurance": "4.83",
+          "remaining_capital": "14077.106"
+        },
+        {
+          "number": 24,
+          "date": "2027-01-28",
+          "interest": "237.38",
+          "principal": "58.248",
+          "insurance": "4.81",
+          "remaining_capital": "14018.858"
+        },
+        {
+          "number": 25,
+          "date": "2027-02-28",
+          "interest": "236.39",
+          "principal": "59.238",
+          "insurance": "4.79",
+          "remaining_capital": "13959.620"
+        },
+        {
+          "number": 26,
+          "date": "2027-03-28",
+          "interest": "235.39",
+          "principal": "60.238",
+          "insurance": "4.77",
+          "remaining_capital": "13899.382"
+        },
+        {
+          "number": 27,
+          "date": "2027-04-28",
+          "interest": "234.38",
+          "principal": "61.248",
+          "insurance": "4.75",
+          "remaining_capital": "13838.134"
+        },
+        {
+          "number": 28,
+          "date": "2027-05-28",
+          "interest": "233.35",
+          "principal": "62.278",
+          "insurance": "4.73",
+          "remaining_capital": "13775.856"
+        },
+        {
+          "number": 29,
+          "date": "2027-06-28",
+          "interest": "232.30",
+          "principal": "63.328",
+          "insurance": "4.71",
+          "remaining_capital": "13712.528"
+        },
+        {
+          "number": 30,
+          "date": "2027-07-28",
+          "interest": "231.23",
+          "principal": "13712.528",
+          "insurance": "4.69",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "terms": {
+          "principal": "7535",
+          "rate": "0.02952",
+          "months": 30,
+          "monthly_payment": "260.86",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "15070"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2026-05-29",
+          "interest": "18.54",
+          "principal": "242.32",
+          "insurance": "0",
+          "remaining_capital": "7292.68"
+        },
+        {
+          "number": 29,
+          "date": "2026-06-29",
+          "interest": "17.94",
+          "principal": "242.92",
+          "insurance": "0",
+          "remaining_capital": "7049.76"
+        },
+        {
+          "number": 30,
+          "date": "2026-07-29",
+          "interest": "17.34",
+          "principal": "243.52",
+          "insurance": "0",
+          "remaining_capital": "6806.24"
+        },
+        {
+          "number": 31,
+          "date": "2026-08-29",
+          "interest": "16.74",
+          "principal": "244.12",
+          "insurance": "0",
+          "remaining_capital": "6562.12"
+        },
+        {
+          "number": 32,
+          "date": "2026-09-29",
+          "interest": "16.14",
+          "principal": "244.72",
+          "insurance": "0",
+          "remaining_capital": "6317.40"
+        },
+        {
+          "number": 33,
+          "date": "2026-10-29",
+          "interest": "15.54",
+          "principal": "245.32",
+          "insurance": "0",
+          "remaining_capital": "6072.08"
+        },
+        {
+          "number": 34,
+          "date": "2026-11-29",
+          "interest": "14.94",
+          "principal": "245.92",
+          "insurance": "0",
+          "remaining_capital": "5826.16"
+        },
+        {
+          "number": 35,
+          "date": "2026-12-29",
+          "interest": "14.33",
+          "principal": "246.53",
+          "insurance": "0",
+          "remaining_capital": "5579.63"
+        },
+        {
+          "number": 36,
+          "date": "2027-01-29",
+          "interest": "13.73",
+          "principal": "247.13",
+          "insurance": "0",
+          "remaining_capital": "5332.50"
+        },
+        {
+          "number": 37,
+          "date": "2027-02-28",
+          "interest": "13.12",
+          "principal": "247.74",
+          "insurance": "0",
+          "remaining_capital": "5084.76"
+        },
+        {
+          "number": 38,
+          "date": "2027-03-29",
+          "interest": "12.51",
+          "principal": "248.35",
+          "insurance": "0",
+          "remaining_capital": "4836.41"
+        },
+        {
+          "number": 39,
+          "date": "2027-04-29",
+          "interest": "11.90",
+          "principal": "248.96",
+          "insurance": "0",
+          "remaining_capital": "4587.45"
+        },
+        {
+          "number": 40,
+          "date": "2027-05-29",
+          "interest": "11.29",
+          "principal": "249.57",
+          "insurance": "0",
+          "remaining_capital": "4337.88"
+        },
+        {
+          "number": 41,
+          "date": "2027-06-29",
+          "interest": "10.67",
+          "principal": "250.19",
+          "insurance": "0",
+          "remaining_capital": "4087.69"
+        },
+        {
+          "number": 42,
+          "date": "2027-07-29",
+          "interest": "10.06",
+          "principal": "250.80",
+          "insurance": "0",
+          "remaining_capital": "3836.89"
+        },
+        {
+          "number": 43,
+          "date": "2027-08-29",
+          "interest": "9.44",
+          "principal": "251.42",
+          "insurance": "0",
+          "remaining_capital": "3585.47"
+        },
+        {
+          "number": 44,
+          "date": "2027-09-29",
+          "interest": "8.82",
+          "principal": "252.04",
+          "insurance": "0",
+          "remaining_capital": "3333.43"
+        },
+        {
+          "number": 45,
+          "date": "2027-10-29",
+          "interest": "8.20",
+          "principal": "252.66",
+          "insurance": "0",
+          "remaining_capital": "3080.77"
+        },
+        {
+          "number": 46,
+          "date": "2027-11-29",
+          "interest": "7.58",
+          "principal": "253.28",
+          "insurance": "0",
+          "remaining_capital": "2827.49"
+        },
+        {
+          "number": 47,
+          "date": "2027-12-29",
+          "interest": "6.96",
+          "principal": "253.90",
+          "insurance": "0",
+          "remaining_capital": "2573.59"
+        },
+        {
+          "number": 48,
+          "date": "2028-01-29",
+          "interest": "6.33",
+          "principal": "254.53",
+          "insurance": "0",
+          "remaining_capital": "2319.06"
+        },
+        {
+          "number": 49,
+          "date": "2028-02-29",
+          "interest": "5.70",
+          "principal": "255.16",
+          "insurance": "0",
+          "remaining_capital": "2063.90"
+        },
+        {
+          "number": 50,
+          "date": "2028-03-29",
+          "interest": "5.08",
+          "principal": "255.78",
+          "insurance": "0",
+          "remaining_capital": "1808.12"
+        },
+        {
+          "number": 51,
+          "date": "2028-04-29",
+          "interest": "4.45",
+          "principal": "256.41",
+          "insurance": "0",
+          "remaining_capital": "1551.71"
+        },
+        {
+          "number": 52,
+          "date": "2028-05-29",
+          "interest": "3.82",
+          "principal": "257.04",
+          "insurance": "0",
+          "remaining_capital": "1294.67"
+        },
+        {
+          "number": 53,
+          "date": "2028-06-29",
+          "interest": "3.18",
+          "principal": "257.68",
+          "insurance": "0",
+          "remaining_capital": "1036.99"
+        },
+        {
+          "number": 54,
+          "date": "2028-07-29",
+          "interest": "2.55",
+          "principal": "258.31",
+          "insurance": "0",
+          "remaining_capital": "778.68"
+        },
+        {
+          "number": 55,
+          "date": "2028-08-29",
+          "interest": "1.92",
+          "principal": "258.94",
+          "insurance": "0",
+          "remaining_capital": "519.74"
+        },
+        {
+          "number": 56,
+          "date": "2028-09-29",
+          "interest": "1.28",
+          "principal": "259.58",
+          "insurance": "0",
+          "remaining_capital": "260.16"
+        },
+        {
+          "number": 57,
+          "date": "2028-10-29",
+          "interest": "0.64",
+          "principal": "260.16",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "terms": {
+          "principal": "27131",
+          "rate": "0",
+          "months": 30,
+          "monthly_payment": "904.37",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "26226.63"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "25322.26"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "24417.89"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "23513.52"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "22609.15"
+        },
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "21704.78"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "20800.41"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "19896.04"
+        },
+        {
+          "number": 9,
+          "date": "2027-09-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "18991.67"
+        },
+        {
+          "number": 10,
+          "date": "2027-10-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "18087.30"
+        },
+        {
+          "number": 11,
+          "date": "2027-11-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "17182.93"
+        },
+        {
+          "number": 12,
+          "date": "2027-12-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "16278.56"
+        },
+        {
+          "number": 13,
+          "date": "2028-01-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "15374.19"
+        },
+        {
+          "number": 14,
+          "date": "2028-02-29",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "14469.82"
+        },
+        {
+          "number": 15,
+          "date": "2028-03-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "13565.45"
+        },
+        {
+          "number": 16,
+          "date": "2028-04-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "12661.08"
+        },
+        {
+          "number": 17,
+          "date": "2028-05-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "11756.71"
+        },
+        {
+          "number": 18,
+          "date": "2028-06-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "10852.34"
+        },
+        {
+          "number": 19,
+          "date": "2028-07-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "9947.97"
+        },
+        {
+          "number": 20,
+          "date": "2028-08-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "9043.60"
+        },
+        {
+          "number": 21,
+          "date": "2028-09-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "8139.23"
+        },
+        {
+          "number": 22,
+          "date": "2028-10-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "7234.86"
+        },
+        {
+          "number": 23,
+          "date": "2028-11-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "6330.49"
+        },
+        {
+          "number": 24,
+          "date": "2028-12-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "5426.12"
+        },
+        {
+          "number": 25,
+          "date": "2029-01-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "4521.75"
+        },
+        {
+          "number": 26,
+          "date": "2029-02-28",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "3617.38"
+        },
+        {
+          "number": 27,
+          "date": "2029-03-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "2713.01"
+        },
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "1808.64"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "0.00",
+          "principal": "904.37",
+          "insurance": "7.69",
+          "remaining_capital": "904.27"
+        },
+        {
+          "number": 30,
+          "date": "2029-06-30",
+          "interest": "0.00",
+          "principal": "904.27",
+          "insurance": "7.69",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "terms": {
+          "principal": "3444",
+          "rate": "0.08",
+          "months": 30,
+          "monthly_payment": "254.08",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "22.96",
+          "principal": "231.12",
+          "insurance": "1.18",
+          "remaining_capital": "3212.88"
+        },
+        {
+          "number": 2,
+          "date": null,
+          "interest": "21.42",
+          "principal": "232.66",
+          "insurance": "1.10",
+          "remaining_capital": "2980.22"
+        },
+        {
+          "number": 3,
+          "date": null,
+          "interest": "19.87",
+          "principal": "234.21",
+          "insurance": "1.02",
+          "remaining_capital": "2746.01"
+        },
+        {
+          "number": 4,
+          "date": null,
+          "interest": "18.31",
+          "principal": "235.77",
+          "insurance": "0.94",
+          "remaining_capital": "2510.24"
+        },
+        {
+          "number": 5,
+          "date": null,
+          "interest": "16.73",
+          "principal": "237.35",
+          "insurance": "0.86",
+          "remaining_capital": "2272.89"
+        },
+        {
+          "number": 6,
+          "date": null,
+          "interest": "15.15",
+          "principal": "238.93",
+          "insurance": "0.78",
+          "remaining_capital": "2033.96"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "13.56",
+          "principal": "240.52",
+          "insurance": "0.69",
+          "remaining_capital": "1793.44"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "11.96",
+          "principal": "242.12",
+          "insurance": "0.61",
+          "remaining_capital": "1551.32"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "10.34",
+          "principal": "243.74",
+          "insurance": "0.53",
+          "remaining_capital": "1307.58"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "8.72",
+          "principal": "245.36",
+          "insurance": "0.45",
+          "remaining_capital": "1062.22"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "7.08",
+          "principal": "247.00",
+          "insurance": "0.36",
+          "remaining_capital": "815.22"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "5.43",
+          "principal": "248.65",
+          "insurance": "0.28",
+          "remaining_capital": "566.57"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "3.78",
+          "principal": "250.30",
+          "insurance": "0.19",
+          "remaining_capital": "316.27"
+        },
+        {
+          "number": 14,
+          "date": null,
+          "interest": "2.11",
+          "principal": "251.97",
+          "insurance": "0.11",
+          "remaining_capital": "64.30"
+        },
+        {
+          "number": 15,
+          "date": null,
+          "interest": "0.43",
+          "principal": "64.30",
+          "insurance": "0.02",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "terms": {
+          "principal": "659671",
+          "rate": "0",
+          "months": 36,
+          "monthly_payment": "18324.19",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "641346.81"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "623022.62"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "604698.43"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "586374.24"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "568050.05"
+        },
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "549725.86"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "531401.67"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "513077.48"
+        },
+        {
+          "number": 9,
+          "date": "2027-09-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "494753.29"
+        },
+        {
+          "number": 10,
+          "date": "2027-10-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "476429.10"
+        },
+        {
+          "number": 11,
+          "date": "2027-11-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "458104.91"
+        },
+        {
+          "number": 12,
+          "date": "2027-12-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "439780.72"
+        },
+        {
+          "number": 13,
+          "date": "2028-01-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "421456.53"
+        },
+        {
+          "number": 14,
+          "date": "2028-02-29",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "403132.34"
+        },
+        {
+          "number": 15,
+          "date": "2028-03-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "384808.15"
+        },
+        {
+          "number": 16,
+          "date": "2028-04-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "366483.96"
+        },
+        {
+          "number": 17,
+          "date": "2028-05-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "348159.77"
+        },
+        {
+          "number": 18,
+          "date": "2028-06-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "329835.58"
+        },
+        {
+          "number": 19,
+          "date": "2028-07-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "311511.39"
+        },
+        {
+          "number": 20,
+          "date": "2028-08-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "293187.20"
+        },
+        {
+          "number": 21,
+          "date": "2028-09-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "274863.01"
+        },
+        {
+          "number": 22,
+          "date": "2028-10-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "256538.82"
+        },
+        {
+          "number": 23,
+          "date": "2028-11-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "238214.63"
+        },
+        {
+          "number": 24,
+          "date": "2028-12-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "219890.44"
+        },
+        {
+          "number": 25,
+          "date": "2029-01-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "201566.25"
+        },
+        {
+          "number": 26,
+          "date": "2029-02-28",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "183242.06"
+        },
+        {
+          "number": 27,
+          "date": "2029-03-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "164917.87"
+        },
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "146593.68"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "128269.49"
+        },
+        {
+          "number": 30,
+          "date": "2029-06-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "109945.30"
+        },
+        {
+          "number": 31,
+          "date": "2029-07-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "91621.11"
+        },
+        {
+          "number": 32,
+          "date": "2029-08-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "73296.92"
+        },
+        {
+          "number": 33,
+          "date": "2029-09-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "54972.73"
+        },
+        {
+          "number": 34,
+          "date": "2029-10-31",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "36648.54"
+        },
+        {
+          "number": 35,
+          "date": "2029-11-30",
+          "interest": "0.00",
+          "principal": "18324.19",
+          "insurance": "0",
+          "remaining_capital": "18324.35"
+        },
+        {
+          "number": 36,
+          "date": "2029-12-31",
+          "interest": "0.00",
+          "principal": "18324.35",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "terms": {
+          "principal": "3917",
+          "rate": "0.0889",
+          "months": 36,
+          "monthly_payment": "49.744",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 27,
+          "initial_capital": "7834"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": null,
+          "interest": "29.02",
+          "principal": "20.724",
+          "insurance": "2.22",
+          "remaining_capital": "3896.276"
+        },
+        {
+          "number": 29,
+          "date": null,
+          "interest": "28.86",
+          "principal": "20.884",
+          "insurance": "2.22",
+          "remaining_capital": "3875.392"
+        },
+        {
+          "number": 30,
+          "date": null,
+          "interest": "28.71",
+          "principal": "21.034",
+          "insurance": "2.22",
+          "remaining_capital": "3854.358"
+        },
+        {
+          "number": 31,
+          "date": null,
+          "interest": "28.55",
+          "principal": "21.194",
+          "insurance": "2.22",
+          "remaining_capital": "3833.164"
+        },
+        {
+          "number": 32,
+          "date": null,
+          "interest": "28.40",
+          "principal": "21.344",
+          "insurance": "2.22",
+          "remaining_capital": "3811.820"
+        },
+        {
+          "number": 33,
+          "date": null,
+          "interest": "28.24",
+          "principal": "21.504",
+          "insurance": "2.22",
+          "remaining_capital": "3790.316"
+        },
+        {
+          "number": 34,
+          "date": null,
+          "interest": "28.08",
+          "principal": "21.664",
+          "insurance": "2.22",
+          "remaining_capital": "3768.652"
+        },
+        {
+          "number": 35,
+          "date": null,
+          "interest": "27.92",
+          "principal": "21.824",
+          "insurance": "2.22",
+          "remaining_capital": "3746.828"
+        },
+        {
+          "number": 36,
+          "date": null,
+          "interest": "27.76",
+          "principal": "21.984",
+          "insurance": "2.22",
+          "remaining_capital": "3724.844"
+        },
+        {
+          "number": 37,
+          "date": null,
+          "interest": "27.59",
+          "principal": "22.154",
+          "insurance": "2.22",
+          "remaining_capital": "3702.690"
+        },
+        {
+          "number": 38,
+          "date": null,
+          "interest": "27.43",
+          "principal": "22.314",
+          "insurance": "2.22",
+          "remaining_capital": "3680.376"
+        },
+        {
+          "number": 39,
+          "date": null,
+          "interest": "27.27",
+          "principal": "22.474",
+          "insurance": "2.22",
+          "remaining_capital": "3657.902"
+        },
+        {
+          "number": 40,
+          "date": null,
+          "interest": "27.10",
+          "principal": "22.644",
+          "insurance": "2.22",
+          "remaining_capital": "3635.258"
+        },
+        {
+          "number": 41,
+          "date": null,
+          "interest": "26.93",
+          "principal": "22.814",
+          "insurance": "2.22",
+          "remaining_capital": "3612.444"
+        },
+        {
+          "number": 42,
+          "date": null,
+          "interest": "26.76",
+          "principal": "22.984",
+          "insurance": "2.22",
+          "remaining_capital": "3589.460"
+        },
+        {
+          "number": 43,
+          "date": null,
+          "interest": "26.59",
+          "principal": "23.154",
+          "insurance": "2.22",
+          "remaining_capital": "3566.306"
+        },
+        {
+          "number": 44,
+          "date": null,
+          "interest": "26.42",
+          "principal": "23.324",
+          "insurance": "2.22",
+          "remaining_capital": "3542.982"
+        },
+        {
+          "number": 45,
+          "date": null,
+          "interest": "26.25",
+          "principal": "23.494",
+          "insurance": "2.22",
+          "remaining_capital": "3519.488"
+        },
+        {
+          "number": 46,
+          "date": null,
+          "interest": "26.07",
+          "principal": "23.674",
+          "insurance": "2.22",
+          "remaining_capital": "3495.814"
+        },
+        {
+          "number": 47,
+          "date": null,
+          "interest": "25.90",
+          "principal": "23.844",
+          "insurance": "2.22",
+          "remaining_capital": "3471.970"
+        },
+        {
+          "number": 48,
+          "date": null,
+          "interest": "25.72",
+          "principal": "24.024",
+          "insurance": "2.22",
+          "remaining_capital": "3447.946"
+        },
+        {
+          "number": 49,
+          "date": null,
+          "interest": "25.54",
+          "principal": "24.204",
+          "insurance": "2.22",
+          "remaining_capital": "3423.742"
+        },
+        {
+          "number": 50,
+          "date": null,
+          "interest": "25.36",
+          "principal": "24.384",
+          "insurance": "2.22",
+          "remaining_capital": "3399.358"
+        },
+        {
+          "number": 51,
+          "date": null,
+          "interest": "25.18",
+          "principal": "24.564",
+          "insurance": "2.22",
+          "remaining_capital": "3374.794"
+        },
+        {
+          "number": 52,
+          "date": null,
+          "interest": "25.00",
+          "principal": "24.744",
+          "insurance": "2.22",
+          "remaining_capital": "3350.050"
+        },
+        {
+          "number": 53,
+          "date": null,
+          "interest": "24.82",
+          "principal": "24.924",
+          "insurance": "2.22",
+          "remaining_capital": "3325.126"
+        },
+        {
+          "number": 54,
+          "date": null,
+          "interest": "24.63",
+          "principal": "25.114",
+          "insurance": "2.22",
+          "remaining_capital": "3300.012"
+        },
+        {
+          "number": 55,
+          "date": null,
+          "interest": "24.45",
+          "principal": "25.294",
+          "insurance": "2.22",
+          "remaining_capital": "3274.718"
+        },
+        {
+          "number": 56,
+          "date": null,
+          "interest": "24.26",
+          "principal": "25.484",
+          "insurance": "2.22",
+          "remaining_capital": "3249.234"
+        },
+        {
+          "number": 57,
+          "date": null,
+          "interest": "24.07",
+          "principal": "25.674",
+          "insurance": "2.22",
+          "remaining_capital": "3223.560"
+        },
+        {
+          "number": 58,
+          "date": null,
+          "interest": "23.88",
+          "principal": "25.864",
+          "insurance": "2.22",
+          "remaining_capital": "3197.696"
+        },
+        {
+          "number": 59,
+          "date": null,
+          "interest": "23.69",
+          "principal": "26.054",
+          "insurance": "2.22",
+          "remaining_capital": "3171.642"
+        },
+        {
+          "number": 60,
+          "date": null,
+          "interest": "23.50",
+          "principal": "26.244",
+          "insurance": "2.22",
+          "remaining_capital": "3145.398"
+        },
+        {
+          "number": 61,
+          "date": null,
+          "interest": "23.30",
+          "principal": "26.444",
+          "insurance": "2.22",
+          "remaining_capital": "3118.954"
+        },
+        {
+          "number": 62,
+          "date": null,
+          "interest": "23.11",
+          "principal": "26.634",
+          "insurance": "2.22",
+          "remaining_capital": "3092.320"
+        },
+        {
+          "number": 63,
+          "date": null,
+          "interest": "22.91",
+          "principal": "3092.320",
+          "insurance": "2.22",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "terms": {
+          "principal": "410157",
+          "rate": "0.0725",
+          "months": 36,
+          "monthly_payment": "25422.78",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "820314"
+        }
+      },
+      "expected": [
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "2478.03",
+          "principal": "22944.75",
+          "insurance": "140.14",
+          "remaining_capital": "387212.25"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "2339.41",
+          "principal": "23083.37",
+          "insurance": "132.30",
+          "remaining_capital": "364128.88"
+        },
+        {
+          "number": 30,
+          "date": "2029-06-30",
+          "interest": "2199.95",
+          "principal": "23222.83",
+          "insurance": "124.41",
+          "remaining_capital": "340906.05"
+        },
+        {
+          "number": 31,
+          "date": "2029-07-31",
+          "interest": "2059.64",
+          "principal": "23363.14",
+          "insurance": "116.48",
+          "remaining_capital": "317542.91"
+        },
+        {
+          "number": 32,
+          "date": "2029-08-31",
+          "interest": "1918.49",
+          "principal": "23504.29",
+          "insurance": "108.49",
+          "remaining_capital": "294038.62"
+        },
+        {
+          "number": 33,
+          "date": "2029-09-30",
+          "interest": "1776.48",
+          "principal": "23646.30",
+          "insurance": "100.46",
+          "remaining_capital": "270392.32"
+        },
+        {
+          "number": 34,
+          "date": "2029-10-31",
+          "interest": "1633.62",
+          "principal": "23789.16",
+          "insurance": "92.38",
+          "remaining_capital": "246603.16"
+        },
+        {
+          "number": 35,
+          "date": "2029-11-30",
+          "interest": "1489.89",
+          "principal": "23932.89",
+          "insurance": "84.26",
+          "remaining_capital": "222670.27"
+        },
+        {
+          "number": 36,
+          "date": "2029-12-31",
+          "interest": "1345.30",
+          "principal": "24077.48",
+          "insurance": "76.08",
+          "remaining_capital": "198592.79"
+        },
+        {
+          "number": 37,
+          "date": "2030-01-31",
+          "interest": "1199.83",
+          "principal": "24222.95",
+          "insurance": "67.85",
+          "remaining_capital": "174369.84"
+        },
+        {
+          "number": 38,
+          "date": "2030-02-28",
+          "interest": "1053.48",
+          "principal": "24369.30",
+          "insurance": "59.58",
+          "remaining_capital": "150000.54"
+        },
+        {
+          "number": 39,
+          "date": "2030-03-31",
+          "interest": "906.25",
+          "principal": "24516.53",
+          "insurance": "51.25",
+          "remaining_capital": "125484.01"
+        },
+        {
+          "number": 40,
+          "date": "2030-04-30",
+          "interest": "758.13",
+          "principal": "24664.65",
+          "insurance": "42.87",
+          "remaining_capital": "100819.36"
+        },
+        {
+          "number": 41,
+          "date": "2030-05-31",
+          "interest": "609.12",
+          "principal": "24813.66",
+          "insurance": "34.45",
+          "remaining_capital": "76005.70"
+        },
+        {
+          "number": 42,
+          "date": "2030-06-30",
+          "interest": "459.20",
+          "principal": "24963.58",
+          "insurance": "25.97",
+          "remaining_capital": "51042.12"
+        },
+        {
+          "number": 43,
+          "date": "2030-07-31",
+          "interest": "308.38",
+          "principal": "25114.40",
+          "insurance": "17.44",
+          "remaining_capital": "25927.72"
+        },
+        {
+          "number": 44,
+          "date": "2030-08-31",
+          "interest": "156.65",
+          "principal": "25266.13",
+          "insurance": "8.86",
+          "remaining_capital": "661.59"
+        },
+        {
+          "number": 45,
+          "date": "2030-09-30",
+          "interest": "4.00",
+          "principal": "661.59",
+          "insurance": "0.23",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "terms": {
+          "principal": "4011",
+          "rate": "0.0289",
+          "months": 40,
+          "monthly_payment": "210.60",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2026-12-05",
+          "interest": "9.66",
+          "principal": "200.94",
+          "insurance": "0",
+          "remaining_capital": "3810.06"
+        },
+        {
+          "number": 2,
+          "date": "2027-01-05",
+          "interest": "9.18",
+          "principal": "201.42",
+          "insurance": "0",
+          "remaining_capital": "3608.64"
+        },
+        {
+          "number": 3,
+          "date": "2027-02-05",
+          "interest": "8.69",
+          "principal": "201.91",
+          "insurance": "0",
+          "remaining_capital": "3406.73"
+        },
+        {
+          "number": 4,
+          "date": "2027-03-05",
+          "interest": "8.20",
+          "principal": "202.40",
+          "insurance": "0",
+          "remaining_capital": "3204.33"
+        },
+        {
+          "number": 5,
+          "date": "2027-04-05",
+          "interest": "7.72",
+          "principal": "202.88",
+          "insurance": "0",
+          "remaining_capital": "3001.45"
+        },
+        {
+          "number": 6,
+          "date": "2027-05-05",
+          "interest": "7.23",
+          "principal": "203.37",
+          "insurance": "0",
+          "remaining_capital": "2798.08"
+        },
+        {
+          "number": 7,
+          "date": "2027-06-05",
+          "interest": "6.74",
+          "principal": "203.86",
+          "insurance": "0",
+          "remaining_capital": "2594.22"
+        },
+        {
+          "number": 8,
+          "date": "2027-07-05",
+          "interest": "6.25",
+          "principal": "204.35",
+          "insurance": "0",
+          "remaining_capital": "2389.87"
+        },
+        {
+          "number": 9,
+          "date": "2027-08-05",
+          "interest": "5.76",
+          "principal": "204.84",
+          "insurance": "0",
+          "remaining_capital": "2185.03"
+        },
+        {
+          "number": 10,
+          "date": "2027-09-05",
+          "interest": "5.26",
+          "principal": "205.34",
+          "insurance": "0",
+          "remaining_capital": "1979.69"
+        },
+        {
+          "number": 11,
+          "date": "2027-10-05",
+          "interest": "4.77",
+          "principal": "205.83",
+          "insurance": "0",
+          "remaining_capital": "1773.86"
+        },
+        {
+          "number": 12,
+          "date": "2027-11-05",
+          "interest": "4.27",
+          "principal": "206.33",
+          "insurance": "0",
+          "remaining_capital": "1567.53"
+        },
+        {
+          "number": 13,
+          "date": "2027-12-05",
+          "interest": "3.78",
+          "principal": "206.82",
+          "insurance": "0",
+          "remaining_capital": "1360.71"
+        },
+        {
+          "number": 14,
+          "date": "2028-01-05",
+          "interest": "3.28",
+          "principal": "207.32",
+          "insurance": "0",
+          "remaining_capital": "1153.39"
+        },
+        {
+          "number": 15,
+          "date": "2028-02-05",
+          "interest": "2.78",
+          "principal": "207.82",
+          "insurance": "0",
+          "remaining_capital": "945.57"
+        },
+        {
+          "number": 16,
+          "date": "2028-03-05",
+          "interest": "2.28",
+          "principal": "208.32",
+          "insurance": "0",
+          "remaining_capital": "737.25"
+        },
+        {
+          "number": 17,
+          "date": "2028-04-05",
+          "interest": "1.78",
+          "principal": "208.82",
+          "insurance": "0",
+          "remaining_capital": "528.43"
+        },
+        {
+          "number": 18,
+          "date": "2028-05-05",
+          "interest": "1.27",
+          "principal": "209.33",
+          "insurance": "0",
+          "remaining_capital": "319.10"
+        },
+        {
+          "number": 19,
+          "date": "2028-06-05",
+          "interest": "0.77",
+          "principal": "209.83",
+          "insurance": "0",
+          "remaining_capital": "109.27"
+        },
+        {
+          "number": 20,
+          "date": "2028-07-05",
+          "interest": "0.26",
+          "principal": "109.27",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "terms": {
+          "principal": "1378",
+          "rate": "0.00242",
+          "months": 40,
+          "monthly_payment": "34.59",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2026-12-05",
+          "interest": "0.28",
+          "principal": "34.31",
+          "insurance": "0.39",
+          "remaining_capital": "1343.69"
+        },
+        {
+          "number": 2,
+          "date": "2027-01-05",
+          "interest": "0.27",
+          "principal": "34.32",
+          "insurance": "0.39",
+          "remaining_capital": "1309.37"
+        },
+        {
+          "number": 3,
+          "date": "2027-02-05",
+          "interest": "0.26",
+          "principal": "34.33",
+          "insurance": "0.39",
+          "remaining_capital": "1275.04"
+        },
+        {
+          "number": 4,
+          "date": "2027-03-05",
+          "interest": "0.26",
+          "principal": "34.33",
+          "insurance": "0.39",
+          "remaining_capital": "1240.71"
+        },
+        {
+          "number": 5,
+          "date": "2027-04-05",
+          "interest": "0.25",
+          "principal": "34.34",
+          "insurance": "0.39",
+          "remaining_capital": "1206.37"
+        },
+        {
+          "number": 6,
+          "date": "2027-05-05",
+          "interest": "0.24",
+          "principal": "34.35",
+          "insurance": "0.39",
+          "remaining_capital": "1172.02"
+        },
+        {
+          "number": 7,
+          "date": "2027-06-05",
+          "interest": "0.24",
+          "principal": "34.35",
+          "insurance": "0.39",
+          "remaining_capital": "1137.67"
+        },
+        {
+          "number": 8,
+          "date": "2027-07-05",
+          "interest": "0.23",
+          "principal": "34.36",
+          "insurance": "0.39",
+          "remaining_capital": "1103.31"
+        },
+        {
+          "number": 9,
+          "date": "2027-08-05",
+          "interest": "0.22",
+          "principal": "34.37",
+          "insurance": "0.39",
+          "remaining_capital": "1068.94"
+        },
+        {
+          "number": 10,
+          "date": "2027-09-05",
+          "interest": "0.22",
+          "principal": "34.37",
+          "insurance": "0.39",
+          "remaining_capital": "1034.57"
+        },
+        {
+          "number": 11,
+          "date": "2027-10-05",
+          "interest": "0.21",
+          "principal": "34.38",
+          "insurance": "0.39",
+          "remaining_capital": "1000.19"
+        },
+        {
+          "number": 12,
+          "date": "2027-11-05",
+          "interest": "0.20",
+          "principal": "34.39",
+          "insurance": "0.39",
+          "remaining_capital": "965.80"
+        },
+        {
+          "number": 13,
+          "date": "2027-12-05",
+          "interest": "0.19",
+          "principal": "34.40",
+          "insurance": "0.39",
+          "remaining_capital": "931.40"
+        },
+        {
+          "number": 14,
+          "date": "2028-01-05",
+          "interest": "0.19",
+          "principal": "34.40",
+          "insurance": "0.39",
+          "remaining_capital": "897.00"
+        },
+        {
+          "number": 15,
+          "date": "2028-02-05",
+          "interest": "0.18",
+          "principal": "34.41",
+          "insurance": "0.39",
+          "remaining_capital": "862.59"
+        },
+        {
+          "number": 16,
+          "date": "2028-03-05",
+          "interest": "0.17",
+          "principal": "34.42",
+          "insurance": "0.39",
+          "remaining_capital": "828.17"
+        },
+        {
+          "number": 17,
+          "date": "2028-04-05",
+          "interest": "0.17",
+          "principal": "34.42",
+          "insurance": "0.39",
+          "remaining_capital": "793.75"
+        },
+        {
+          "number": 18,
+          "date": "2028-05-05",
+          "interest": "0.16",
+          "principal": "34.43",
+          "insurance": "0.39",
+          "remaining_capital": "759.32"
+        },
+        {
+          "number": 19,
+          "date": "2028-06-05",
+          "interest": "0.15",
+          "principal": "34.44",
+          "insurance": "0.39",
+          "remaining_capital": "724.88"
+        },
+        {
+          "number": 20,
+          "date": "2028-07-05",
+          "interest": "0.15",
+          "principal": "34.44",
+          "insurance": "0.39",
+          "remaining_capital": "690.44"
+        },
+        {
+          "number": 21,
+          "date": "2028-08-05",
+          "interest": "0.14",
+          "principal": "34.45",
+          "insurance": "0.39",
+          "remaining_capital": "655.99"
+        },
+        {
+          "number": 22,
+          "date": "2028-09-05",
+          "interest": "0.13",
+          "principal": "34.46",
+          "insurance": "0.39",
+          "remaining_capital": "621.53"
+        },
+        {
+          "number": 23,
+          "date": "2028-10-05",
+          "interest": "0.13",
+          "principal": "34.46",
+          "insurance": "0.39",
+          "remaining_capital": "587.07"
+        },
+        {
+          "number": 24,
+          "date": "2028-11-05",
+          "interest": "0.12",
+          "principal": "34.47",
+          "insurance": "0.39",
+          "remaining_capital": "552.60"
+        },
+        {
+          "number": 25,
+          "date": "2028-12-05",
+          "interest": "0.11",
+          "principal": "34.48",
+          "insurance": "0.39",
+          "remaining_capital": "518.12"
+        },
+        {
+          "number": 26,
+          "date": "2029-01-05",
+          "interest": "0.10",
+          "principal": "34.49",
+          "insurance": "0.39",
+          "remaining_capital": "483.63"
+        },
+        {
+          "number": 27,
+          "date": "2029-02-05",
+          "interest": "0.10",
+          "principal": "34.49",
+          "insurance": "0.39",
+          "remaining_capital": "449.14"
+        },
+        {
+          "number": 28,
+          "date": "2029-03-05",
+          "interest": "0.09",
+          "principal": "34.50",
+          "insurance": "0.39",
+          "remaining_capital": "414.64"
+        },
+        {
+          "number": 29,
+          "date": "2029-04-05",
+          "interest": "0.08",
+          "principal": "34.51",
+          "insurance": "0.39",
+          "remaining_capital": "380.13"
+        },
+        {
+          "number": 30,
+          "date": "2029-05-05",
+          "interest": "0.08",
+          "principal": "34.51",
+          "insurance": "0.39",
+          "remaining_capital": "345.62"
+        },
+        {
+          "number": 31,
+          "date": "2029-06-05",
+          "interest": "0.07",
+          "principal": "34.52",
+          "insurance": "0.39",
+          "remaining_capital": "311.10"
+        },
+        {
+          "number": 32,
+          "date": "2029-07-05",
+          "interest": "0.06",
+          "principal": "34.53",
+          "insurance": "0.39",
+          "remaining_capital": "276.57"
+        },
+        {
+          "number": 33,
+          "date": "2029-08-05",
+          "interest": "0.06",
+          "principal": "34.53",
+          "insurance": "0.39",
+          "remaining_capital": "242.04"
+        },
+        {
+          "number": 34,
+          "date": "2029-09-05",
+          "interest": "0.05",
+          "principal": "34.54",
+          "insurance": "0.39",
+          "remaining_capital": "207.50"
+        },
+        {
+          "number": 35,
+          "date": "2029-10-05",
+          "interest": "0.04",
+          "principal": "34.55",
+          "insurance": "0.39",
+          "remaining_capital": "172.95"
+        },
+        {
+          "number": 36,
+          "date": "2029-11-05",
+          "interest": "0.03",
+          "principal": "34.56",
+          "insurance": "0.39",
+          "remaining_capital": "138.39"
+        },
+        {
+          "number": 37,
+          "date": "2029-12-05",
+          "interest": "0.03",
+          "principal": "34.56",
+          "insurance": "0.39",
+          "remaining_capital": "103.83"
+        },
+        {
+          "number": 38,
+          "date": "2030-01-05",
+          "interest": "0.02",
+          "principal": "34.57",
+          "insurance": "0.39",
+          "remaining_capital": "69.26"
+        },
+        {
+          "number": 39,
+          "date": "2030-02-05",
+          "interest": "0.01",
+          "principal": "34.58",
+          "insurance": "0.39",
+          "remaining_capital": "34.68"
+        },
+        {
+          "number": 40,
+          "date": "2030-03-05",
+          "interest": "0.01",
+          "principal": "34.68",
+          "insurance": "0.39",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "terms": {
+          "principal": "4400",
+          "rate": "0.21377",
+          "months": 40,
+          "monthly_payment": "154.74",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2026-12-05",
+          "interest": "78.38",
+          "principal": "76.36",
+          "insurance": "1.50",
+          "remaining_capital": "4323.64"
+        },
+        {
+          "number": 2,
+          "date": "2027-01-05",
+          "interest": "77.02",
+          "principal": "77.72",
+          "insurance": "1.48",
+          "remaining_capital": "4245.92"
+        },
+        {
+          "number": 3,
+          "date": "2027-02-05",
+          "interest": "75.64",
+          "principal": "79.10",
+          "insurance": "1.45",
+          "remaining_capital": "4166.82"
+        },
+        {
+          "number": 4,
+          "date": "2027-03-05",
+          "interest": "74.23",
+          "principal": "80.51",
+          "insurance": "1.42",
+          "remaining_capital": "4086.31"
+        },
+        {
+          "number": 5,
+          "date": "2027-04-05",
+          "interest": "72.79",
+          "principal": "81.95",
+          "insurance": "1.40",
+          "remaining_capital": "4004.36"
+        },
+        {
+          "number": 6,
+          "date": "2027-05-05",
+          "interest": "71.33",
+          "principal": "83.41",
+          "insurance": "1.37",
+          "remaining_capital": "3920.95"
+        },
+        {
+          "number": 7,
+          "date": "2027-06-05",
+          "interest": "69.85",
+          "principal": "84.89",
+          "insurance": "1.34",
+          "remaining_capital": "3836.06"
+        },
+        {
+          "number": 8,
+          "date": "2027-07-05",
+          "interest": "68.34",
+          "principal": "86.40",
+          "insurance": "1.31",
+          "remaining_capital": "3749.66"
+        },
+        {
+          "number": 9,
+          "date": "2027-08-05",
+          "interest": "66.80",
+          "principal": "87.94",
+          "insurance": "1.28",
+          "remaining_capital": "3661.72"
+        },
+        {
+          "number": 10,
+          "date": "2027-09-05",
+          "interest": "65.23",
+          "principal": "89.51",
+          "insurance": "1.25",
+          "remaining_capital": "3572.21"
+        },
+        {
+          "number": 11,
+          "date": "2027-10-05",
+          "interest": "63.64",
+          "principal": "91.10",
+          "insurance": "1.22",
+          "remaining_capital": "3481.11"
+        },
+        {
+          "number": 12,
+          "date": "2027-11-05",
+          "interest": "62.01",
+          "principal": "92.73",
+          "insurance": "1.19",
+          "remaining_capital": "3388.38"
+        },
+        {
+          "number": 13,
+          "date": "2027-12-05",
+          "interest": "60.36",
+          "principal": "94.38",
+          "insurance": "1.16",
+          "remaining_capital": "3294.00"
+        },
+        {
+          "number": 14,
+          "date": "2028-01-05",
+          "interest": "58.68",
+          "principal": "96.06",
+          "insurance": "1.13",
+          "remaining_capital": "3197.94"
+        },
+        {
+          "number": 15,
+          "date": "2028-02-05",
+          "interest": "56.97",
+          "principal": "97.77",
+          "insurance": "1.09",
+          "remaining_capital": "3100.17"
+        },
+        {
+          "number": 16,
+          "date": "2028-03-05",
+          "interest": "55.23",
+          "principal": "99.51",
+          "insurance": "1.06",
+          "remaining_capital": "3000.66"
+        },
+        {
+          "number": 17,
+          "date": "2028-04-05",
+          "interest": "53.45",
+          "principal": "101.29",
+          "insurance": "1.03",
+          "remaining_capital": "2899.37"
+        },
+        {
+          "number": 18,
+          "date": "2028-05-05",
+          "interest": "51.65",
+          "principal": "103.09",
+          "insurance": "0.99",
+          "remaining_capital": "2796.28"
+        },
+        {
+          "number": 19,
+          "date": "2028-06-05",
+          "interest": "49.81",
+          "principal": "104.93",
+          "insurance": "0.96",
+          "remaining_capital": "2691.35"
+        },
+        {
+          "number": 20,
+          "date": "2028-07-05",
+          "interest": "47.94",
+          "principal": "106.80",
+          "insurance": "0.92",
+          "remaining_capital": "2584.55"
+        },
+        {
+          "number": 21,
+          "date": "2028-08-05",
+          "interest": "46.04",
+          "principal": "108.70",
+          "insurance": "0.88",
+          "remaining_capital": "2475.85"
+        },
+        {
+          "number": 22,
+          "date": "2028-09-05",
+          "interest": "44.11",
+          "principal": "110.63",
+          "insurance": "0.85",
+          "remaining_capital": "2365.22"
+        },
+        {
+          "number": 23,
+          "date": "2028-10-05",
+          "interest": "42.13",
+          "principal": "112.61",
+          "insurance": "0.81",
+          "remaining_capital": "2252.61"
+        },
+        {
+          "number": 24,
+          "date": "2028-11-05",
+          "interest": "40.13",
+          "principal": "114.61",
+          "insurance": "0.77",
+          "remaining_capital": "2138.00"
+        },
+        {
+          "number": 25,
+          "date": "2028-12-05",
+          "interest": "38.09",
+          "principal": "116.65",
+          "insurance": "0.73",
+          "remaining_capital": "2021.35"
+        },
+        {
+          "number": 26,
+          "date": "2029-01-05",
+          "interest": "36.01",
+          "principal": "118.73",
+          "insurance": "0.69",
+          "remaining_capital": "1902.62"
+        },
+        {
+          "number": 27,
+          "date": "2029-02-05",
+          "interest": "33.89",
+          "principal": "120.85",
+          "insurance": "0.65",
+          "remaining_capital": "1781.77"
+        },
+        {
+          "number": 28,
+          "date": "2029-03-05",
+          "interest": "31.74",
+          "principal": "123.00",
+          "insurance": "0.61",
+          "remaining_capital": "1658.77"
+        },
+        {
+          "number": 29,
+          "date": "2029-04-05",
+          "interest": "29.55",
+          "principal": "125.19",
+          "insurance": "0.57",
+          "remaining_capital": "1533.58"
+        },
+        {
+          "number": 30,
+          "date": "2029-05-05",
+          "interest": "27.32",
+          "principal": "127.42",
+          "insurance": "0.52",
+          "remaining_capital": "1406.16"
+        },
+        {
+          "number": 31,
+          "date": "2029-06-05",
+          "interest": "25.05",
+          "principal": "129.69",
+          "insurance": "0.48",
+          "remaining_capital": "1276.47"
+        },
+        {
+          "number": 32,
+          "date": "2029-07-05",
+          "interest": "22.74",
+          "principal": "132.00",
+          "insurance": "0.44",
+          "remaining_capital": "1144.47"
+        },
+        {
+          "number": 33,
+          "date": "2029-08-05",
+          "interest": "20.39",
+          "principal": "134.35",
+          "insurance": "0.39",
+          "remaining_capital": "1010.12"
+        },
+        {
+          "number": 34,
+          "date": "2029-09-05",
+          "interest": "17.99",
+          "principal": "136.75",
+          "insurance": "0.35",
+          "remaining_capital": "873.37"
+        },
+        {
+          "number": 35,
+          "date": "2029-10-05",
+          "interest": "15.56",
+          "principal": "139.18",
+          "insurance": "0.30",
+          "remaining_capital": "734.19"
+        },
+        {
+          "number": 36,
+          "date": "2029-11-05",
+          "interest": "13.08",
+          "principal": "141.66",
+          "insurance": "0.25",
+          "remaining_capital": "592.53"
+        },
+        {
+          "number": 37,
+          "date": "2029-12-05",
+          "interest": "10.56",
+          "principal": "144.18",
+          "insurance": "0.20",
+          "remaining_capital": "448.35"
+        },
+        {
+          "number": 38,
+          "date": "2030-01-05",
+          "interest": "7.99",
+          "principal": "146.75",
+          "insurance": "0.15",
+          "remaining_capital": "301.60"
+        },
+        {
+          "number": 39,
+          "date": "2030-02-05",
+          "interest": "5.37",
+          "principal": "149.37",
+          "insurance": "0.10",
+          "remaining_capital": "152.23"
+        },
+        {
+          "number": 40,
+          "date": "2030-03-05",
+          "interest": "2.71",
+          "principal": "152.23",
+          "insurance": "0.05",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "terms": {
+          "principal": "654905",
+          "rate": "0",
+          "months": 61,
+          "monthly_payment": "10736.15",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2027-01-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "644168.85"
+        },
+        {
+          "number": 2,
+          "date": "2027-02-28",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "633432.70"
+        },
+        {
+          "number": 3,
+          "date": "2027-03-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "622696.55"
+        },
+        {
+          "number": 4,
+          "date": "2027-04-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "611960.40"
+        },
+        {
+          "number": 5,
+          "date": "2027-05-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "601224.25"
+        },
+        {
+          "number": 6,
+          "date": "2027-06-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "590488.10"
+        },
+        {
+          "number": 7,
+          "date": "2027-07-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "579751.95"
+        },
+        {
+          "number": 8,
+          "date": "2027-08-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "569015.80"
+        },
+        {
+          "number": 9,
+          "date": "2027-09-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "558279.65"
+        },
+        {
+          "number": 10,
+          "date": "2027-10-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "547543.50"
+        },
+        {
+          "number": 11,
+          "date": "2027-11-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "536807.35"
+        },
+        {
+          "number": 12,
+          "date": "2027-12-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "526071.20"
+        },
+        {
+          "number": 13,
+          "date": "2028-01-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "515335.05"
+        },
+        {
+          "number": 14,
+          "date": "2028-02-29",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "504598.90"
+        },
+        {
+          "number": 15,
+          "date": "2028-03-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "493862.75"
+        },
+        {
+          "number": 16,
+          "date": "2028-04-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "483126.60"
+        },
+        {
+          "number": 17,
+          "date": "2028-05-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "472390.45"
+        },
+        {
+          "number": 18,
+          "date": "2028-06-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "461654.30"
+        },
+        {
+          "number": 19,
+          "date": "2028-07-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "450918.15"
+        },
+        {
+          "number": 20,
+          "date": "2028-08-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "440182.00"
+        },
+        {
+          "number": 21,
+          "date": "2028-09-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "429445.85"
+        },
+        {
+          "number": 22,
+          "date": "2028-10-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "418709.70"
+        },
+        {
+          "number": 23,
+          "date": "2028-11-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "407973.55"
+        },
+        {
+          "number": 24,
+          "date": "2028-12-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "397237.40"
+        },
+        {
+          "number": 25,
+          "date": "2029-01-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "386501.25"
+        },
+        {
+          "number": 26,
+          "date": "2029-02-28",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "375765.10"
+        },
+        {
+          "number": 27,
+          "date": "2029-03-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "365028.95"
+        },
+        {
+          "number": 28,
+          "date": "2029-04-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "354292.80"
+        },
+        {
+          "number": 29,
+          "date": "2029-05-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "343556.65"
+        },
+        {
+          "number": 30,
+          "date": "2029-06-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "332820.50"
+        },
+        {
+          "number": 31,
+          "date": "2029-07-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "322084.35"
+        },
+        {
+          "number": 32,
+          "date": "2029-08-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "311348.20"
+        },
+        {
+          "number": 33,
+          "date": "2029-09-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "300612.05"
+        },
+        {
+          "number": 34,
+          "date": "2029-10-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "289875.90"
+        },
+        {
+          "number": 35,
+          "date": "2029-11-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "279139.75"
+        },
+        {
+          "number": 36,
+          "date": "2029-12-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "268403.60"
+        },
+        {
+          "number": 37,
+          "date": "2030-01-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "257667.45"
+        },
+        {
+          "number": 38,
+          "date": "2030-02-28",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "246931.30"
+        },
+        {
+          "number": 39,
+          "date": "2030-03-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "236195.15"
+        },
+        {
+          "number": 40,
+          "date": "2030-04-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "225459.00"
+        },
+        {
+          "number": 41,
+          "date": "2030-05-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "214722.85"
+        },
+        {
+          "number": 42,
+          "date": "2030-06-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "203986.70"
+        },
+        {
+          "number": 43,
+          "date": "2030-07-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "193250.55"
+        },
+        {
+          "number": 44,
+          "date": "2030-08-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "182514.40"
+        },
+        {
+          "number": 45,
+          "date": "2030-09-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "171778.25"
+        },
+        {
+          "number": 46,
+          "date": "2030-10-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "161042.10"
+        },
+        {
+          "number": 47,
+          "date": "2030-11-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "150305.95"
+        },
+        {
+          "number": 48,
+          "date": "2030-12-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "139569.80"
+        },
+        {
+          "number": 49,
+          "date": "2031-01-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "128833.65"
+        },
+        {
+          "number": 50,
+          "date": "2031-02-28",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "118097.50"
+        },
+        {
+          "number": 51,
+          "date": "2031-03-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "107361.35"
+        },
+        {
+          "number": 52,
+          "date": "2031-04-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "96625.20"
+        },
+        {
+          "number": 53,
+          "date": "2031-05-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "85889.05"
+        },
+        {
+          "number": 54,
+          "date": "2031-06-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "75152.90"
+        },
+        {
+          "number": 55,
+          "date": "2031-07-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "64416.75"
+        },
+        {
+          "number": 56,
+          "date": "2031-08-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "53680.60"
+        },
+        {
+          "number": 57,
+          "date": "2031-09-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "42944.45"
+        },
+        {
+          "number": 58,
+          "date": "2031-10-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "32208.30"
+        },
+        {
+          "number": 59,
+          "date": "2031-11-30",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "21472.15"
+        },
+        {
+          "number": 60,
+          "date": "2031-12-31",
+          "interest": "0.00",
+          "principal": "10736.15",
+          "insurance": "0",
+          "remaining_capital": "10736.00"
+        },
+        {
+          "number": 61,
+          "date": "2032-01-31",
+          "interest": "0.00",
+          "principal": "10736.00",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "terms": {
+          "principal": "353977",
+          "rate": "0.0248",
+          "months": 61,
+          "monthly_payment": "2472.940",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": "2026-12-05",
+          "interest": "731.55",
+          "principal": "1741.390",
+          "insurance": "100.29",
+          "remaining_capital": "352235.610"
+        },
+        {
+          "number": 2,
+          "date": "2027-01-05",
+          "interest": "727.95",
+          "principal": "1744.990",
+          "insurance": "100.29",
+          "remaining_capital": "350490.620"
+        },
+        {
+          "number": 3,
+          "date": "2027-02-05",
+          "interest": "724.35",
+          "principal": "1748.590",
+          "insurance": "100.29",
+          "remaining_capital": "348742.030"
+        },
+        {
+          "number": 4,
+          "date": "2027-03-05",
+          "interest": "720.73",
+          "principal": "1752.210",
+          "insurance": "100.29",
+          "remaining_capital": "346989.820"
+        },
+        {
+          "number": 5,
+          "date": "2027-04-05",
+          "interest": "717.11",
+          "principal": "1755.830",
+          "insurance": "100.29",
+          "remaining_capital": "345233.990"
+        },
+        {
+          "number": 6,
+          "date": "2027-05-05",
+          "interest": "713.48",
+          "principal": "1759.460",
+          "insurance": "100.29",
+          "remaining_capital": "343474.530"
+        },
+        {
+          "number": 7,
+          "date": "2027-06-05",
+          "interest": "709.85",
+          "principal": "1763.090",
+          "insurance": "100.29",
+          "remaining_capital": "341711.440"
+        },
+        {
+          "number": 8,
+          "date": "2027-07-05",
+          "interest": "706.20",
+          "principal": "1766.740",
+          "insurance": "100.29",
+          "remaining_capital": "339944.700"
+        },
+        {
+          "number": 9,
+          "date": "2027-08-05",
+          "interest": "702.55",
+          "principal": "1770.390",
+          "insurance": "100.29",
+          "remaining_capital": "338174.310"
+        },
+        {
+          "number": 10,
+          "date": "2027-09-05",
+          "interest": "698.89",
+          "principal": "1774.050",
+          "insurance": "100.29",
+          "remaining_capital": "336400.260"
+        },
+        {
+          "number": 11,
+          "date": "2027-10-05",
+          "interest": "695.23",
+          "principal": "1777.710",
+          "insurance": "100.29",
+          "remaining_capital": "334622.550"
+        },
+        {
+          "number": 12,
+          "date": "2027-11-05",
+          "interest": "691.55",
+          "principal": "1781.390",
+          "insurance": "100.29",
+          "remaining_capital": "332841.160"
+        },
+        {
+          "number": 13,
+          "date": "2027-12-05",
+          "interest": "687.87",
+          "principal": "1785.070",
+          "insurance": "100.29",
+          "remaining_capital": "331056.090"
+        },
+        {
+          "number": 14,
+          "date": "2028-01-05",
+          "interest": "684.18",
+          "principal": "1788.760",
+          "insurance": "100.29",
+          "remaining_capital": "329267.330"
+        },
+        {
+          "number": 15,
+          "date": "2028-02-05",
+          "interest": "680.49",
+          "principal": "1792.450",
+          "insurance": "100.29",
+          "remaining_capital": "327474.880"
+        },
+        {
+          "number": 16,
+          "date": "2028-03-05",
+          "interest": "676.78",
+          "principal": "1796.160",
+          "insurance": "100.29",
+          "remaining_capital": "325678.720"
+        },
+        {
+          "number": 17,
+          "date": "2028-04-05",
+          "interest": "673.07",
+          "principal": "1799.870",
+          "insurance": "100.29",
+          "remaining_capital": "323878.850"
+        },
+        {
+          "number": 18,
+          "date": "2028-05-05",
+          "interest": "669.35",
+          "principal": "1803.590",
+          "insurance": "100.29",
+          "remaining_capital": "322075.260"
+        },
+        {
+          "number": 19,
+          "date": "2028-06-05",
+          "interest": "665.62",
+          "principal": "1807.320",
+          "insurance": "100.29",
+          "remaining_capital": "320267.940"
+        },
+        {
+          "number": 20,
+          "date": "2028-07-05",
+          "interest": "661.89",
+          "principal": "1811.050",
+          "insurance": "100.29",
+          "remaining_capital": "318456.890"
+        },
+        {
+          "number": 21,
+          "date": "2028-08-05",
+          "interest": "658.14",
+          "principal": "1814.800",
+          "insurance": "100.29",
+          "remaining_capital": "316642.090"
+        },
+        {
+          "number": 22,
+          "date": "2028-09-05",
+          "interest": "654.39",
+          "principal": "1818.550",
+          "insurance": "100.29",
+          "remaining_capital": "314823.540"
+        },
+        {
+          "number": 23,
+          "date": "2028-10-05",
+          "interest": "650.64",
+          "principal": "1822.300",
+          "insurance": "100.29",
+          "remaining_capital": "313001.240"
+        },
+        {
+          "number": 24,
+          "date": "2028-11-05",
+          "interest": "646.87",
+          "principal": "1826.070",
+          "insurance": "100.29",
+          "remaining_capital": "311175.170"
+        },
+        {
+          "number": 25,
+          "date": "2028-12-05",
+          "interest": "643.10",
+          "principal": "1829.840",
+          "insurance": "100.29",
+          "remaining_capital": "309345.330"
+        },
+        {
+          "number": 26,
+          "date": "2029-01-05",
+          "interest": "639.31",
+          "principal": "1833.630",
+          "insurance": "100.29",
+          "remaining_capital": "307511.700"
+        },
+        {
+          "number": 27,
+          "date": "2029-02-05",
+          "interest": "635.52",
+          "principal": "1837.420",
+          "insurance": "100.29",
+          "remaining_capital": "305674.280"
+        },
+        {
+          "number": 28,
+          "date": "2029-03-05",
+          "interest": "631.73",
+          "principal": "1841.210",
+          "insurance": "100.29",
+          "remaining_capital": "303833.070"
+        },
+        {
+          "number": 29,
+          "date": "2029-04-05",
+          "interest": "627.92",
+          "principal": "1845.020",
+          "insurance": "100.29",
+          "remaining_capital": "301988.050"
+        },
+        {
+          "number": 30,
+          "date": "2029-05-05",
+          "interest": "624.11",
+          "principal": "1848.830",
+          "insurance": "100.29",
+          "remaining_capital": "300139.220"
+        },
+        {
+          "number": 31,
+          "date": "2029-06-05",
+          "interest": "620.29",
+          "principal": "1852.650",
+          "insurance": "100.29",
+          "remaining_capital": "298286.570"
+        },
+        {
+          "number": 32,
+          "date": "2029-07-05",
+          "interest": "616.46",
+          "principal": "1856.480",
+          "insurance": "100.29",
+          "remaining_capital": "296430.090"
+        },
+        {
+          "number": 33,
+          "date": "2029-08-05",
+          "interest": "612.62",
+          "principal": "1860.320",
+          "insurance": "100.29",
+          "remaining_capital": "294569.770"
+        },
+        {
+          "number": 34,
+          "date": "2029-09-05",
+          "interest": "608.78",
+          "principal": "1864.160",
+          "insurance": "100.29",
+          "remaining_capital": "292705.610"
+        },
+        {
+          "number": 35,
+          "date": "2029-10-05",
+          "interest": "604.92",
+          "principal": "1868.020",
+          "insurance": "100.29",
+          "remaining_capital": "290837.590"
+        },
+        {
+          "number": 36,
+          "date": "2029-11-05",
+          "interest": "601.06",
+          "principal": "1871.880",
+          "insurance": "100.29",
+          "remaining_capital": "288965.710"
+        },
+        {
+          "number": 37,
+          "date": "2029-12-05",
+          "interest": "597.20",
+          "principal": "1875.740",
+          "insurance": "100.29",
+          "remaining_capital": "287089.970"
+        },
+        {
+          "number": 38,
+          "date": "2030-01-05",
+          "interest": "593.32",
+          "principal": "1879.620",
+          "insurance": "100.29",
+          "remaining_capital": "285210.350"
+        },
+        {
+          "number": 39,
+          "date": "2030-02-05",
+          "interest": "589.43",
+          "principal": "1883.510",
+          "insurance": "100.29",
+          "remaining_capital": "283326.840"
+        },
+        {
+          "number": 40,
+          "date": "2030-03-05",
+          "interest": "585.54",
+          "principal": "1887.400",
+          "insurance": "100.29",
+          "remaining_capital": "281439.440"
+        },
+        {
+          "number": 41,
+          "date": "2030-04-05",
+          "interest": "581.64",
+          "principal": "1891.300",
+          "insurance": "100.29",
+          "remaining_capital": "279548.140"
+        },
+        {
+          "number": 42,
+          "date": "2030-05-05",
+          "interest": "577.73",
+          "principal": "1895.210",
+          "insurance": "100.29",
+          "remaining_capital": "277652.930"
+        },
+        {
+          "number": 43,
+          "date": "2030-06-05",
+          "interest": "573.82",
+          "principal": "1899.120",
+          "insurance": "100.29",
+          "remaining_capital": "275753.810"
+        },
+        {
+          "number": 44,
+          "date": "2030-07-05",
+          "interest": "569.89",
+          "principal": "1903.050",
+          "insurance": "100.29",
+          "remaining_capital": "273850.760"
+        },
+        {
+          "number": 45,
+          "date": "2030-08-05",
+          "interest": "565.96",
+          "principal": "1906.980",
+          "insurance": "100.29",
+          "remaining_capital": "271943.780"
+        },
+        {
+          "number": 46,
+          "date": "2030-09-05",
+          "interest": "562.02",
+          "principal": "1910.920",
+          "insurance": "100.29",
+          "remaining_capital": "270032.860"
+        },
+        {
+          "number": 47,
+          "date": "2030-10-05",
+          "interest": "558.07",
+          "principal": "1914.870",
+          "insurance": "100.29",
+          "remaining_capital": "268117.990"
+        },
+        {
+          "number": 48,
+          "date": "2030-11-05",
+          "interest": "554.11",
+          "principal": "1918.830",
+          "insurance": "100.29",
+          "remaining_capital": "266199.160"
+        },
+        {
+          "number": 49,
+          "date": "2030-12-05",
+          "interest": "550.14",
+          "principal": "1922.800",
+          "insurance": "100.29",
+          "remaining_capital": "264276.360"
+        },
+        {
+          "number": 50,
+          "date": "2031-01-05",
+          "interest": "546.17",
+          "principal": "1926.770",
+          "insurance": "100.29",
+          "remaining_capital": "262349.590"
+        },
+        {
+          "number": 51,
+          "date": "2031-02-05",
+          "interest": "542.19",
+          "principal": "1930.750",
+          "insurance": "100.29",
+          "remaining_capital": "260418.840"
+        },
+        {
+          "number": 52,
+          "date": "2031-03-05",
+          "interest": "538.20",
+          "principal": "1934.740",
+          "insurance": "100.29",
+          "remaining_capital": "258484.100"
+        },
+        {
+          "number": 53,
+          "date": "2031-04-05",
+          "interest": "534.20",
+          "principal": "1938.740",
+          "insurance": "100.29",
+          "remaining_capital": "256545.360"
+        },
+        {
+          "number": 54,
+          "date": "2031-05-05",
+          "interest": "530.19",
+          "principal": "1942.750",
+          "insurance": "100.29",
+          "remaining_capital": "254602.610"
+        },
+        {
+          "number": 55,
+          "date": "2031-06-05",
+          "interest": "526.18",
+          "principal": "1946.760",
+          "insurance": "100.29",
+          "remaining_capital": "252655.850"
+        },
+        {
+          "number": 56,
+          "date": "2031-07-05",
+          "interest": "522.16",
+          "principal": "1950.780",
+          "insurance": "100.29",
+          "remaining_capital": "250705.070"
+        },
+        {
+          "number": 57,
+          "date": "2031-08-05",
+          "interest": "518.12",
+          "principal": "1954.820",
+          "insurance": "100.29",
+          "remaining_capital": "248750.250"
+        },
+        {
+          "number": 58,
+          "date": "2031-09-05",
+          "interest": "514.08",
+          "principal": "1958.860",
+          "insurance": "100.29",
+          "remaining_capital": "246791.390"
+        },
+        {
+          "number": 59,
+          "date": "2031-10-05",
+          "interest": "510.04",
+          "principal": "1962.900",
+          "insurance": "100.29",
+          "remaining_capital": "244828.490"
+        },
+        {
+          "number": 60,
+          "date": "2031-11-05",
+          "interest": "505.98",
+          "principal": "1966.960",
+          "insurance": "100.29",
+          "remaining_capital": "242861.530"
+        },
+        {
+          "number": 61,
+          "date": "2031-12-05",
+          "interest": "501.91",
+          "principal": "242861.530",
+          "insurance": "100.29",
+          "remaining_capital": "0.000"
+        }
+      ]
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "terms": {
+          "principal": "4874",
+          "rate": "0.0448",
+          "months": 61,
+          "monthly_payment": "89.49",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "9748"
+        }
+      },
+      "expected": [
+        {
+          "number": 6,
+          "date": null,
+          "interest": "18.20",
+          "principal": "71.29",
+          "insurance": "1.67",
+          "remaining_capital": "4802.71"
+        },
+        {
+          "number": 7,
+          "date": null,
+          "interest": "17.93",
+          "principal": "71.56",
+          "insurance": "1.64",
+          "remaining_capital": "4731.15"
+        },
+        {
+          "number": 8,
+          "date": null,
+          "interest": "17.66",
+          "principal": "71.83",
+          "insurance": "1.62",
+          "remaining_capital": "4659.32"
+        },
+        {
+          "number": 9,
+          "date": null,
+          "interest": "17.39",
+          "principal": "72.10",
+          "insurance": "1.59",
+          "remaining_capital": "4587.22"
+        },
+        {
+          "number": 10,
+          "date": null,
+          "interest": "17.13",
+          "principal": "72.36",
+          "insurance": "1.57",
+          "remaining_capital": "4514.86"
+        },
+        {
+          "number": 11,
+          "date": null,
+          "interest": "16.86",
+          "principal": "72.63",
+          "insurance": "1.54",
+          "remaining_capital": "4442.23"
+        },
+        {
+          "number": 12,
+          "date": null,
+          "interest": "16.58",
+          "principal": "72.91",
+          "insurance": "1.52",
+          "remaining_capital": "4369.32"
+        },
+        {
+          "number": 13,
+          "date": null,
+          "interest": "16.31",
+          "principal": "73.18",
+          "insurance": "1.49",
+          "remaining_capital": "4296.14"
+        },
+        {
+          "number": 14,
+          "date": null,
+          "interest": "16.04",
+          "principal": "73.45",
+          "insurance": "1.47",
+          "remaining_capital": "4222.69"
+        },
+        {
+          "number": 15,
+          "date": null,
+          "interest": "15.76",
+          "principal": "73.73",
+          "insurance": "1.44",
+          "remaining_capital": "4148.96"
+        },
+        {
+          "number": 16,
+          "date": null,
+          "interest": "15.49",
+          "principal": "74.00",
+          "insurance": "1.42",
+          "remaining_capital": "4074.96"
+        },
+        {
+          "number": 17,
+          "date": null,
+          "interest": "15.21",
+          "principal": "74.28",
+          "insurance": "1.39",
+          "remaining_capital": "4000.68"
+        },
+        {
+          "number": 18,
+          "date": null,
+          "interest": "14.94",
+          "principal": "74.55",
+          "insurance": "1.37",
+          "remaining_capital": "3926.13"
+        },
+        {
+          "number": 19,
+          "date": null,
+          "interest": "14.66",
+          "principal": "74.83",
+          "insurance": "1.34",
+          "remaining_capital": "3851.30"
+        },
+        {
+          "number": 20,
+          "date": null,
+          "interest": "14.38",
+          "principal": "75.11",
+          "insurance": "1.32",
+          "remaining_capital": "3776.19"
+        },
+        {
+          "number": 21,
+          "date": null,
+          "interest": "14.10",
+          "principal": "75.39",
+          "insurance": "1.29",
+          "remaining_capital": "3700.80"
+        },
+        {
+          "number": 22,
+          "date": null,
+          "interest": "13.82",
+          "principal": "75.67",
+          "insurance": "1.26",
+          "remaining_capital": "3625.13"
+        },
+        {
+          "number": 23,
+          "date": null,
+          "interest": "13.53",
+          "principal": "75.96",
+          "insurance": "1.24",
+          "remaining_capital": "3549.17"
+        },
+        {
+          "number": 24,
+          "date": null,
+          "interest": "13.25",
+          "principal": "76.24",
+          "insurance": "1.21",
+          "remaining_capital": "3472.93"
+        },
+        {
+          "number": 25,
+          "date": null,
+          "interest": "12.97",
+          "principal": "76.52",
+          "insurance": "1.19",
+          "remaining_capital": "3396.41"
+        },
+        {
+          "number": 26,
+          "date": null,
+          "interest": "12.68",
+          "principal": "76.81",
+          "insurance": "1.16",
+          "remaining_capital": "3319.60"
+        },
+        {
+          "number": 27,
+          "date": null,
+          "interest": "12.39",
+          "principal": "77.10",
+          "insurance": "1.13",
+          "remaining_capital": "3242.50"
+        },
+        {
+          "number": 28,
+          "date": null,
+          "interest": "12.11",
+          "principal": "77.38",
+          "insurance": "1.11",
+          "remaining_capital": "3165.12"
+        },
+        {
+          "number": 29,
+          "date": null,
+          "interest": "11.82",
+          "principal": "77.67",
+          "insurance": "1.08",
+          "remaining_capital": "3087.45"
+        },
+        {
+          "number": 30,
+          "date": null,
+          "interest": "11.53",
+          "principal": "77.96",
+          "insurance": "1.05",
+          "remaining_capital": "3009.49"
+        },
+        {
+          "number": 31,
+          "date": null,
+          "interest": "11.24",
+          "principal": "78.25",
+          "insurance": "1.03",
+          "remaining_capital": "2931.24"
+        },
+        {
+          "number": 32,
+          "date": null,
+          "interest": "10.94",
+          "principal": "78.55",
+          "insurance": "1.00",
+          "remaining_capital": "2852.69"
+        },
+        {
+          "number": 33,
+          "date": null,
+          "interest": "10.65",
+          "principal": "78.84",
+          "insurance": "0.97",
+          "remaining_capital": "2773.85"
+        },
+        {
+          "number": 34,
+          "date": null,
+          "interest": "10.36",
+          "principal": "79.13",
+          "insurance": "0.95",
+          "remaining_capital": "2694.72"
+        },
+        {
+          "number": 35,
+          "date": null,
+          "interest": "10.06",
+          "principal": "79.43",
+          "insurance": "0.92",
+          "remaining_capital": "2615.29"
+        },
+        {
+          "number": 36,
+          "date": null,
+          "interest": "9.76",
+          "principal": "79.73",
+          "insurance": "0.89",
+          "remaining_capital": "2535.56"
+        },
+        {
+          "number": 37,
+          "date": null,
+          "interest": "9.47",
+          "principal": "80.02",
+          "insurance": "0.87",
+          "remaining_capital": "2455.54"
+        },
+        {
+          "number": 38,
+          "date": null,
+          "interest": "9.17",
+          "principal": "80.32",
+          "insurance": "0.84",
+          "remaining_capital": "2375.22"
+        },
+        {
+          "number": 39,
+          "date": null,
+          "interest": "8.87",
+          "principal": "80.62",
+          "insurance": "0.81",
+          "remaining_capital": "2294.60"
+        },
+        {
+          "number": 40,
+          "date": null,
+          "interest": "8.57",
+          "principal": "80.92",
+          "insurance": "0.78",
+          "remaining_capital": "2213.68"
+        },
+        {
+          "number": 41,
+          "date": null,
+          "interest": "8.26",
+          "principal": "81.23",
+          "insurance": "0.76",
+          "remaining_capital": "2132.45"
+        },
+        {
+          "number": 42,
+          "date": null,
+          "interest": "7.96",
+          "principal": "81.53",
+          "insurance": "0.73",
+          "remaining_capital": "2050.92"
+        },
+        {
+          "number": 43,
+          "date": null,
+          "interest": "7.66",
+          "principal": "81.83",
+          "insurance": "0.70",
+          "remaining_capital": "1969.09"
+        },
+        {
+          "number": 44,
+          "date": null,
+          "interest": "7.35",
+          "principal": "82.14",
+          "insurance": "0.67",
+          "remaining_capital": "1886.95"
+        },
+        {
+          "number": 45,
+          "date": null,
+          "interest": "7.04",
+          "principal": "82.45",
+          "insurance": "0.64",
+          "remaining_capital": "1804.50"
+        },
+        {
+          "number": 46,
+          "date": null,
+          "interest": "6.74",
+          "principal": "82.75",
+          "insurance": "0.62",
+          "remaining_capital": "1721.75"
+        },
+        {
+          "number": 47,
+          "date": null,
+          "interest": "6.43",
+          "principal": "83.06",
+          "insurance": "0.59",
+          "remaining_capital": "1638.69"
+        },
+        {
+          "number": 48,
+          "date": null,
+          "interest": "6.12",
+          "principal": "83.37",
+          "insurance": "0.56",
+          "remaining_capital": "1555.32"
+        },
+        {
+          "number": 49,
+          "date": null,
+          "interest": "5.81",
+          "principal": "83.68",
+          "insurance": "0.53",
+          "remaining_capital": "1471.64"
+        },
+        {
+          "number": 50,
+          "date": null,
+          "interest": "5.49",
+          "principal": "84.00",
+          "insurance": "0.50",
+          "remaining_capital": "1387.64"
+        },
+        {
+          "number": 51,
+          "date": null,
+          "interest": "5.18",
+          "principal": "84.31",
+          "insurance": "0.47",
+          "remaining_capital": "1303.33"
+        },
+        {
+          "number": 52,
+          "date": null,
+          "interest": "4.87",
+          "principal": "84.62",
+          "insurance": "0.45",
+          "remaining_capital": "1218.71"
+        },
+        {
+          "number": 53,
+          "date": null,
+          "interest": "4.55",
+          "principal": "84.94",
+          "insurance": "0.42",
+          "remaining_capital": "1133.77"
+        },
+        {
+          "number": 54,
+          "date": null,
+          "interest": "4.23",
+          "principal": "85.26",
+          "insurance": "0.39",
+          "remaining_capital": "1048.51"
+        },
+        {
+          "number": 55,
+          "date": null,
+          "interest": "3.91",
+          "principal": "85.58",
+          "insurance": "0.36",
+          "remaining_capital": "962.93"
+        },
+        {
+          "number": 56,
+          "date": null,
+          "interest": "3.59",
+          "principal": "85.90",
+          "insurance": "0.33",
+          "remaining_capital": "877.03"
+        },
+        {
+          "number": 57,
+          "date": null,
+          "interest": "3.27",
+          "principal": "86.22",
+          "insurance": "0.30",
+          "remaining_capital": "790.81"
+        },
+        {
+          "number": 58,
+          "date": null,
+          "interest": "2.95",
+          "principal": "86.54",
+          "insurance": "0.27",
+          "remaining_capital": "704.27"
+        },
+        {
+          "number": 59,
+          "date": null,
+          "interest": "2.63",
+          "principal": "86.86",
+          "insurance": "0.24",
+          "remaining_capital": "617.41"
+        },
+        {
+          "number": 60,
+          "date": null,
+          "interest": "2.30",
+          "principal": "87.19",
+          "insurance": "0.21",
+          "remaining_capital": "530.22"
+        },
+        {
+          "number": 61,
+          "date": null,
+          "interest": "1.98",
+          "principal": "87.51",
+          "insurance": "0.18",
+          "remaining_capital": "442.71"
+        },
+        {
+          "number": 62,
+          "date": null,
+          "interest": "1.65",
+          "principal": "87.84",
+          "insurance": "0.15",
+          "remaining_capital": "354.87"
+        },
+        {
+          "number": 63,
+          "date": null,
+          "interest": "1.32",
+          "principal": "88.17",
+          "insurance": "0.12",
+          "remaining_capital": "266.70"
+        },
+        {
+          "number": 64,
+          "date": null,
+          "interest": "1.00",
+          "principal": "88.49",
+          "insurance": "0.09",
+          "remaining_capital": "178.21"
+        },
+        {
+          "number": 65,
+          "date": null,
+          "interest": "0.67",
+          "principal": "88.82",
+          "insurance": "0.06",
+          "remaining_capital": "89.39"
+        },
+        {
+          "number": 66,
+          "date": null,
+          "interest": "0.33",
+          "principal": "89.39",
+          "insurance": "0.03",
+          "remaining_capital": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "terms": {
+          "principal": "38896.50",
+          "rate": "0.04",
+          "months": 6,
+          "monthly_payment": "6558.59",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "number": 1,
+          "date": null,
+          "interest": "129.66",
+          "principal": "6428.93",
+          "insurance": "0",
+          "remaining_capital": "32467.57"
+        },
+        {
+          "number": 2,
+          "date": null,
+          "interest": "108.23",
+          "principal": "6450.36",
+          "insurance": "0",
+          "remaining_capital": "26017.21"
+        },
+        {
+          "number": 3,
+          "date": null,
+          "interest": "86.72",
+          "principal": "6471.87",
+          "insurance": "0",
+          "remaining_capital": "19545.34"
+        },
+        {
+          "number": 4,
+          "date": null,
+          "interest": "65.15",
+          "principal": "6493.44",
+          "insurance": "0",
+          "remaining_capital": "13051.90"
+        },
+        {
+          "number": 5,
+          "date": null,
+          "interest": "43.51",
+          "principal": "6515.08",
+          "insurance": "0",
+          "remaining_capital": "6536.82"
+        },
+        {
+          "number": 6,
+          "date": null,
+          "interest": "21.79",
+          "principal": "6536.82",
+          "insurance": "0",
+          "remaining_capital": "0.00"
+        }
+      ]
+    }
+  ]
+}

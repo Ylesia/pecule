@@ -1,0 +1,1745 @@
+{
+  "function": "rental::year_count",
+  "reference": "locatif.calculs.nombre_annees",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "3505.61",
+          "unfurnished_rent": "399.52",
+          "furnished_rent": "2079.02",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "708.99",
+          "property_tax": "486.32",
+          "landlord_insurance": "115.63",
+          "management_rate": "0.0368",
+          "rent_guarantee_rate": "0.0293",
+          "maintenance_rate": "0.0328",
+          "yearly_maintenance": "123.79",
+          "cfe": "384.22",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "648.86",
+          "accountant_fee": "270.87",
+          "rent_growth": "0.0025",
+          "cost_growth": "0.0213",
+          "marginal_tax_rate": "0",
+          "land_share": "0.0967",
+          "building_years": 33,
+          "furniture_years": 8,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": null,
+          "property_mode": "purchase",
+          "price": "295634",
+          "agency_fee": "11944.5",
+          "notary_rate": "0.0381",
+          "bank_fees": "149.33",
+          "down_payment": "34355.52",
+          "nominal_rate": "0.0113",
+          "duration_months": 240,
+          "insurance_rate": "0.0044"
+        },
+        "start_year": 2030
+      },
+      "expected": 20
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "401.81",
+          "furnished_rent": "576.16",
+          "vacancy_months": "1.5",
+          "non_recoverable_condo_fees": "737.81",
+          "property_tax": "1154.65",
+          "landlord_insurance": "80.72",
+          "management_rate": "0.0177",
+          "rent_guarantee_rate": "0.0153",
+          "maintenance_rate": "0.03",
+          "yearly_maintenance": "37.05",
+          "cfe": "238.56",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "108.88",
+          "accountant_fee": "536.36",
+          "rent_growth": "0.0072",
+          "cost_growth": "0.0293",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.1861",
+          "building_years": 40,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": null,
+          "property_mode": "purchase",
+          "price": "83707",
+          "agency_fee": "0",
+          "notary_rate": "0.0624",
+          "bank_fees": "156.42",
+          "down_payment": "900000",
+          "nominal_rate": "0.0446",
+          "duration_months": 300,
+          "insurance_rate": "0.0037"
+        },
+        "start_year": 2030
+      },
+      "expected": 25
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "assumptions": {
+          "works": "25989.81",
+          "furniture": "1761.3",
+          "unfurnished_rent": "678.43",
+          "furnished_rent": "988",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "590.95",
+          "property_tax": "1771.16",
+          "landlord_insurance": "140.32",
+          "management_rate": "0.0044",
+          "rent_guarantee_rate": "0.0045",
+          "maintenance_rate": "0.0306",
+          "yearly_maintenance": "11.47",
+          "cfe": "163.34",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "675.8",
+          "accountant_fee": "246.69",
+          "rent_growth": "0.0204",
+          "cost_growth": "0.0259",
+          "marginal_tax_rate": "0",
+          "land_share": "0.1615",
+          "building_years": 33,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "230865.23",
+            "costs": "886.76"
+          },
+          "property_mode": "purchase",
+          "price": "167952",
+          "agency_fee": "5783.89",
+          "notary_rate": "0.0608",
+          "bank_fees": "808.89",
+          "down_payment": "0",
+          "nominal_rate": "0.0416",
+          "duration_months": 240,
+          "insurance_rate": "0.004"
+        },
+        "start_year": 2030
+      },
+      "expected": 20
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "2172.85",
+          "unfurnished_rent": "1116.39",
+          "furnished_rent": "317.09",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "828.3",
+          "property_tax": "954.88",
+          "landlord_insurance": "92.99",
+          "management_rate": "0.072",
+          "rent_guarantee_rate": "0.029",
+          "maintenance_rate": "0.0413",
+          "yearly_maintenance": "646.62",
+          "cfe": "384.13",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "210.05",
+          "accountant_fee": "324.8",
+          "rent_growth": "0.0088",
+          "cost_growth": "0.0217",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.0936",
+          "building_years": 33,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0.0014",
+          "sale": null,
+          "property_mode": "purchase",
+          "price": "235095",
+          "agency_fee": "0",
+          "notary_rate": "0.0534",
+          "bank_fees": "153.39",
+          "down_payment": "900000",
+          "nominal_rate": "0.0426",
+          "duration_months": 120,
+          "insurance_rate": "0.002"
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "assumptions": {
+          "works": "22226.12",
+          "furniture": "2560.51",
+          "unfurnished_rent": "1218.89",
+          "furnished_rent": "529.4",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "940.12",
+          "property_tax": "357.57",
+          "landlord_insurance": "141.55",
+          "management_rate": "0.0526",
+          "rent_guarantee_rate": "0.0108",
+          "maintenance_rate": "0.0119",
+          "yearly_maintenance": "406.18",
+          "cfe": "356.85",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "835.43",
+          "accountant_fee": "205.65",
+          "rent_growth": "0.0144",
+          "cost_growth": "0.0193",
+          "marginal_tax_rate": "0",
+          "land_share": "0.0592",
+          "building_years": 33,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2039,
+            "price": "355000",
+            "costs": "9100"
+          },
+          "property_mode": "purchase",
+          "price": "394488",
+          "agency_fee": "7589.44",
+          "notary_rate": "0.0418",
+          "bank_fees": "638.58",
+          "down_payment": "39504.54",
+          "nominal_rate": "0.0194",
+          "duration_months": 240,
+          "insurance_rate": "0.0041"
+        },
+        "start_year": 2030
+      },
+      "expected": 20
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "5187.17",
+          "unfurnished_rent": "512.26",
+          "furnished_rent": "769.8",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "1056.2",
+          "property_tax": "1581.86",
+          "landlord_insurance": "114.02",
+          "management_rate": "0.0618",
+          "rent_guarantee_rate": "0.0349",
+          "maintenance_rate": "0.0394",
+          "yearly_maintenance": "584.23",
+          "cfe": "275.79",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "526.28",
+          "accountant_fee": "460.97",
+          "rent_growth": "0.0004",
+          "cost_growth": "0.0178",
+          "marginal_tax_rate": "0",
+          "land_share": "0.2945",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "-0.004",
+          "sale": {
+            "year": 2032,
+            "price": null,
+            "costs": "0"
+          },
+          "property_mode": "purchase",
+          "price": "184617",
+          "agency_fee": "0",
+          "notary_rate": "0.0778",
+          "bank_fees": "708.62",
+          "down_payment": "47765.72",
+          "nominal_rate": "0.0091",
+          "duration_months": 240,
+          "insurance_rate": "0.0028"
+        },
+        "start_year": 2030
+      },
+      "expected": 20
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "1391.54",
+          "furnished_rent": "646.42",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "693.91",
+          "property_tax": "673.38",
+          "landlord_insurance": "84.48",
+          "management_rate": "0.0409",
+          "rent_guarantee_rate": "0.0035",
+          "maintenance_rate": "0.0226",
+          "yearly_maintenance": "384.34",
+          "cfe": "423.66",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "691.67",
+          "accountant_fee": "584.27",
+          "rent_growth": "0.0208",
+          "cost_growth": "0.007",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.0688",
+          "building_years": 33,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0.0044",
+          "sale": {
+            "year": 2030,
+            "price": "495407.66",
+            "costs": "750.91"
+          },
+          "property_mode": "purchase",
+          "price": "413442",
+          "agency_fee": "0",
+          "notary_rate": "0.0638",
+          "bank_fees": "936.62",
+          "down_payment": "55102.35",
+          "nominal_rate": "0.0073",
+          "duration_months": 84,
+          "insurance_rate": "0.0006"
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "assumptions": {
+          "works": "1243.46",
+          "furniture": "0",
+          "unfurnished_rent": "1615.75",
+          "furnished_rent": "964.15",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "244.15",
+          "property_tax": "1475.64",
+          "landlord_insurance": "189.88",
+          "management_rate": "0.0102",
+          "rent_guarantee_rate": "0.0126",
+          "maintenance_rate": "0.0423",
+          "yearly_maintenance": "250.11",
+          "cfe": "374.86",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "193.25",
+          "accountant_fee": "193.85",
+          "rent_growth": "0.0051",
+          "cost_growth": "0.0084",
+          "marginal_tax_rate": "0.41",
+          "land_share": "0.0782",
+          "building_years": 40,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0.0148",
+          "sale": {
+            "year": 2030,
+            "price": "637006.85",
+            "costs": "5571.89"
+          },
+          "property_mode": "purchase",
+          "price": "250466",
+          "agency_fee": "0",
+          "notary_rate": "0.0394",
+          "bank_fees": "139.47",
+          "down_payment": "0",
+          "nominal_rate": "0.0263",
+          "duration_months": 84,
+          "insurance_rate": "0.0009"
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "429.78",
+          "furnished_rent": "1050.59",
+          "vacancy_months": "0.25",
+          "non_recoverable_condo_fees": "1167",
+          "property_tax": "1432.86",
+          "landlord_insurance": "128.11",
+          "management_rate": "0.071",
+          "rent_guarantee_rate": "0.0011",
+          "maintenance_rate": "0.0271",
+          "yearly_maintenance": "258.94",
+          "cfe": "425.48",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "425.29",
+          "accountant_fee": "334.1",
+          "rent_growth": "0.0211",
+          "cost_growth": "0.0233",
+          "marginal_tax_rate": "0",
+          "land_share": "0.1118",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2033,
+            "price": null,
+            "costs": "0"
+          },
+          "property_mode": "purchase",
+          "price": "91807",
+          "agency_fee": "11646.07",
+          "notary_rate": "0.0223",
+          "bank_fees": "151.98",
+          "down_payment": "0",
+          "nominal_rate": "0.0311",
+          "duration_months": 240,
+          "insurance_rate": "0.0018"
+        },
+        "start_year": 2030
+      },
+      "expected": 20
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "1183.04",
+          "furnished_rent": "330.74",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "1127.67",
+          "property_tax": "1478.9",
+          "landlord_insurance": "110.09",
+          "management_rate": "0.0611",
+          "rent_guarantee_rate": "0.0097",
+          "maintenance_rate": "0.0358",
+          "yearly_maintenance": "689.83",
+          "cfe": "292.93",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "495.14",
+          "accountant_fee": "63.86",
+          "rent_growth": "0.0022",
+          "cost_growth": "0.0037",
+          "marginal_tax_rate": "0",
+          "land_share": "0.2144",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0",
+          "sale": null,
+          "property_mode": "purchase",
+          "price": "120835",
+          "agency_fee": "5967.43",
+          "notary_rate": "0.0217",
+          "bank_fees": "1330.28",
+          "down_payment": "0",
+          "nominal_rate": "0.0337",
+          "duration_months": 145,
+          "insurance_rate": "0.0001"
+        },
+        "start_year": 2030
+      },
+      "expected": 13
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "assumptions": {
+          "works": "14002.61",
+          "furniture": "0",
+          "unfurnished_rent": "901.14",
+          "furnished_rent": "1921.64",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "716.19",
+          "property_tax": "1777.53",
+          "landlord_insurance": "219.41",
+          "management_rate": "0.0449",
+          "rent_guarantee_rate": "0.0285",
+          "maintenance_rate": "0.033",
+          "yearly_maintenance": "651.2",
+          "cfe": "297.81",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "608.49",
+          "accountant_fee": "219.93",
+          "rent_growth": "0.0107",
+          "cost_growth": "0.0319",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.2299",
+          "building_years": 40,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "180005.04",
+            "costs": "7237.73"
+          },
+          "property_mode": "owned",
+          "market_value": "218880",
+          "purchase_price": "99377",
+          "purchase_date": "2002-08-07",
+          "actual_purchase_costs": null,
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "0",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0",
+              "monthly_payment": "100",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "22000",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "150000",
+              "duration_months": 180,
+              "first_payment_on": "2030-06-10",
+              "rate": "0.0275",
+              "monthly_payment": null,
+              "monthly_insurance": "31.25",
+              "insurance_growth": "-0.01"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 16
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "assumptions": {
+          "works": "24740.87",
+          "furniture": "705.25",
+          "unfurnished_rent": "1651.27",
+          "furnished_rent": "1780.42",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "511.08",
+          "property_tax": "795.87",
+          "landlord_insurance": "113.76",
+          "management_rate": "0.0693",
+          "rent_guarantee_rate": "0.0081",
+          "maintenance_rate": "0.0225",
+          "yearly_maintenance": "204.54",
+          "cfe": "79.65",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "664.1",
+          "accountant_fee": "628.56",
+          "rent_growth": "0.0237",
+          "cost_growth": "0.0121",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.2664",
+          "building_years": 33,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0.0333",
+          "sale": null,
+          "property_mode": "owned",
+          "market_value": "101237",
+          "purchase_price": "292254",
+          "purchase_date": "2026-05-01",
+          "actual_purchase_costs": null,
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "22000",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "assumptions": {
+          "works": "8716.08",
+          "furniture": "0",
+          "unfurnished_rent": "1353.9",
+          "furnished_rent": "2022.22",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "527.74",
+          "property_tax": "281.33",
+          "landlord_insurance": "202.71",
+          "management_rate": "0.0219",
+          "rent_guarantee_rate": "0.0255",
+          "maintenance_rate": "0.0363",
+          "yearly_maintenance": "100.72",
+          "cfe": "69.03",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "792.55",
+          "accountant_fee": "644.67",
+          "rent_growth": "0.0045",
+          "cost_growth": "0.0266",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.1981",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0.006",
+          "sale": {
+            "year": 2039,
+            "price": "355000",
+            "costs": "9100"
+          },
+          "property_mode": "owned",
+          "market_value": "406039",
+          "purchase_price": "277182",
+          "purchase_date": "1997-07-10",
+          "actual_purchase_costs": null,
+          "works_done": "0",
+          "was_main_home": true,
+          "loans": [
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "0",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0",
+              "monthly_payment": "100",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "61000",
+              "duration_months": 60,
+              "first_payment_on": "2028-08-05",
+              "rate": "0.031",
+              "monthly_payment": "1097.60",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 36,
+              "first_payment_on": "2031-01-15",
+              "rate": "0",
+              "monthly_payment": "0",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "assumptions": {
+          "works": "1621.12",
+          "furniture": "7343",
+          "unfurnished_rent": "1692.7",
+          "furnished_rent": "420.67",
+          "vacancy_months": "1",
+          "non_recoverable_condo_fees": "355.48",
+          "property_tax": "425.41",
+          "landlord_insurance": "171.4",
+          "management_rate": "0.0242",
+          "rent_guarantee_rate": "0.0058",
+          "maintenance_rate": "0.0221",
+          "yearly_maintenance": "466.04",
+          "cfe": "130.09",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "274.41",
+          "accountant_fee": "569.34",
+          "rent_growth": "0.0138",
+          "cost_growth": "0.0325",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.0532",
+          "building_years": 33,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0.0094",
+          "sale": {
+            "year": 2030,
+            "price": "657807.22",
+            "costs": "7898.5"
+          },
+          "property_mode": "owned",
+          "market_value": "363497",
+          "purchase_price": "145568",
+          "purchase_date": "2025-07-02",
+          "actual_purchase_costs": null,
+          "works_done": "29713.56",
+          "was_main_home": false,
+          "loans": []
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "assumptions": {
+          "works": "4484.15",
+          "furniture": "0",
+          "unfurnished_rent": "981.29",
+          "furnished_rent": "692.66",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "337.41",
+          "property_tax": "1649.68",
+          "landlord_insurance": "81.08",
+          "management_rate": "0.0113",
+          "rent_guarantee_rate": "0.0256",
+          "maintenance_rate": "0.0356",
+          "yearly_maintenance": "465.94",
+          "cfe": "175.39",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "264.32",
+          "accountant_fee": "460.62",
+          "rent_growth": "0.004",
+          "cost_growth": "0.0229",
+          "marginal_tax_rate": "0.41",
+          "land_share": "0.2543",
+          "building_years": 40,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0.0072",
+          "sale": {
+            "year": 2030,
+            "price": "277169.79",
+            "costs": "1061.66"
+          },
+          "property_mode": "owned",
+          "market_value": "199050",
+          "purchase_price": "195606",
+          "purchase_date": "2026-10-19",
+          "actual_purchase_costs": null,
+          "works_done": "28939.53",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "0",
+              "duration_months": 30,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "22000",
+              "remaining_capital_on": "2029-12-31",
+              "rate": "0",
+              "monthly_payment": "410.33",
+              "monthly_insurance": "6",
+              "insurance_growth": "0.05"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "8843.34",
+          "unfurnished_rent": "827.59",
+          "furnished_rent": "953.72",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "752.3",
+          "property_tax": "853.17",
+          "landlord_insurance": "220.09",
+          "management_rate": "0.0825",
+          "rent_guarantee_rate": "0.0089",
+          "maintenance_rate": "0.0274",
+          "yearly_maintenance": "515.87",
+          "cfe": "157.93",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "424.83",
+          "accountant_fee": "175.67",
+          "rent_growth": "0.0182",
+          "cost_growth": "0.0046",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.1893",
+          "building_years": 40,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2031,
+            "price": null,
+            "costs": "0"
+          },
+          "property_mode": "owned",
+          "market_value": "123319",
+          "purchase_price": "135970",
+          "purchase_date": "2003-09-19",
+          "actual_purchase_costs": "21698.98",
+          "works_done": "46546.52",
+          "was_main_home": false,
+          "loans": []
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "1408.84",
+          "furnished_rent": "1737.78",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "918.93",
+          "property_tax": "1540.6",
+          "landlord_insurance": "97",
+          "management_rate": "0.027",
+          "rent_guarantee_rate": "0.0175",
+          "maintenance_rate": "0.0127",
+          "yearly_maintenance": "243.14",
+          "cfe": "13.28",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "171.27",
+          "accountant_fee": "233.09",
+          "rent_growth": "0.0014",
+          "cost_growth": "0.0325",
+          "marginal_tax_rate": "0.41",
+          "land_share": "0.2481",
+          "building_years": 40,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0.0247",
+          "sale": {
+            "year": 2039,
+            "price": "355000",
+            "costs": "9100"
+          },
+          "property_mode": "owned",
+          "market_value": "447927",
+          "purchase_price": "172899",
+          "purchase_date": "2011-07-22",
+          "actual_purchase_costs": "22062.82",
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 0,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "61000",
+              "duration_months": 60,
+              "first_payment_on": "2028-08-05",
+              "rate": "0.031",
+              "monthly_payment": "1097.60",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "assumptions": {
+          "works": "3355.15",
+          "furniture": "3220.08",
+          "unfurnished_rent": "296.07",
+          "furnished_rent": "577.02",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "106.71",
+          "property_tax": "240.86",
+          "landlord_insurance": "225.29",
+          "management_rate": "0.0816",
+          "rent_guarantee_rate": "0.0073",
+          "maintenance_rate": "0.0182",
+          "yearly_maintenance": "347.05",
+          "cfe": "72.12",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "753.66",
+          "accountant_fee": "544.68",
+          "rent_growth": "0.0061",
+          "cost_growth": "0.0166",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.1471",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": null,
+          "property_mode": "owned",
+          "market_value": "200019",
+          "purchase_price": "90805",
+          "purchase_date": "2018-08-01",
+          "actual_purchase_costs": "10788.18",
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "22000",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0.018",
+              "monthly_payment": "410.33",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 30,
+              "first_payment_on": null,
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "0",
+              "remaining_capital_on": "2030-02-28",
+              "rate": "0",
+              "monthly_payment": "100",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "1766.53",
+          "unfurnished_rent": "522.16",
+          "furnished_rent": "1563.88",
+          "vacancy_months": "1",
+          "non_recoverable_condo_fees": "241.02",
+          "property_tax": "692.84",
+          "landlord_insurance": "146.06",
+          "management_rate": "0.0406",
+          "rent_guarantee_rate": "0.0344",
+          "maintenance_rate": "0.0169",
+          "yearly_maintenance": "367.31",
+          "cfe": "171.91",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "389.37",
+          "accountant_fee": "569.51",
+          "rent_growth": "0.0111",
+          "cost_growth": "0.0008",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.0851",
+          "building_years": 40,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "230732.63",
+            "costs": "276.94"
+          },
+          "property_mode": "owned",
+          "market_value": "395556",
+          "purchase_price": "258208",
+          "purchase_date": "2010-05-14",
+          "actual_purchase_costs": "6256.83",
+          "works_done": "49342.7",
+          "was_main_home": true,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 36,
+              "first_payment_on": "2031-01-15",
+              "rate": "0",
+              "monthly_payment": "700",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "assumptions": {
+          "works": "9800.44",
+          "furniture": "0",
+          "unfurnished_rent": "556.6",
+          "furnished_rent": "805.65",
+          "vacancy_months": "0.5",
+          "non_recoverable_condo_fees": "717.27",
+          "property_tax": "450.07",
+          "landlord_insurance": "193.47",
+          "management_rate": "0.0157",
+          "rent_guarantee_rate": "0.0335",
+          "maintenance_rate": "0.0281",
+          "yearly_maintenance": "583.32",
+          "cfe": "129.54",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "111.14",
+          "accountant_fee": "67.49",
+          "rent_growth": "0.0084",
+          "cost_growth": "0.0194",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.2735",
+          "building_years": 25,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "432596.79",
+            "costs": "8125.12"
+          },
+          "property_mode": "owned",
+          "market_value": "127872",
+          "purchase_price": "193770",
+          "purchase_date": "1996-08-27",
+          "actual_purchase_costs": "10635.04",
+          "works_done": "15339.46",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 0,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "bravo",
+              "kind": "balance",
+              "remaining_capital": "22000",
+              "remaining_capital_on": null,
+              "rate": "0",
+              "monthly_payment": "410.33",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "assumptions": {
+          "works": "9165.24",
+          "furniture": "0",
+          "unfurnished_rent": "1382.94",
+          "furnished_rent": "678.82",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "1022.81",
+          "property_tax": "232.33",
+          "landlord_insurance": "227.16",
+          "management_rate": "0.0007",
+          "rent_guarantee_rate": "0.029",
+          "maintenance_rate": "0.0142",
+          "yearly_maintenance": "32.93",
+          "cfe": "165.7",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "669.16",
+          "accountant_fee": "337.85",
+          "rent_growth": "0.0057",
+          "cost_growth": "0.0199",
+          "marginal_tax_rate": "0.41",
+          "land_share": "0.2618",
+          "building_years": 33,
+          "furniture_years": 5,
+          "works_years": 9,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0",
+          "sale": null,
+          "property_mode": "owned",
+          "market_value": "289475",
+          "purchase_price": "116912",
+          "purchase_date": "2009-09-06",
+          "actual_purchase_costs": "20677.45",
+          "works_done": "26651.36",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 30,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": "20",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "61000",
+              "duration_months": 60,
+              "first_payment_on": "2028-08-05",
+              "rate": "0.031",
+              "monthly_payment": "1101.50",
+              "monthly_insurance": "9",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "84000",
+              "duration_months": 96,
+              "first_payment_on": "2026-03-31",
+              "rate": "0.0215",
+              "monthly_payment": null,
+              "monthly_insurance": "17.40",
+              "insurance_growth": "0.03"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "0",
+          "unfurnished_rent": "618.13",
+          "furnished_rent": "1528.74",
+          "vacancy_months": "1.5",
+          "non_recoverable_condo_fees": "33.86",
+          "property_tax": "1067.92",
+          "landlord_insurance": "201.93",
+          "management_rate": "0.0811",
+          "rent_guarantee_rate": "0.0285",
+          "maintenance_rate": "0.0135",
+          "yearly_maintenance": "689.55",
+          "cfe": "241.43",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "703.75",
+          "accountant_fee": "446.16",
+          "rent_growth": "0.0176",
+          "cost_growth": "0.0197",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.2391",
+          "building_years": 25,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "335037.73",
+            "costs": "2380.88"
+          },
+          "property_mode": "owned",
+          "market_value": "465787",
+          "purchase_price": "106291",
+          "purchase_date": "2027-11-17",
+          "actual_purchase_costs": null,
+          "works_done": "9546.21",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "84000",
+              "duration_months": 96,
+              "first_payment_on": "2026-03-31",
+              "rate": "0.0215",
+              "monthly_payment": null,
+              "monthly_insurance": "17.40",
+              "insurance_growth": "0.03"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "assumptions": {
+          "works": "17440",
+          "furniture": "0",
+          "unfurnished_rent": "1206.1",
+          "furnished_rent": "766.97",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "575.89",
+          "property_tax": "542.64",
+          "landlord_insurance": "101.14",
+          "management_rate": "0.009",
+          "rent_guarantee_rate": "0.0191",
+          "maintenance_rate": "0.0147",
+          "yearly_maintenance": "644.02",
+          "cfe": "90.01",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "388.7",
+          "accountant_fee": "214.79",
+          "rent_growth": "0.0137",
+          "cost_growth": "0.0298",
+          "marginal_tax_rate": "0.29",
+          "land_share": "0.1044",
+          "building_years": 33,
+          "furniture_years": 5,
+          "works_years": 14,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0",
+          "sale": {
+            "year": 2031,
+            "price": null,
+            "costs": "0"
+          },
+          "property_mode": "owned",
+          "market_value": "243157",
+          "purchase_price": "73877",
+          "purchase_date": "1998-10-12",
+          "actual_purchase_costs": null,
+          "works_done": "0",
+          "was_main_home": true,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 30,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": "20",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "61000",
+              "duration_months": 60,
+              "first_payment_on": "2028-08-05",
+              "rate": "0.031",
+              "monthly_payment": "1101.50",
+              "monthly_insurance": "9",
+              "insurance_growth": "0"
+            },
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "61000",
+              "duration_months": 60,
+              "first_payment_on": "2028-08-05",
+              "rate": "0.031",
+              "monthly_payment": "1097.60",
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "5158.25",
+          "unfurnished_rent": "730.03",
+          "furnished_rent": "883.55",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "1114.69",
+          "property_tax": "813.05",
+          "landlord_insurance": "198.34",
+          "management_rate": "0.0562",
+          "rent_guarantee_rate": "0.0345",
+          "maintenance_rate": "0.0221",
+          "yearly_maintenance": "556.4",
+          "cfe": "311.58",
+          "cfe_exempt_first_year": true,
+          "recoverable_charges": "67.33",
+          "accountant_fee": "117.58",
+          "rent_growth": "0.0193",
+          "cost_growth": "0.0258",
+          "marginal_tax_rate": "0",
+          "land_share": "0.1143",
+          "building_years": 33,
+          "furniture_years": 8,
+          "works_years": 9,
+          "components": null,
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "0",
+          "sale": {
+            "year": 2030,
+            "price": "518887.31",
+            "costs": "5009.07"
+          },
+          "property_mode": "owned",
+          "market_value": "267118",
+          "purchase_price": "147586",
+          "purchase_date": "2003-11-15",
+          "actual_purchase_costs": null,
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "0",
+              "duration_months": 30,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "987.99",
+          "unfurnished_rent": "688.01",
+          "furnished_rent": "733.71",
+          "vacancy_months": "1.25",
+          "non_recoverable_condo_fees": "1044.16",
+          "property_tax": "909.95",
+          "landlord_insurance": "203.81",
+          "management_rate": "0.0385",
+          "rent_guarantee_rate": "0.018",
+          "maintenance_rate": "0.0077",
+          "yearly_maintenance": "64.23",
+          "cfe": "249.26",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "54.24",
+          "accountant_fee": "340.1",
+          "rent_growth": "0.0112",
+          "cost_growth": "0.0018",
+          "marginal_tax_rate": "0.11",
+          "land_share": "0.1235",
+          "building_years": 40,
+          "furniture_years": 8,
+          "works_years": 14,
+          "components": [
+            {
+              "share": "0.5",
+              "years": 45
+            },
+            {
+              "share": "0.2",
+              "years": 22
+            },
+            {
+              "share": "0.2",
+              "years": 12
+            },
+            {
+              "share": "0.1",
+              "years": 0
+            }
+          ],
+          "alternative_marginal_tax_rate": null,
+          "property_growth": "0.0129",
+          "sale": null,
+          "property_mode": "owned",
+          "market_value": "391153",
+          "purchase_price": "110942",
+          "purchase_date": "2016-12-16",
+          "actual_purchase_costs": "27034.01",
+          "works_done": "0",
+          "was_main_home": false,
+          "loans": []
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "assumptions": {
+          "works": "0",
+          "furniture": "5041.44",
+          "unfurnished_rent": "259.71",
+          "furnished_rent": "1557.02",
+          "vacancy_months": "0",
+          "non_recoverable_condo_fees": "527.29",
+          "property_tax": "1105.57",
+          "landlord_insurance": "137.03",
+          "management_rate": "0.0561",
+          "rent_guarantee_rate": "0.0173",
+          "maintenance_rate": "0.0453",
+          "yearly_maintenance": "289.72",
+          "cfe": "299.8",
+          "cfe_exempt_first_year": false,
+          "recoverable_charges": "514.81",
+          "accountant_fee": "393.2",
+          "rent_growth": "0.0244",
+          "cost_growth": "0.0319",
+          "marginal_tax_rate": "0",
+          "land_share": "0.243",
+          "building_years": 25,
+          "furniture_years": 8,
+          "works_years": 14,
+          "components": null,
+          "alternative_marginal_tax_rate": "0.35",
+          "property_growth": "-0.0045",
+          "sale": {
+            "year": 2039,
+            "price": "355000",
+            "costs": "9100"
+          },
+          "property_mode": "owned",
+          "market_value": "147158",
+          "purchase_price": "78250",
+          "purchase_date": "2007-02-07",
+          "actual_purchase_costs": "7158.91",
+          "works_done": "2241.18",
+          "was_main_home": true,
+          "loans": [
+            {
+              "label": "alpha",
+              "kind": "offer",
+              "capital": "15000",
+              "duration_months": 0,
+              "first_payment_on": "2031-01-15",
+              "rate": "0.05",
+              "monthly_payment": null,
+              "monthly_insurance": "0",
+              "insurance_growth": "0"
+            }
+          ]
+        },
+        "start_year": 2030
+      },
+      "expected": 10
+    }
+  ]
+}

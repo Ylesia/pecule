@@ -1,0 +1,82 @@
+{
+  "function": "income_tax::default_year",
+  "reference": "impots.parametres.annee_par_defaut",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "years": []
+      },
+      "expected": null
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "years": [
+          [
+            2030,
+            false
+          ]
+        ]
+      },
+      "expected": 2030
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "years": [
+          [
+            2031,
+            true
+          ],
+          [
+            2030,
+            false
+          ],
+          [
+            2029,
+            false
+          ]
+        ]
+      },
+      "expected": 2030
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "years": [
+          [
+            2032,
+            true
+          ],
+          [
+            2031,
+            true
+          ]
+        ]
+      },
+      "expected": 2031
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "years": [
+          [
+            2030,
+            false
+          ],
+          [
+            2031,
+            true
+          ],
+          [
+            2032,
+            false
+          ]
+        ]
+      },
+      "expected": 2032
+    }
+  ]
+}

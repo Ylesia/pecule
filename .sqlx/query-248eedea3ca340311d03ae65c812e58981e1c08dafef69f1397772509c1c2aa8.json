@@ -1,0 +1,66 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT l.attempted_at AS \"attempted_at: SqlTimestamp\", u.username AS \"username?\",\n                  l.address, l.outcome AS \"outcome: LoginOutcome\"\n           FROM login_log l LEFT JOIN users u ON u.id = l.user_id\n           WHERE $1 = '' OR l.outcome = $1\n           ORDER BY l.attempted_at DESC, l.id DESC LIMIT $2 OFFSET $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attempted_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "login_log",
+            "name": "attempted_at"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "username?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_log",
+            "name": "address"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "outcome: LoginOutcome",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "login_log",
+            "name": "outcome"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "248eedea3ca340311d03ae65c812e58981e1c08dafef69f1397772509c1c2aa8"
+}

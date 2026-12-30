@@ -1,0 +1,579 @@
+{
+  "function": "rental::loans_summary",
+  "reference": "locatif.calculs.synthese_credits",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "loans": [
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "84000",
+            "duration_months": 96,
+            "first_payment_on": "2026-03-31",
+            "rate": "0.0215",
+            "monthly_payment": null,
+            "monthly_insurance": "17.40",
+            "insurance_growth": "0.03"
+          },
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "61000",
+            "duration_months": 60,
+            "first_payment_on": "2028-08-05",
+            "rate": "0.031",
+            "monthly_payment": "1101.50",
+            "monthly_insurance": "9",
+            "insurance_growth": "0"
+          },
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "61000",
+            "duration_months": 60,
+            "first_payment_on": "2028-08-05",
+            "rate": "0.031",
+            "monthly_payment": "1097.60",
+            "monthly_insurance": "0",
+            "insurance_growth": "0"
+          }
+        ],
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039
+        ]
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "payment_count": 22,
+          "interest": "2846.79",
+          "principal": "19586.99",
+          "insurance": "241.80",
+          "remaining_capital": "168417.61"
+        },
+        {
+          "year": 2029,
+          "payment_count": 36,
+          "interest": "4260.37",
+          "principal": "33567.11",
+          "insurance": "310.68",
+          "remaining_capital": "134850.50"
+        },
+        {
+          "year": 2030,
+          "payment_count": 36,
+          "interest": "3305.46",
+          "principal": "34522.02",
+          "insurance": "316.80",
+          "remaining_capital": "100328.48"
+        },
+        {
+          "year": 2031,
+          "payment_count": 36,
+          "interest": "2322.74",
+          "principal": "35504.74",
+          "insurance": "323.04",
+          "remaining_capital": "64823.74"
+        },
+        {
+          "year": 2032,
+          "payment_count": 36,
+          "interest": "1311.32",
+          "principal": "36516.16",
+          "insurance": "329.52",
+          "remaining_capital": "28307.58"
+        },
+        {
+          "year": 2033,
+          "payment_count": 26,
+          "interest": "328.61",
+          "principal": "26406.53",
+          "insurance": "291.12",
+          "remaining_capital": "1901.05"
+        },
+        {
+          "year": 2034,
+          "payment_count": 2,
+          "interest": "5.11",
+          "principal": "1901.05",
+          "insurance": "39.16",
+          "remaining_capital": "0.00"
+        },
+        {
+          "year": 2035,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2036,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2037,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2038,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2039,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        }
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "loans": [
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "15000",
+            "duration_months": 36,
+            "first_payment_on": "2031-01-15",
+            "rate": "0",
+            "monthly_payment": "700",
+            "monthly_insurance": "0",
+            "insurance_growth": "0"
+          },
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "15000",
+            "duration_months": 36,
+            "first_payment_on": "2031-01-15",
+            "rate": "0",
+            "monthly_payment": "0",
+            "monthly_insurance": "0",
+            "insurance_growth": "0"
+          },
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "15000",
+            "duration_months": 30,
+            "first_payment_on": "2031-01-15",
+            "rate": "0.05",
+            "monthly_payment": "20",
+            "monthly_insurance": "0",
+            "insurance_growth": "0"
+          }
+        ],
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039
+        ]
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "45000.00"
+        },
+        {
+          "year": 2029,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "45000.00"
+        },
+        {
+          "year": 2030,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "45000.00"
+        },
+        {
+          "year": 2031,
+          "payment_count": 36,
+          "interest": "750.00",
+          "principal": "13400.04",
+          "insurance": "0.00",
+          "remaining_capital": "31599.96"
+        },
+        {
+          "year": 2032,
+          "payment_count": 34,
+          "interest": "750.00",
+          "principal": "11600.04",
+          "insurance": "0.00",
+          "remaining_capital": "19999.92"
+        },
+        {
+          "year": 2033,
+          "payment_count": 18,
+          "interest": "375.00",
+          "principal": "19999.92",
+          "insurance": "0.00",
+          "remaining_capital": "0.00"
+        },
+        {
+          "year": 2034,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2035,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2036,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2037,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2038,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2039,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "loans": [
+          {
+            "label": "alpha",
+            "kind": "offer",
+            "capital": "150000",
+            "duration_months": 180,
+            "first_payment_on": "2030-06-10",
+            "rate": "0.0275",
+            "monthly_payment": null,
+            "monthly_insurance": "31.25",
+            "insurance_growth": "-0.01"
+          },
+          {
+            "label": "bravo",
+            "kind": "balance",
+            "remaining_capital": "22000",
+            "remaining_capital_on": "2029-12-31",
+            "rate": "0",
+            "monthly_payment": "410.33",
+            "monthly_insurance": "6",
+            "insurance_growth": "0.05"
+          },
+          {
+            "label": "bravo",
+            "kind": "balance",
+            "remaining_capital": "22000",
+            "remaining_capital_on": "2030-02-28",
+            "rate": "0.018",
+            "monthly_payment": "410.33",
+            "monthly_insurance": "0",
+            "insurance_growth": "0"
+          }
+        ],
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039
+        ]
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "194000.00"
+        },
+        {
+          "year": 2029,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "194000.00"
+        },
+        {
+          "year": 2030,
+          "payment_count": 29,
+          "interest": "2678.12",
+          "principal": "13474.65",
+          "insurance": "290.75",
+          "remaining_capital": "180525.35"
+        },
+        {
+          "year": 2031,
+          "payment_count": 36,
+          "interest": "4179.42",
+          "principal": "17883.66",
+          "insurance": "446.88",
+          "remaining_capital": "162641.69"
+        },
+        {
+          "year": 2032,
+          "payment_count": 36,
+          "interest": "3863.47",
+          "principal": "18199.61",
+          "insurance": "447.00",
+          "remaining_capital": "144442.08"
+        },
+        {
+          "year": 2033,
+          "payment_count": 36,
+          "interest": "3539.50",
+          "principal": "18523.58",
+          "insurance": "447.24",
+          "remaining_capital": "125918.50"
+        },
+        {
+          "year": 2034,
+          "payment_count": 28,
+          "interest": "3208.06",
+          "principal": "15388.44",
+          "insurance": "403.98",
+          "remaining_capital": "110530.06"
+        },
+        {
+          "year": 2035,
+          "payment_count": 12,
+          "interest": "2923.04",
+          "principal": "9292.12",
+          "insurance": "356.64",
+          "remaining_capital": "101237.94"
+        },
+        {
+          "year": 2036,
+          "payment_count": 12,
+          "interest": "2664.26",
+          "principal": "9550.90",
+          "insurance": "353.04",
+          "remaining_capital": "91687.04"
+        },
+        {
+          "year": 2037,
+          "payment_count": 12,
+          "interest": "2398.28",
+          "principal": "9816.88",
+          "insurance": "349.56",
+          "remaining_capital": "81870.16"
+        },
+        {
+          "year": 2038,
+          "payment_count": 12,
+          "interest": "2124.89",
+          "principal": "10090.27",
+          "insurance": "346.08",
+          "remaining_capital": "71779.89"
+        },
+        {
+          "year": 2039,
+          "payment_count": 12,
+          "interest": "1843.86",
+          "principal": "10371.30",
+          "insurance": "342.60",
+          "remaining_capital": "61408.59"
+        }
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "loans": [],
+        "years": [
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039
+        ]
+      },
+      "expected": [
+        {
+          "year": 2028,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2029,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2030,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2031,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2032,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2033,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2034,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2035,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2036,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2037,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2038,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        },
+        {
+          "year": 2039,
+          "payment_count": 0,
+          "interest": "0",
+          "principal": "0",
+          "insurance": "0",
+          "remaining_capital": "0"
+        }
+      ]
+    }
+  ]
+}

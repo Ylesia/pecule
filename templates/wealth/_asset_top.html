@@ -1,0 +1,31 @@
+{# Name, choice between price and value held, main figure and curve. Replaced by HTMX. #}
+<section id="curve" class="item-top">
+  <div class="item-head">
+    {{ page.item_icon(asset.icon, asset.name, 56) }}
+    <div class="item-name">
+      <h1 class="page-title">{{ asset.name }}</h1>
+      <div class="muted-text">{{ page.asset_kind(asset) }}{% if !asset.isin.is_empty() %} · {{ asset.isin }}{% endif %} · {{ asset.currency }}</div>
+      <div class="muted-text">
+        {% if asset.last_price.is_none() %}<span class="text-danger">{{ page.t("wealth.price.missing") }}</span>
+        {% else if let Some(time) = asset.last_price_at %}{{ page.with("wealth.price.of", "date", page.date_time(time)) }} ({{ page.price_age(time) }}) · {{ page.price_origin(asset) }}{% if page.has_stale_price(asset) %} · <span class="edit-text">{{ page.t("wealth.price.stale") }}</span>{% endif %}{% endif %}
+      </div>
+    </div>
+    <div class="item-actions">
+      <div class="choice-pills main-choice" role="group" aria-label="{{ page.t("wealth.asset.shown_curve") }}">{% call wealth::choices(view.curve, view.choices) %}{% endcall %}</div>
+      {% if page.is_admin() %}<a class="button" href="/admin/assets/{{ asset.id }}">{{ page.icon("edit") }} {{ page.t("wealth.action.edit") }}</a>{% endif %}
+    </div>
+  </div>
+
+  <div class="figure-block">
+    {% if view.shows_value %}
+    <div class="muted-text">{{ page.t("wealth.asset.my_value") }}</div>
+    <p class="main-figure">{% if let Some(value) = held.value_eur %}<span class="text-nowrap">{{ page.money(value) }}</span>{% else %}–{% endif %}</p>
+    {% else %}
+    <div class="muted-text">{{ page.t("wealth.price.one") }}</div>
+    <p class="main-figure">{% if let Some(price) = asset.last_price %}<span class="text-nowrap">{{ page.price_in(price, asset.currency) }}</span>{% else %}–{% endif %}</p>
+    {% endif %}
+    {% call wealth::period_change(page, view.curve) %}{% endcall %}
+    {% if view.shows_value %}{% if let Some(price) = asset.last_price %}<p class="figure-line muted-text">{{ page.with("wealth.price.present", "price", page.price_in(price, asset.currency)) }}</p>{% endif %}{% endif %}
+  </div>
+  {% call wealth::curve_block(page, view.curve) %}{% endcall %}
+</section>

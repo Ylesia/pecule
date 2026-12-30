@@ -1,0 +1,6 @@
+{% import "_info.html" as info %}
+{% import "wealth/_macros.html" as wealth %}
+{% let account = view.account() %}
+{% let is_part = true %}
+{% include "wealth/_account_top.html" %}
+{% if account.has_holdings() %}{% include "wealth/_since_start.html" %}{% include "wealth/_holdings.html" %}{% endif %}

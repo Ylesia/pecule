@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "budget/_macros.html" as budget %}
+{% block title %}{{ page.month_title(panel.month) }} · {{ page.t("module.budget") }}{% endblock %}
+{% block content %}
+{% let tab = Tab::Month %}
+<div class="budget-head">
+  {% include "budget/_head.html" %}
+  <nav class="period-choice" aria-label="{{ page.t("budget.month.change") }}">
+    <a class="icon-button" href="/budget/month/{{ page.month_code(previous) }}" title="{{ page.t("budget.month.previous") }}" aria-label="{{ page.with("budget.month.previous_label", "month", page.month_year(previous)) }}">{{ page.icon("back") }}</a>
+    <h1 class="period-title">{{ page.month_title(panel.month) }}
+      <a class="year-link" href="/budget/year/{{ panel.month.year() }}">{{ page.with("budget.month.see_year", "year", panel.month.year().to_string()) }}</a>
+    </h1>
+    <a class="icon-button" href="/budget/month/{{ page.month_code(next) }}" title="{{ page.t("budget.month.next") }}" aria-label="{{ page.with("budget.month.next_label", "month", page.month_year(next)) }}">{{ page.icon("next") }}</a>
+  </nav>
+</div>
+{# Calculated again by the server when an entry is hidden or deleted. This element stays: each
+   request sends the hidden entries, and a new one replaces the one before. #}
+<div id="month-panel" data-hiding-zone hx-target="this" hx-swap="innerHTML" hx-sync="this:replace" hx-include="#month-panel [name=hidden]">
+{% include "budget/_month_panel_content.html" %}
+</div>
+{% endblock %}

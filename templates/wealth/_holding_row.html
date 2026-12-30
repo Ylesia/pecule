@@ -1,0 +1,32 @@
+{# A holding under its account: a link to the asset. With JavaScript, its detail shows over the
+   page when it is pointed at, reached with the keyboard, or touched. #}
+{% let asset = &held.asset %}
+<li class="list-row holding-row">
+  {{ page.item_icon(asset.icon, asset.name, 38) }}
+  <div class="row-name">
+    <a class="row-link" id="holding-{{ held.holding.id }}" href="/wealth/assets/{{ asset.id }}?period={{ board.curve.period.code() }}"
+       data-holding data-edit="/wealth/holdings/{{ held.holding.id }}/edit">{{ asset.name }}</a>
+    {% if asset.last_price.is_none() %}<div class="small-text text-danger">{{ page.t("wealth.price.missing") }}</div>{% else if page.has_stale_price(asset) %}<div class="small-text edit-text">{{ page.t("wealth.price.stale") }}</div>{% endif %}
+  </div>
+  <div class="row-value">
+    <div class="amount text-nowrap">{% if let Some(value) = held.value_eur %}{{ page.money(value) }}{% else if let Some(value) = held.value %}{{ page.money_in(value, asset.currency) }}{% else %}–{% endif %}</div>
+    {% if let Some(change) = held.change %}{% call wealth::row_change(page, change, held.change_eur) %}{% endcall %}{% endif %}
+  </div>
+  {# Copied by wealth.js. #}
+  <div id="holding-{{ held.holding.id }}-detail" hidden>
+    <dl class="holding-detail">
+      <div><dt>{{ page.t("wealth.field.quantity") }}</dt><dd>{{ page.quantity(held.holding.quantity) }}</dd></div>
+      <div><dt>{{ page.t("wealth.price.one") }}</dt><dd>{% if let Some(price) = asset.last_price %}{{ page.price_in(price, asset.currency) }}{% else %}<span class="text-danger">{{ page.t("wealth.price.missing") }}</span>{% endif %}</dd></div>
+      <div><dt>{{ page.t("wealth.average_cost") }}</dt><dd>{{ page.price_in(held.holding.average_cost, asset.currency) }}</dd></div>
+      <div><dt>{{ page.t("wealth.unrealised_gain") }}</dt><dd>
+        {% if let Some(gain) = held.gain_eur %}{% call wealth::gain_text(page, gain, "EUR") %}{% endcall %}<div class="muted-text fw-normal">{{ page.t("wealth.at_rate_of_day") }}</div>
+        {% else if let Some(gain) = held.gain %}{% call wealth::gain_text(page, gain, asset.currency) %}{% endcall %}
+        {% else %}–{% endif %}
+      </dd></div>
+    </dl>
+    <p class="muted-text mb-0">
+      {% if let Some(time) = asset.last_price_at %}{{ page.price_origin(asset) }}, {{ page.price_age(time) }}{% if page.has_stale_price(asset) %} · <span class="edit-text">{{ page.t("wealth.price.stale") }}</span>{% endif %}{% else if asset.last_price.is_some() %}{{ page.t("wealth.price.without_date") }}{% endif %}
+      {% if let Some(value) = held.value %}{% if asset.currency != "EUR" %} · {{ page.with("wealth.holding.value_in", "amount", page.money_in(value, asset.currency)) }}{% if held.value_eur.is_none() %} <span class="edit-text">{{ page.t("wealth.value_not_converted") }}</span>{% endif %}{% endif %}{% endif %}
+    </p>
+  </div>
+</li>

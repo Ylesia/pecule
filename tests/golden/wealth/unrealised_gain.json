@@ -1,0 +1,64 @@
+{
+  "function": "wealth::unrealised_gain",
+  "reference": "patrimoine.calculs.plus_value_latente",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "quantity": "12.5",
+        "average_cost": "85.40",
+        "price": "98.765432"
+      },
+      "expected": {
+        "amount": "167.07",
+        "percentage": "15.65"
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "quantity": "0.00012345",
+        "average_cost": "41200",
+        "price": "60111.5"
+      },
+      "expected": {
+        "amount": "2.33",
+        "percentage": "45.78"
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "quantity": "3",
+        "average_cost": "0",
+        "price": "7.005"
+      },
+      "expected": {
+        "amount": "21.02",
+        "percentage": null
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "quantity": "10",
+        "average_cost": "5",
+        "price": null
+      },
+      "expected": null
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "quantity": "7",
+        "average_cost": "11.115",
+        "price": "9.995"
+      },
+      "expected": {
+        "amount": "-7.84",
+        "percentage": "-10.08"
+      }
+    }
+  ]
+}

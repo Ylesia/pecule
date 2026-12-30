@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT month AS \"month: SqlDate\", amount FROM budget_entries\n           WHERE recurring_entry_id = $1 AND status = 'actual' ORDER BY month DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "month"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "amount"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4af063562dde4cfc160e0c0fd4e7b0fc46d5525f8b2852fa27d9a247a9b166b7"
+}

@@ -1,0 +1,182 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.name, c.name AS category, m.name AS \"member?\", r.amount, r.frequency,\n                  s.day_of_month, r.start_month AS \"start_month: SqlDate\",\n                  r.end_month AS \"end_month: SqlDate\", r.is_active,\n                  s.decision_deadline AS \"decision_deadline: SqlDate\", s.reminder_days, s.note,\n                  s.icon_choice, s.pictogram\n           FROM subscriptions s\n           JOIN recurring_entries r ON r.id = s.recurring_entry_id\n           JOIN categories c ON c.id = r.category_id JOIN members m ON m.id = r.member_id\n           ORDER BY s.name, s.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "category",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "member?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "frequency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "frequency"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "day_of_month",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "day_of_month"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "start_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "start_month"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "end_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "end_month"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "decision_deadline: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "decision_deadline"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "reminder_days",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "reminder_days"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "icon_choice",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "icon_choice"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "pictogram",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "pictogram"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "826f3839cae5ed1fbcaa53244594da63a072eab3789246ea1dfac521058446bb"
+}

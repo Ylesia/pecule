@@ -1,0 +1,6504 @@
+{
+  "function": "budget::year_grid",
+  "reference": "budget.calculs.grille_annee",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "empty",
+      "input": {
+        "entries": [],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "not_started",
+      "input": {
+        "entries": [
+          {
+            "amount": "983.01",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "439.47",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "1737.91",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2780.19",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "2710.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2606.13",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2919.16",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "1130.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2179.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1366.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "863.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "485",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "-30.74",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "402.18",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1066.28",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "985.73",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-24.66",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "548.44",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "902.09",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "924.81",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 7,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1521.29",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "368.06",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-10-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 0
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              "548.44",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2710.21",
+              null
+            ],
+            "total": "3258.65",
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                "548.44",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2710.21",
+                null
+              ],
+              "total": "3258.65",
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              "-902.09",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-1768.65",
+              null,
+              null,
+              null
+            ],
+            "total": "-2670.74",
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-30.74",
+                null,
+                null,
+                null
+              ],
+              "total": "-30.74",
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                "902.09",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1737.91",
+                null,
+                null,
+                null
+              ],
+              "total": "2640.00",
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              "485.00",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2919.16",
+              null
+            ],
+            "total": "3404.16",
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                "485.00",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2919.16",
+                null
+              ],
+              "total": "3404.16",
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              "2179.21",
+              "1960.76",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1993.84",
+              null,
+              "985.73",
+              null
+            ],
+            "total": "7119.54",
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                "2179.21",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1130.46",
+                null,
+                null,
+                null
+              ],
+              "total": "3309.67",
+              "average": null
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                "1960.76",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "863.38",
+                null,
+                "985.73",
+                null
+              ],
+              "total": "3809.87",
+              "average": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_000",
+      "input": {
+        "entries": [
+          {
+            "amount": "983.01",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "439.47",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "1737.91",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2780.19",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "2710.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2606.13",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2919.16",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "1130.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2179.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1366.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "863.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "485",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "-30.74",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "402.18",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1066.28",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "985.73",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-24.66",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "548.44",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "902.09",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "924.81",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 7,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1521.29",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "368.06",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-10-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              "548.44",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2710.21",
+              null
+            ],
+            "total": "3258.65",
+            "average": "651.73"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                "548.44",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2710.21",
+                null
+              ],
+              "total": "3258.65",
+              "average": "651.73"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              "-902.09",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-1768.65",
+              null,
+              null,
+              null
+            ],
+            "total": "-2670.74",
+            "average": "-534.15"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-30.74",
+                null,
+                null,
+                null
+              ],
+              "total": "-30.74",
+              "average": "-6.15"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                "902.09",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1737.91",
+                null,
+                null,
+                null
+              ],
+              "total": "2640.00",
+              "average": "528.00"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              "485.00",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2919.16",
+              null
+            ],
+            "total": "3404.16",
+            "average": "680.83"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                "485.00",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2919.16",
+                null
+              ],
+              "total": "3404.16",
+              "average": "680.83"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              "2179.21",
+              "1960.76",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1993.84",
+              null,
+              "985.73",
+              null
+            ],
+            "total": "7119.54",
+            "average": "1423.91"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                "2179.21",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1130.46",
+                null,
+                null,
+                null
+              ],
+              "total": "3309.67",
+              "average": "661.93"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                "1960.76",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "863.38",
+                null,
+                "985.73",
+                null
+              ],
+              "total": "3809.87",
+              "average": "761.97"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "entries": [
+          {
+            "amount": "983.01",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "439.47",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "1737.91",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2780.19",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "2710.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2606.13",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2919.16",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "1130.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "2179.21",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1366.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "863.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "485",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "-30.74",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "402.18",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 4,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1066.28",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "985.73",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-24.66",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 5,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "548.44",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "902.09",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "924.81",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 7,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1521.29",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "368.06",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-10-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              "548.44",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2710.21",
+              null
+            ],
+            "total": "3258.65",
+            "average": "271.55"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                "548.44",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2710.21",
+                null
+              ],
+              "total": "3258.65",
+              "average": "271.55"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              "-902.09",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-1768.65",
+              null,
+              null,
+              null
+            ],
+            "total": "-2670.74",
+            "average": "-222.56"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-30.74",
+                null,
+                null,
+                null
+              ],
+              "total": "-30.74",
+              "average": "-2.56"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                "902.09",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1737.91",
+                null,
+                null,
+                null
+              ],
+              "total": "2640.00",
+              "average": "220.00"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              "485.00",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2919.16",
+              null
+            ],
+            "total": "3404.16",
+            "average": "283.68"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                "485.00",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2919.16",
+                null
+              ],
+              "total": "3404.16",
+              "average": "283.68"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              "2179.21",
+              "1960.76",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1993.84",
+              null,
+              "985.73",
+              null
+            ],
+            "total": "7119.54",
+            "average": "593.30"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                "2179.21",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1130.46",
+                null,
+                null,
+                null
+              ],
+              "total": "3309.67",
+              "average": "275.81"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                "1960.76",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "863.38",
+                null,
+                "985.73",
+                null
+              ],
+              "total": "3809.87",
+              "average": "317.49"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "entries": [
+          {
+            "amount": "2116.83",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-10-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2116.83",
+              null,
+              null
+            ],
+            "total": "2116.83",
+            "average": "423.37"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2116.83",
+                null,
+                null
+              ],
+              "total": "2116.83",
+              "average": "423.37"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "entries": [
+          {
+            "amount": "2116.83",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-10-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2116.83",
+              null,
+              null
+            ],
+            "total": "2116.83",
+            "average": "176.40"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2116.83",
+                null,
+                null
+              ],
+              "total": "2116.83",
+              "average": "176.40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "entries": [
+          {
+            "amount": "29.8",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2303.45",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "346.09",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1561.32",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 3,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1740.94",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2407.18",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "112.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1536.72",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "1873.89",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "45.17",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1511.58",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2410.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-102.7",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1279.91",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "291.17",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "2385.7",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-176.02",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1710.29",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "430.83",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "1600.71",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "-104.4",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1224.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-176.02",
+              null,
+              "29.80",
+              "2303.45"
+            ],
+            "total": "2157.23",
+            "average": "431.45"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-176.02",
+                null,
+                "29.80",
+                "2303.45"
+              ],
+              "total": "2157.23",
+              "average": "431.45"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              "45.17",
+              null,
+              null,
+              null,
+              "-430.83",
+              null,
+              null,
+              "3922.01",
+              null
+            ],
+            "total": "3536.35",
+            "average": "707.27"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                "45.17",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "3922.01",
+                null
+              ],
+              "total": "3967.18",
+              "average": "793.44"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "430.83",
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "430.83",
+              "average": "86.17"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              "112.96",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1710.29",
+              null,
+              null,
+              "2165.06",
+              null,
+              null
+            ],
+            "total": "3988.31",
+            "average": "797.66"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                "112.96",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1710.29",
+                null,
+                null,
+                "291.17",
+                null,
+                null
+              ],
+              "total": "2114.42",
+              "average": "422.88"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1873.89",
+                null,
+                null
+              ],
+              "total": "1873.89",
+              "average": "374.78"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2965.32",
+              "2627.39",
+              null,
+              null,
+              null
+            ],
+            "total": "5592.71",
+            "average": "1118.54"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2965.32",
+                "2731.79",
+                null,
+                null,
+                null
+              ],
+              "total": "5697.11",
+              "average": "1139.42"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-104.40",
+                null,
+                null,
+                null
+              ],
+              "total": "-104.40",
+              "average": "-20.88"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "entries": [
+          {
+            "amount": "29.8",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2303.45",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "346.09",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1561.32",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 3,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1740.94",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2407.18",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "112.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "1536.72",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "1873.89",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "45.17",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1511.58",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2410.43",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "-102.7",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 7,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "1279.91",
+            "is_credit": true,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "291.17",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "2385.7",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-176.02",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1710.29",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "430.83",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "1600.71",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "skipped",
+            "category_id": 1,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "-104.4",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "1224.38",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-08-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-176.02",
+              null,
+              "29.80",
+              "2303.45"
+            ],
+            "total": "2157.23",
+            "average": "179.77"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-176.02",
+                null,
+                "29.80",
+                "2303.45"
+              ],
+              "total": "2157.23",
+              "average": "179.77"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              "45.17",
+              null,
+              null,
+              null,
+              "-430.83",
+              null,
+              null,
+              "3922.01",
+              null
+            ],
+            "total": "3536.35",
+            "average": "294.70"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                "45.17",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "3922.01",
+                null
+              ],
+              "total": "3967.18",
+              "average": "330.60"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "430.83",
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "430.83",
+              "average": "35.90"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              "112.96",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1710.29",
+              null,
+              null,
+              "2165.06",
+              null,
+              null
+            ],
+            "total": "3988.31",
+            "average": "332.36"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                "112.96",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1710.29",
+                null,
+                null,
+                "291.17",
+                null,
+                null
+              ],
+              "total": "2114.42",
+              "average": "176.20"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1873.89",
+                null,
+                null
+              ],
+              "total": "1873.89",
+              "average": "156.16"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2965.32",
+              "2627.39",
+              null,
+              null,
+              null
+            ],
+            "total": "5592.71",
+            "average": "466.06"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2965.32",
+                "2731.79",
+                null,
+                null,
+                null
+              ],
+              "total": "5697.11",
+              "average": "474.76"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-104.40",
+                null,
+                null,
+                null
+              ],
+              "total": "-104.40",
+              "average": "-8.70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "entries": [
+          {
+            "amount": "430.94",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "-163.09",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "171.53",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "140.05",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "2545.85",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1342.06",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "679.17",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "64.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1945.02",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1203",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2015.99",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-183.82",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1750.47",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1416.8",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "501.85",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 6,
+            "month": "2026-12-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              "171.53",
+              null,
+              null,
+              null,
+              null,
+              "-183.82",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-12.29",
+            "average": "-2.46"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                "171.53",
+                null,
+                null,
+                null,
+                null,
+                "-183.82",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "-12.29",
+              "average": "-2.46"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              "-679.17",
+              null,
+              "-163.09",
+              null,
+              null,
+              null,
+              null,
+              "1203.00",
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "360.74",
+            "average": "72.15"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                "-163.09",
+                null,
+                null,
+                null,
+                null,
+                "1203.00",
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1039.91",
+              "average": "207.98"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                "679.17",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "679.17",
+              "average": "135.83"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              "2545.85",
+              null,
+              "64.01",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1416.80",
+              "140.05"
+            ],
+            "total": "4166.71",
+            "average": "833.34"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                "2545.85",
+                null,
+                "64.01",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "140.05"
+              ],
+              "total": "2749.91",
+              "average": "549.98"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1416.80",
+                null
+              ],
+              "total": "1416.80",
+              "average": "283.36"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              "1945.02",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2015.99",
+              null,
+              null,
+              "430.94"
+            ],
+            "total": "4391.95",
+            "average": "878.39"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                "1945.02",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "430.94"
+              ],
+              "total": "2375.96",
+              "average": "475.19"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2015.99",
+                null,
+                null,
+                null
+              ],
+              "total": "2015.99",
+              "average": "403.20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "entries": [
+          {
+            "amount": "430.94",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "-163.09",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "171.53",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "140.05",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "2545.85",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1342.06",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-02-01"
+          },
+          {
+            "amount": "679.17",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-01-01"
+          },
+          {
+            "amount": "64.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1945.02",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-03-01"
+          },
+          {
+            "amount": "1203",
+            "is_credit": true,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-08-01"
+          },
+          {
+            "amount": "2015.99",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "-183.82",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1750.47",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": 6,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "1416.8",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "501.85",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 6,
+            "month": "2026-12-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              "171.53",
+              null,
+              null,
+              null,
+              null,
+              "-183.82",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-12.29",
+            "average": "-1.02"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                "171.53",
+                null,
+                null,
+                null,
+                null,
+                "-183.82",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "-12.29",
+              "average": "-1.02"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              "-679.17",
+              null,
+              "-163.09",
+              null,
+              null,
+              null,
+              null,
+              "1203.00",
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "360.74",
+            "average": "30.06"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                "-163.09",
+                null,
+                null,
+                null,
+                null,
+                "1203.00",
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1039.91",
+              "average": "86.66"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                "679.17",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "679.17",
+              "average": "56.60"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              "2545.85",
+              null,
+              "64.01",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1416.80",
+              "140.05"
+            ],
+            "total": "4166.71",
+            "average": "347.23"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                "2545.85",
+                null,
+                "64.01",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "140.05"
+              ],
+              "total": "2749.91",
+              "average": "229.16"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1416.80",
+                null
+              ],
+              "total": "1416.80",
+              "average": "118.07"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              "1945.02",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2015.99",
+              null,
+              null,
+              "430.94"
+            ],
+            "total": "4391.95",
+            "average": "366.00"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                "1945.02",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "430.94"
+              ],
+              "total": "2375.96",
+              "average": "198.00"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2015.99",
+                null,
+                null,
+                null
+              ],
+              "total": "2015.99",
+              "average": "168.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "entries": [
+          {
+            "amount": "2742.2",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "-185.71",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "862.64",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "46.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "2956.2",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "37.96",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "1142.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "65.98",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2128.1",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1923.41",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              "1142.46",
+              "-2128.10",
+              null,
+              "185.71",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-799.93",
+            "average": "-159.99"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                "1142.46",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1142.46",
+              "average": "228.49"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                "2128.10",
+                null,
+                "-185.71",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1942.39",
+              "average": "388.48"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2742.20",
+              "37.96",
+              null,
+              null,
+              null,
+              "1989.39",
+              "2956.20"
+            ],
+            "total": "7725.75",
+            "average": "1545.15"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2742.20",
+                "37.96",
+                null,
+                null,
+                null,
+                null,
+                "2956.20"
+              ],
+              "total": "5736.36",
+              "average": "1147.27"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1989.39",
+                null
+              ],
+              "total": "1989.39",
+              "average": "397.88"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "entries": [
+          {
+            "amount": "2742.2",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-06-01"
+          },
+          {
+            "amount": "-185.71",
+            "is_credit": false,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "862.64",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "46.96",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": 1,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "2956.2",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-12-01"
+          },
+          {
+            "amount": "37.96",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "1142.46",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 2,
+            "month": "2026-04-01"
+          },
+          {
+            "amount": "65.98",
+            "is_credit": true,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          },
+          {
+            "amount": "2128.1",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 3,
+            "month": "2026-05-01"
+          },
+          {
+            "amount": "1923.41",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": 6,
+            "month": "2026-11-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              "1142.46",
+              "-2128.10",
+              null,
+              "185.71",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-799.93",
+            "average": "-66.66"
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                "1142.46",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1142.46",
+              "average": "95.21"
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                "2128.10",
+                null,
+                "-185.71",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1942.39",
+              "average": "161.87"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "2742.20",
+              "37.96",
+              null,
+              null,
+              null,
+              "1989.39",
+              "2956.20"
+            ],
+            "total": "7725.75",
+            "average": "643.81"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "2742.20",
+                "37.96",
+                null,
+                null,
+                null,
+                null,
+                "2956.20"
+              ],
+              "total": "5736.36",
+              "average": "478.03"
+            },
+            {
+              "label": "Never used",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1989.39",
+                null
+              ],
+              "total": "1989.39",
+              "average": "165.78"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "entries": [
+          {
+            "amount": "1537.41",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "400.96",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "-141.6",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "1642.41",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-07-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 5
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-141.60",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-141.60",
+            "average": "-28.32"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-141.60",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "-141.60",
+              "average": "-28.32"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1642.41",
+              null,
+              null,
+              "400.96",
+              null,
+              null
+            ],
+            "total": "2043.37",
+            "average": "408.67"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "400.96",
+                null,
+                null
+              ],
+              "total": "400.96",
+              "average": "80.19"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1642.41",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1642.41",
+              "average": "328.48"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1537.41",
+              null,
+              null,
+              null
+            ],
+            "total": "1537.41",
+            "average": "307.48"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1537.41",
+                null,
+                null,
+                null
+              ],
+              "total": "1537.41",
+              "average": "307.48"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "entries": [
+          {
+            "amount": "1537.41",
+            "is_credit": false,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 5,
+            "month": "2026-09-01"
+          },
+          {
+            "amount": "400.96",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 4,
+            "month": "2026-10-01"
+          },
+          {
+            "amount": "-141.6",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 1,
+            "month": "2026-07-01"
+          },
+          {
+            "amount": "1642.41",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": 7,
+            "month": "2026-07-01"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          {
+            "id": 4,
+            "name": "Empty",
+            "color": "grey",
+            "section": "taxes"
+          },
+          {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "name": "Salary",
+            "is_credit": true,
+            "group_id": 1,
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "name": "Loan received",
+            "is_credit": true,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "name": "Repayment",
+            "is_credit": false,
+            "group_id": 2,
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "name": "Food",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "name": "Old hobby",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 6,
+            "name": "Never used",
+            "is_credit": false,
+            "group_id": 5,
+            "is_active": false
+          },
+          {
+            "id": 7,
+            "name": "Outings",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": true
+          },
+          {
+            "id": 8,
+            "name": "Old and unused",
+            "is_credit": false,
+            "group_id": 3,
+            "is_active": false
+          }
+        ],
+        "month_count": 12
+      },
+      "expected": [
+        {
+          "group": {
+            "id": 1,
+            "name": "Pay",
+            "color": "blue",
+            "section": "income"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Pay",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "-141.60",
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": "-141.60",
+            "average": "-11.80"
+          },
+          "categories": [
+            {
+              "label": "Salary",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "-141.60",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "-141.60",
+              "average": "-11.80"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 2,
+            "name": "Home loan",
+            "color": "red",
+            "section": "real_estate"
+          },
+          "is_mixed": true,
+          "total": {
+            "label": "Home loan",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "total": null,
+            "average": null
+          },
+          "categories": [
+            {
+              "label": "Loan received",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            },
+            {
+              "label": "Repayment",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": null,
+              "average": null
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 3,
+            "name": "Daily",
+            "color": "green",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Daily",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1642.41",
+              null,
+              null,
+              "400.96",
+              null,
+              null
+            ],
+            "total": "2043.37",
+            "average": "170.28"
+          },
+          "categories": [
+            {
+              "label": "Food",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "400.96",
+                null,
+                null
+              ],
+              "total": "400.96",
+              "average": "33.41"
+            },
+            {
+              "label": "Outings",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1642.41",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "total": "1642.41",
+              "average": "136.87"
+            }
+          ]
+        },
+        {
+          "group": {
+            "id": 5,
+            "name": "Archived",
+            "color": "grey",
+            "section": "everyday"
+          },
+          "is_mixed": false,
+          "total": {
+            "label": "Archived",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "1537.41",
+              null,
+              null,
+              null
+            ],
+            "total": "1537.41",
+            "average": "128.12"
+          },
+          "categories": [
+            {
+              "label": "Old hobby",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "1537.41",
+                null,
+                null,
+                null
+              ],
+              "total": "1537.41",
+              "average": "128.12"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

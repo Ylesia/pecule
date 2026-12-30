@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE budget_entries SET status = 'actual', amount = $2, created_by = $3, updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Numeric",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2d9e4f64feb03ae79e3149ce4f72d7484ee94694b10f93f002b4d73ff2889b6f"
+}

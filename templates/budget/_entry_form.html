@@ -1,0 +1,46 @@
+{# "New entry" or "Change the entry". In a part of a page, it replaces the form of the page. #}
+<div id="entry-form"{% if is_part %} hx-swap-oob="true"{% endif %}>
+<form method="post" action="{% if let Some(editing) = form.editing %}/budget/entries/{{ editing }}/edit{% else %}/budget{% endif %}" class="panel stacked-form{% if form.editing.is_some() %} editing-frame{% endif %}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  <h1 class="section-title">{% if form.editing.is_some() %}{{ page.t("budget.entry.edit_title") }}{% else %}{{ page.t("budget.entry.new_title") }}{% endif %}</h1>
+  {# Sent with each request of the list, which keeps this entry highlighted. #}
+  <input type="hidden" name="editing" value="{% if let Some(editing) = form.editing %}{{ editing }}{% endif %}">
+  {% if let Some(month) = form.return_month %}<input type="hidden" name="return_month" value="{{ page.month_code(*month) }}">{% endif %}
+
+  <div class="field">
+    <label for="amount">{{ page.t("budget.field.amount") }}<span class="visually-hidden"> (€)</span></label>
+    <div class="large-amount">
+      {# The number keyboard of a phone can lack the "-" key. #}
+      <button type="button" class="button round-button" data-reverse="amount" title="{{ page.t("budget.action.reverse") }}" aria-label="{{ page.t("budget.action.reverse_long") }}">±</button>
+      <input type="text" name="amount" id="amount" class="form-control form-control-lg amount-input" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("budget.field.amount_placeholder") }}" required value="{{ form.state.value("amount") }}"{% if form.takes_focus %} autofocus{% endif %} aria-describedby="amount_help">
+      <span class="unit" aria-hidden="true">€</span>
+    </div>
+    <div class="muted-text" id="amount_help">{{ page.t("budget.field.amount_help") }}</div>
+    {% call fields::problem("amount", form.state.error("amount")) %}{% endcall %}
+  </div>
+
+  {% call fields::field("category", page.t("budget.field.category"), "", form.state.error("category")) %}
+  <select name="category" id="category" class="form-select form-select-lg" required>{% call budget::category_options(page, form.state, form.groups) %}{% endcall %}</select>
+  {% endcall %}
+  {% call budget::member_choice(page, form.state, form.members) %}{% endcall %}
+  <div class="two-fields">
+    {% call fields::field("month", page.t("budget.field.month"), "", form.state.error("month")) %}
+    {# The list follows this field, without touching the rest of the form. #}
+    <input type="month" name="month" id="month" class="form-control" autocomplete="off" required value="{{ form.state.value("month") }}"{% if form.is_month_locked %} disabled aria-describedby="month-locked"{% endif %} hx-get="/budget/entries" hx-trigger="input changed delay:300ms" hx-target="#month-entries" hx-swap="outerHTML" hx-sync="this:replace" hx-include="#entry-form [name=editing]">
+    {% endcall %}
+    {% call fields::field("note", page.t("budget.field.note"), "", form.state.error("note")) %}
+    <input type="text" name="note" id="note" class="form-control" maxlength="200" placeholder="{{ page.t("budget.field.note_placeholder") }}" value="{{ form.state.value("note") }}">
+    {% endcall %}
+  </div>
+  {% if form.is_month_locked %}<p class="muted-text mb-0" id="month-locked">{{ page.t("budget.entry.month_locked_help") }}</p>{% endif %}
+
+  <div class="form-actions">
+    {% if form.editing.is_some() %}
+    <button type="submit" class="button button-primary">{% if form.was_expected %}{{ page.t("budget.action.save_and_confirm") }}{% else %}{{ page.t("budget.action.save_changes") }}{% endif %}</button>
+    <a href="{{ form.cancel_address }}" class="button">{{ page.t("budget.action.back") }}</a>
+    {% else %}
+    <button type="submit" class="button button-primary">{{ page.t("budget.action.save") }}</button>
+    {% endif %}
+  </div>
+</form>
+</div>

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE exchange_rates SET rate = $3, source = 'manual'\n         WHERE currency = $1 AND date = $2 AND rate <> $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Date",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e2b856935945be3aae15de2623c75d436b3857a47c8a980519f051b32e7104d0"
+}

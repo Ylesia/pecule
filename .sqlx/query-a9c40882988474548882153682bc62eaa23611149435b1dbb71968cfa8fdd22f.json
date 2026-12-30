@@ -1,0 +1,74 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT s.date AS \"date: SqlDate\", a.name AS account, s.value_eur, s.unrealised_gain_eur,\n                  s.is_complete\n           FROM snapshots s JOIN accounts a ON a.id = s.account_id ORDER BY s.date, a.name, a.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "account",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "value_eur",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "value_eur"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "unrealised_gain_eur",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "unrealised_gain_eur"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "is_complete",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "is_complete"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "a9c40882988474548882153682bc62eaa23611149435b1dbb71968cfa8fdd22f"
+}

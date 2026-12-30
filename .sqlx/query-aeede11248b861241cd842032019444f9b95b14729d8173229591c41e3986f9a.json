@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE budget_entries e SET status = 'expected', updated_at = now() FROM categories c\n         WHERE c.id = e.category_id AND e.id = $1 AND e.status = 'skipped' RETURNING c.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "aeede11248b861241cd842032019444f9b95b14729d8173229591c41e3986f9a"
+}

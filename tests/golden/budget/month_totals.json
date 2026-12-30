@@ -1,0 +1,787 @@
+{
+  "function": "budget::month_totals",
+  "reference": "budget.calculs.bilan",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "no_entry",
+      "input": {
+        "entries": []
+      },
+      "expected": {
+        "credits": "0.00",
+        "debits": "0.00",
+        "balance": "0.00",
+        "income": "0.00",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": null,
+        "left_to_live_on": "0.00"
+      }
+    },
+    {
+      "name": "ordinary_month",
+      "input": {
+        "entries": [
+          {
+            "amount": "2710.40",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "315",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "4200",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "702.35",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "48.90",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "391.27",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "183",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "260",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "-75.50",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "6910.40",
+        "debits": "1510.02",
+        "balance": "5400.38",
+        "income": "3025.40",
+        "savings": "499.50",
+        "fixed_costs": "751.25",
+        "taxes": "183.00",
+        "savings_rate": "16.5",
+        "left_to_live_on": "1591.65"
+      }
+    },
+    {
+      "name": "expected_left_out_by_default",
+      "input": {
+        "entries": [
+          {
+            "amount": "2710.40",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "315",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "4200",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "702.35",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "48.90",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "391.27",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "183",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "260",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "-75.50",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "19.99",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "500",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "6910.40",
+        "debits": "1510.02",
+        "balance": "5400.38",
+        "income": "3025.40",
+        "savings": "499.50",
+        "fixed_costs": "751.25",
+        "taxes": "183.00",
+        "savings_rate": "16.5",
+        "left_to_live_on": "1591.65"
+      }
+    },
+    {
+      "name": "expected_included_skipped_never",
+      "input": {
+        "entries": [
+          {
+            "amount": "2710.40",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "315",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "4200",
+            "is_credit": true,
+            "kind": "financing",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "702.35",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "48.90",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "391.27",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "183",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "260",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "-75.50",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "19.99",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "expected",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "500",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "skipped",
+            "category_id": null,
+            "month": null
+          }
+        ],
+        "with_expected": true
+      },
+      "expected": {
+        "credits": "6910.40",
+        "debits": "1530.01",
+        "balance": "5380.39",
+        "income": "3025.40",
+        "savings": "499.50",
+        "fixed_costs": "751.25",
+        "taxes": "183.00",
+        "savings_rate": "16.5",
+        "left_to_live_on": "1591.65"
+      }
+    },
+    {
+      "name": "no_income_has_no_savings_rate",
+      "input": {
+        "entries": [
+          {
+            "amount": "64.10",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "30",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "0.00",
+        "debits": "94.10",
+        "balance": "-94.10",
+        "income": "0.00",
+        "savings": "30.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": null,
+        "left_to_live_on": "-30.00"
+      }
+    },
+    {
+      "name": "negative_income_has_no_savings_rate",
+      "input": {
+        "entries": [
+          {
+            "amount": "-12.34",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "-12.34",
+        "debits": "0.00",
+        "balance": "-12.34",
+        "income": "-12.34",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": null,
+        "left_to_live_on": "-12.34"
+      }
+    },
+    {
+      "name": "savings_rate_half_goes_up",
+      "input": {
+        "entries": [
+          {
+            "amount": "100",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "1.25",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "100.00",
+        "debits": "1.25",
+        "balance": "98.75",
+        "income": "100.00",
+        "savings": "1.25",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "1.3",
+        "left_to_live_on": "98.75"
+      }
+    },
+    {
+      "name": "negative_savings_rate_half",
+      "input": {
+        "entries": [
+          {
+            "amount": "100",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "-1.25",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "100.00",
+        "debits": "-1.25",
+        "balance": "101.25",
+        "income": "100.00",
+        "savings": "-1.25",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "-1.3",
+        "left_to_live_on": "101.25"
+      }
+    },
+    {
+      "name": "savings_rate_repeating_decimals",
+      "input": {
+        "entries": [
+          {
+            "amount": "3",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "1",
+            "is_credit": false,
+            "kind": "savings",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "3.00",
+        "debits": "1.00",
+        "balance": "2.00",
+        "income": "3.00",
+        "savings": "1.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "33.3",
+        "left_to_live_on": "2.00"
+      }
+    },
+    {
+      "name": "fixed_cost_on_a_credit_is_ignored",
+      "input": {
+        "entries": [
+          {
+            "amount": "80",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "80.00",
+        "debits": "0.00",
+        "balance": "80.00",
+        "income": "80.00",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "0.0",
+        "left_to_live_on": "80.00"
+      }
+    },
+    {
+      "name": "off_account_debit",
+      "input": {
+        "entries": [
+          {
+            "amount": "900",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "45",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "900.00",
+        "debits": "0.00",
+        "balance": "900.00",
+        "income": "900.00",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "0.0",
+        "left_to_live_on": "900.00"
+      }
+    },
+    {
+      "name": "off_account_fixed_cost_still_counts",
+      "input": {
+        "entries": [
+          {
+            "amount": "900",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "45",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": true,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "900.00",
+        "debits": "0.00",
+        "balance": "900.00",
+        "income": "900.00",
+        "savings": "0.00",
+        "fixed_costs": "45.00",
+        "taxes": "0.00",
+        "savings_rate": "0.0",
+        "left_to_live_on": "855.00"
+      }
+    },
+    {
+      "name": "tax_refund",
+      "input": {
+        "entries": [
+          {
+            "amount": "900",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "-120.05",
+            "is_credit": false,
+            "kind": "tax",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "900.00",
+        "debits": "-120.05",
+        "balance": "1020.05",
+        "income": "900.00",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "-120.05",
+        "savings_rate": "0.0",
+        "left_to_live_on": "1020.05"
+      }
+    },
+    {
+      "name": "spends_more_than_income",
+      "input": {
+        "entries": [
+          {
+            "amount": "500",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "800.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": true,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "500.00",
+        "debits": "800.01",
+        "balance": "-300.01",
+        "income": "500.00",
+        "savings": "0.00",
+        "fixed_costs": "800.01",
+        "taxes": "0.00",
+        "savings_rate": "0.0",
+        "left_to_live_on": "-300.01"
+      }
+    },
+    {
+      "name": "largest_amount",
+      "input": {
+        "entries": [
+          {
+            "amount": "999999999999.99",
+            "is_credit": true,
+            "kind": "income",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          },
+          {
+            "amount": "0.01",
+            "is_credit": false,
+            "kind": "expense",
+            "is_fixed_cost": false,
+            "is_off_account": false,
+            "status": "actual",
+            "category_id": null,
+            "month": null
+          }
+        ]
+      },
+      "expected": {
+        "credits": "999999999999.99",
+        "debits": "0.01",
+        "balance": "999999999999.98",
+        "income": "999999999999.99",
+        "savings": "0.00",
+        "fixed_costs": "0.00",
+        "taxes": "0.00",
+        "savings_rate": "0.0",
+        "left_to_live_on": "999999999999.99"
+      }
+    }
+  ]
+}

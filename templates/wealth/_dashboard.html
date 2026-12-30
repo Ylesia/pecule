@@ -1,0 +1,92 @@
+{# The living part of the page, replaced as a whole: the total, the curve, the accounts and the
+   allocation always come from the same calculation. wealth.js sends "refresh" every minute.
+   hx-disinherit: these settings are for the refresh, not for the links. #}
+{% let curve = &board.curve %}
+{% let total = &board.wealth.total %}
+<div id="dashboard" hx-get="/wealth/dashboard" hx-trigger="refresh" hx-include=".curve-block input[type=hidden]"
+     hx-sync="this:drop" hx-swap="outerHTML" hx-disinherit="*">
+  <section id="curve" class="wealth-top">
+    <h1 class="page-title">{{ page.t("module.wealth") }}</h1>
+    <div class="choice-pills main-choice" role="group" aria-label="{{ page.t("wealth.member") }}">
+      {% call wealth::choices(curve, board.members) %}{% endcall %}
+    </div>
+
+    {% if board.has_refresh_button() %}
+    {% let age = board.newest_price_age(page) %}
+    {# Without JavaScript, the form is sent as usual. #}
+    <form method="post" action="/wealth/refresh" class="refresh-form"
+          hx-post="/wealth/refresh" hx-swap="none" hx-disabled-elt="find button" hx-sync="#dashboard:replace">
+      <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+      <button type="submit" class="button" id="refresh-prices" title="{{ page.t("wealth.refresh.title") }}" aria-label="{% if let Some(age) = age %}{{ page.with("wealth.refresh.label_age", "age", age) }}{% else %}{{ page.t("wealth.refresh.label") }}{% endif %}">
+        {{ page.icon("refresh") }}
+        <span class="button-text">{% if let Some(age) = age %}{{ age }}{% else %}{{ page.t("wealth.refresh.button") }}{% endif %}</span>
+      </button>
+    </form>
+    {% endif %}
+    {% if page.is_admin() %}
+    <details class="add-menu" id="add-menu" data-keep-open>
+      <summary class="button button-primary" title="{{ page.t("wealth.account.add_title") }}">{{ page.icon("plus") }} {{ page.t("wealth.account.one") }}</summary>
+      <div class="menu-box">
+        <a href="/admin/accounts/new">{{ page.t("wealth.account.new") }}</a>
+        <a href="/admin/assets/new">{{ page.t("wealth.asset.new") }}</a>
+      </div>
+    </details>
+    {% endif %}
+
+    <div class="figure-block">
+      <div class="muted-text">{% if let Some(member) = board.member %}{{ page.with("wealth.dashboard.total_of", "member", page.member(member.name)) }}{% else %}{{ page.t("wealth.dashboard.household_total") }}{% endif %}</div>
+      <p class="main-figure">{% call wealth::total(page, total) %}{% endcall %}</p>
+      {% call wealth::period_change(page, curve) %}{% endcall %}
+      {% if !total.is_complete() %}
+      <p class="edit-text left-out">{{ page.t("wealth.dashboard.not_counted") }}
+        {% for (currency, sum) in total.unconverted.iter() %}<span class="excluded">{{ page.with("wealth.dashboard.no_rate", "amount", page.money_in(sum, currency)) }}</span>{% endfor %}{% if total.missing_price_count > 0 %}<span class="excluded">{{ page.count("wealth.price.missing_count", total.missing_price_count as usize) }}</span>{% endif %}.
+      </p>
+      {% endif %}
+    </div>
+
+    <a id="detail-button" class="button detail-button" href="{{ board.detail.page }}" aria-expanded="{{ board.is_detail_open }}" aria-controls="wealth-detail"
+       hx-get="{{ board.detail.part }}" hx-replace-url="{{ board.detail.page }}" hx-target="#dashboard" hx-swap="outerHTML" hx-sync="#dashboard:replace">{% if board.is_detail_open %}{{ page.t("wealth.dashboard.hide_detail") }}{% else %}{{ page.t("wealth.dashboard.detail") }}{% endif %} {{ page.icon("down") }}</a>
+
+    <div id="wealth-detail" class="panel wealth-detail"{% if !board.is_detail_open %} hidden{% endif %}>
+      <div>
+        <h2 class="block-title">{{ page.t("wealth.dashboard.changes") }}
+          {% call info::info(page, "changes", page.t("wealth.dashboard.about_changes"), board.changes_help(page)) %}{% endcall %}
+        </h2>
+        <dl class="detail-lines">
+          <div><dt>{{ page.t("wealth.dashboard.since_yesterday") }}</dt><dd>{% let change = &board.changes.day %}{% include "wealth/_total_change.html" %}</dd></div>
+          <div><dt>{{ page.since_end_of(board.references.previous_month_end) }}</dt><dd>{% let change = &board.changes.month %}{% include "wealth/_total_change.html" %}</dd></div>
+          <div><dt>{{ page.t("wealth.dashboard.since_year_end") }}</dt><dd>{% let change = &board.changes.year %}{% include "wealth/_total_change.html" %}</dd></div>
+          <div><dt>{{ page.t("wealth.unrealised_gain") }}</dt><dd>{% call wealth::total_gain(page, total) %}{% endcall %}</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2 class="block-title">{{ page.t("wealth.dashboard.by_member") }}</h2>
+        {% if !board.wealth.members.is_empty() %}
+        <table class="members-table">
+          <thead>
+            <tr><th scope="col">{{ page.t("wealth.member") }}</th><th scope="col">{{ page.t("wealth.value") }}</th><th scope="col">{{ page.t("wealth.unrealised_gain") }}</th></tr>
+          </thead>
+          <tbody>
+            {% for of in board.wealth.members.iter() %}
+            <tr>
+              <th scope="row">{{ page.member(of.member.name) }}</th>
+              <td>{% call wealth::total(page, of.total) %}{% endcall %}</td>
+              <td>{% call wealth::total_gain(page, of.total) %}{% endcall %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+        {% call wealth::converted(page, total) %}{% endcall %}
+        <p class="muted-text mb-0">{{ page.updated_at() }}</p>
+      </div>
+    </div>
+
+    {% call wealth::curve_block(page, curve) %}{% endcall %}
+  </section>
+
+  <div class="wealth-bottom">
+    {% include "wealth/_account_list.html" %}
+    {% include "wealth/_allocation.html" %}
+  </div>
+</div>

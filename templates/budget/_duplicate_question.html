@@ -1,0 +1,16 @@
+{# "Already typed this month?", for the entries of `question`. #}
+<input type="hidden" name="proposed_entries" value="{{ question.proposed }}">
+<fieldset class="duplicate-question" id="duplicate-question" data-show-at-once>
+  <legend><strong>{{ page.t("budget.duplicate.title") }}</strong> {{ page.count("budget.duplicate.text", question.entries.len()) }}</legend>
+  {% for entry in question.entries.iter() %}
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="same_entry" id="same-{{ entry.id }}" value="{{ entry.id }}"{% if question.is_chosen(entry.id) %} checked{% endif %}>
+    <label class="form-check-label" for="same-{{ entry.id }}">{{ entry.category_name }}, {{ page.money(entry.amount) }}{% if !entry.note.is_empty() %}, {{ page.with("budget.duplicate.note", "note", entry.note) }}{% endif %} ({{ page.member(entry.member_name) }}){{ page.t("budget.duplicate.same") }}</label>
+  </div>
+  {% endfor %}
+  <div class="form-check">
+    <input class="form-check-input" type="radio" name="same_entry" id="same-none" value="none">
+    <label class="form-check-label" for="same-none">{{ page.t("budget.duplicate.none") }}</label>
+  </div>
+  {% if question.is_unanswered %}<div class="error-text">{{ page.t("budget.duplicate.unanswered") }}</div>{% endif %}
+</fieldset>

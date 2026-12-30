@@ -1,0 +1,43 @@
+{# One bar in parts, and its list. The colours come from the server: a part keeps its own when
+   one member is chosen. #}
+{% let allocation = &board.allocation %}
+<section id="allocation" class="panel">
+  <div class="block-head">
+    <h2 class="section-title">{{ page.t("wealth.allocation.title") }}
+      {% call info::info(page, "allocation", page.t("wealth.allocation.about"), page.t("wealth.allocation.help")) %}{% endcall %}
+    </h2>
+    <form method="get" action="/wealth">
+      {% for (name, value) in board.curve.address.parameters.iter() %}{% if *name != "axis" %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endif %}{% endfor %}
+      <select name="axis" id="allocation-axis" class="form-select axis-list" aria-label="{{ page.t("wealth.allocation.axis_label") }}"
+              hx-get="/wealth/dashboard" hx-trigger="change" hx-include="closest form" hx-target="#dashboard" hx-swap="outerHTML" hx-sync="#dashboard:replace">
+        {% for axis in allocation.axes() %}<option value="{{ axis.code() }}"{% if axis == allocation.axis %} selected{% endif %}>{{ page.t(axis.name_key()) }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="button">{{ page.t("wealth.action.show") }}</button></noscript>
+    </form>
+  </div>
+  {% if allocation.shares.is_empty() %}
+  <p class="muted-text mb-0">{{ page.t("wealth.allocation.none") }}</p>
+  {% else %}
+  <svg class="split-bar" width="100%" height="12" aria-hidden="true">
+    {% for (color, start, width) in allocation.bar() %}<rect class="part-{{ color }}" x="{{ start }}%" y="0" width="{{ width }}%" height="12"/>{% endfor %}
+  </svg>
+  <ul class="share-list">
+    {% for (share, color) in allocation.shares.iter() %}
+    <li><span class="swatch part-{{ color }}" aria-hidden="true"></span> <span class="share-name">{{ share.key }}</span> <span class="share-amount">{{ page.money(share.amount) }}</span> <strong>{{ page.share_percentage(share.percentage) }}</strong></li>
+    {% endfor %}
+    {% if let Some((amount, percentage)) = allocation.others_total %}
+    <li class="share-group">
+      <details id="allocation-others" data-keep-open>
+        <summary><span class="swatch part-others" aria-hidden="true"></span> <span class="share-name">{{ page.with("wealth.allocation.others", "count", allocation.others.len().to_string()) }} {{ page.icon("down") }}</span> <span class="share-amount">{{ page.money(amount) }}</span> <strong>{{ page.share_percentage(percentage) }}</strong></summary>
+        <ul class="share-list">
+          {% for share in allocation.others.iter() %}
+          <li><span class="share-name">{{ share.key }}</span> <span class="share-amount">{{ page.money(share.amount) }}</span> <strong>{{ page.share_percentage(share.percentage) }}</strong></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+    {% endif %}
+  </ul>
+  {% endif %}
+  {% if allocation.negative_count > 0 %}<p class="small-text edit-text mb-0">{{ page.count("wealth.allocation.negative", allocation.negative_count) }}</p>{% endif %}
+</section>

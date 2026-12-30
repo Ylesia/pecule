@@ -1,0 +1,7 @@
+{# Reminder and note, common to "new", "edit" and "follow". #}
+{% call fields::field("reminder_days", page.t("budget.field.reminder"), reminder_help, form.error("reminder_days")) %}
+<select name="reminder_days" id="reminder_days" class="form-select">{% for days in reminder_days() %}<option value="{{ days }}"{% if form.has("reminder_days", days.to_string()) %} selected{% endif %}>{{ page.reminder(&days) }}</option>{% endfor %}</select>
+{% endcall %}
+{% call fields::field("note", page.t("budget.field.note"), "", form.error("note")) %}
+<input type="text" name="note" id="note" class="form-control" maxlength="200" placeholder="{{ page.t("budget.field.optional") }}" value="{{ form.value("note") }}">
+{% endcall %}

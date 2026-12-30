@@ -1,0 +1,90 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id, a.name, s.date AS \"date: SqlDate\", s.value_eur, s.unrealised_gain_eur,\n                  s.is_complete\n           FROM snapshots s JOIN accounts a ON a.id = s.account_id\n           WHERE $1::bigint IS NULL OR a.id = $1\n           ORDER BY s.date DESC, a.name, a.id LIMIT $2 OFFSET $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "date: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "date"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "value_eur",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "value_eur"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "unrealised_gain_eur",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "unrealised_gain_eur"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "is_complete",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "snapshots",
+            "name": "is_complete"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "618bdc0977a89cc6f73c49c5f1877efb93982b1047ff154cdf538214bdaf8c5b"
+}

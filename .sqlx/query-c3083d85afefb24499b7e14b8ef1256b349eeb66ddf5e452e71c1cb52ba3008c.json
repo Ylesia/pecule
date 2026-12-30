@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE accounts SET name = $2, kind = $3, institution = $4, owner_id = $5, currency = $6,\n             tracking_mode = $7, is_active = $8, sort_order = $9\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Bool",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c3083d85afefb24499b7e14b8ef1256b349eeb66ddf5e452e71c1cb52ba3008c"
+}

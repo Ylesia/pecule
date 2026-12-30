@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ self.title() }} · {{ page.subject_name("price_updates") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="/admin/price-updates">{{ page.icon("back") }} {{ page.subject_name("price_updates") }}</a>
+<h1 class="page-title">{{ self.title() }}</h1>
+<p class="muted-text">{{ page.date_time(run.started_at) }} · {{ self.started_by() }}{% if run.finished_at.is_none() %} · {{ page.t("admin.update.not_finished") }}{% endif %}</p>
+{% if run.lines.is_empty() %}
+<p>{{ page.t("admin.update.no_line") }}</p>
+{% else %}
+<ul class="panel rows">
+  {% for line in run.lines.iter() %}<li class="py-2">{% if !line.name.is_empty() %}<strong>{{ line.name }}</strong><br>{% endif %}<span{% if self.is_error(line) %} class="down-text"{% endif %}>{{ self.sentence(line) }}</span></li>{% endfor %}
+</ul>
+{% endif %}
+</div>
+{% endblock %}

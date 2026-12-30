@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO members (kind, sort_order) VALUES ('shared', 3)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "dd7fdb5a5ceada6316bf46a312427d7530db4056f789c67dcc13592cfdfebea4"
+}

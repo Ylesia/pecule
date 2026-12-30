@@ -1,0 +1,94 @@
+# Prod: copy .env.example to .env, fill it in, then
+#   docker compose -f compose.prod.yaml up -d --build
+# The site answers on 127.0.0.1 only: an HTTPS proxy on the same machine makes it public.
+name: pecule
+
+x-app: &app
+  build: .
+  image: pecule:latest
+  restart: unless-stopped
+  init: true
+  environment:
+    PECULE_ENV: prod
+    PECULE_SECRET_KEY: ${PECULE_SECRET_KEY:?set PECULE_SECRET_KEY in .env}
+    PECULE_ALLOWED_HOSTS: ${PECULE_ALLOWED_HOSTS:?set PECULE_ALLOWED_HOSTS in .env}
+    PECULE_SECURE_COOKIES: ${PECULE_SECURE_COOKIES:-true}
+    PECULE_TRUSTED_PROXIES: ${PECULE_TRUSTED_PROXIES:-}
+    PECULE_LOG: ${PECULE_LOG:-info}
+    COINMARKETCAP_API_KEY: ${COINMARKETCAP_API_KEY:-}
+    PECULE_YAHOO_PRICES: ${PECULE_YAHOO_PRICES:-false}
+    PECULE_URL: ${PECULE_URL:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-}
+    SMTP_TLS: ${SMTP_TLS:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    MAIL_FROM: ${MAIL_FROM:-}
+    MAIL_ALERTS_TO: ${MAIL_ALERTS_TO:-}
+    DATABASE_URL: postgres://pecule:${DB_PASSWORD}@db:5432/pecule
+    TZ: ${TZ:-Europe/Paris}
+    AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-}
+  networks: [internal, default]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 512m
+  pids_limit: 200
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pecule
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: pecule
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks: [internal]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pecule -d pecule"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    <<: *app
+    ports:
+      - "${PECULE_BIND:-127.0.0.1}:${PECULE_PORT:-8000}:8000"
+
+  # Prices, history and mails, at fixed hours.
+  worker:
+    <<: *app
+    command: ["worker"]
+    healthcheck:
+      disable: true
+
+  # Server for AI agents. Off unless COMPOSE_PROFILES=agent: see docs/agent.md.
+  # Its database role cannot write in the data of the household.
+  mcp:
+    <<: *app
+    profiles: [agent]
+    command: ["mcp"]
+    environment:
+      AGENT_ALLOWED_HOSTS: ${AGENT_ALLOWED_HOSTS:-}
+      PECULE_LOG: ${PECULE_LOG:-info}
+      DATABASE_URL: postgres://pecule_agent:${AGENT_DB_PASSWORD:-}@db:5432/pecule
+      TZ: ${TZ:-Europe/Paris}
+    ports:
+      - "${PECULE_BIND:-127.0.0.1}:${PECULE_MCP_PORT:-8001}:8000"
+    depends_on:
+      web:
+        condition: service_healthy
+
+networks:
+  # The database has no way in or out except through this network.
+  internal:
+    internal: true
+
+volumes:
+  db:

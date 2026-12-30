@@ -1,0 +1,318 @@
+{
+  "function": "rental::use_carry_overs",
+  "reference": "locatif.calculs._imputer_reports",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "result": "0",
+        "carry_overs": []
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "result": "700",
+        "carry_overs": []
+      },
+      "expected": {
+        "result": "700",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "result": "750",
+        "carry_overs": []
+      },
+      "expected": {
+        "result": "750",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "result": "761",
+        "carry_overs": []
+      },
+      "expected": {
+        "result": "761",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "result": "3300",
+        "carry_overs": []
+      },
+      "expected": {
+        "result": "3300",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "result": "700",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "200"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "result": "750",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "150"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "result": "761",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "139"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "result": "3300",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "900"
+          }
+        ]
+      },
+      "expected": {
+        "result": "2400",
+        "carry_overs": []
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          },
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          },
+          {
+            "origin": 3,
+            "amount": "2500"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "result": "700",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          },
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 2,
+            "amount": "61"
+          },
+          {
+            "origin": 3,
+            "amount": "2500"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "result": "750",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          },
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 2,
+            "amount": "11"
+          },
+          {
+            "origin": 3,
+            "amount": "2500"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "result": "761",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          },
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          }
+        ]
+      },
+      "expected": {
+        "result": "0",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          }
+        ]
+      }
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "result": "3300",
+        "carry_overs": [
+          {
+            "origin": 3,
+            "amount": "2500"
+          },
+          {
+            "origin": 1,
+            "amount": "700"
+          },
+          {
+            "origin": 2,
+            "amount": "61"
+          }
+        ]
+      },
+      "expected": {
+        "result": "39",
+        "carry_overs": []
+      }
+    }
+  ]
+}

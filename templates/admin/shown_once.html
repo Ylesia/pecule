@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} · {{ page.subject_name(subject) }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <h1 class="page-title">{{ page.with("agent.token.created", "name", name) }}</h1>
+  <div class="panel stacked-form">
+    <div class="field"><label for="secret">{{ page.t("agent.token.one") }}</label><input type="text" id="secret" class="form-control" readonly autocomplete="off" spellcheck="false" value="{{ secret }}"></div>
+    <p class="mb-0"><strong>{{ page.t("agent.token.copy_now") }}</strong> {{ page.t("agent.token.if_lost") }}</p>
+    <p class="muted-text mb-0">{{ page.t("agent.token.do_not_reload") }}</p>
+    <div class="form-actions"><a href="{{ list_address }}" class="button button-primary">{{ page.t("agent.token.copied") }}</a></div>
+  </div>
+</div>
+{% endblock %}

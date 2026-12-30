@@ -1,0 +1,287 @@
+{
+  "function": "wealth::subtract_months",
+  "reference": "patrimoine.calculs.reculer_mois",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "day": "2027-01-01",
+        "months": 0
+      },
+      "expected": "2027-01-01"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "day": "2027-01-01",
+        "months": 1
+      },
+      "expected": "2026-12-01"
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "day": "2027-01-01",
+        "months": 3
+      },
+      "expected": "2026-10-01"
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "day": "2027-01-01",
+        "months": 12
+      },
+      "expected": "2026-01-01"
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "day": "2027-01-01",
+        "months": 27
+      },
+      "expected": "2024-10-01"
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "day": "2028-03-01",
+        "months": 0
+      },
+      "expected": "2028-03-01"
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "day": "2028-03-01",
+        "months": 1
+      },
+      "expected": "2028-02-01"
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "day": "2028-03-01",
+        "months": 3
+      },
+      "expected": "2027-12-01"
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "day": "2028-03-01",
+        "months": 12
+      },
+      "expected": "2027-03-01"
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "day": "2028-03-01",
+        "months": 27
+      },
+      "expected": "2025-12-01"
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "day": "2026-12-29",
+        "months": 0
+      },
+      "expected": "2026-12-29"
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "day": "2026-12-29",
+        "months": 1
+      },
+      "expected": "2026-11-29"
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "day": "2026-12-29",
+        "months": 3
+      },
+      "expected": "2026-09-29"
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "day": "2026-12-29",
+        "months": 12
+      },
+      "expected": "2025-12-29"
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "day": "2026-12-29",
+        "months": 27
+      },
+      "expected": "2024-09-29"
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "day": "2026-03-31",
+        "months": 0
+      },
+      "expected": "2026-03-31"
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "day": "2026-03-31",
+        "months": 1
+      },
+      "expected": "2026-02-28"
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "day": "2026-03-31",
+        "months": 3
+      },
+      "expected": "2025-12-31"
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "day": "2026-03-31",
+        "months": 12
+      },
+      "expected": "2025-03-31"
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "day": "2026-03-31",
+        "months": 27
+      },
+      "expected": "2023-12-31"
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "day": "2028-02-29",
+        "months": 0
+      },
+      "expected": "2028-02-29"
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "day": "2028-02-29",
+        "months": 1
+      },
+      "expected": "2028-01-29"
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "day": "2028-02-29",
+        "months": 3
+      },
+      "expected": "2027-11-29"
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "day": "2028-02-29",
+        "months": 12
+      },
+      "expected": "2027-02-28"
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "day": "2028-02-29",
+        "months": 27
+      },
+      "expected": "2025-11-29"
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "day": "2026-05-31",
+        "months": 0
+      },
+      "expected": "2026-05-31"
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "day": "2026-05-31",
+        "months": 1
+      },
+      "expected": "2026-04-30"
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "day": "2026-05-31",
+        "months": 3
+      },
+      "expected": "2026-02-28"
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "day": "2026-05-31",
+        "months": 12
+      },
+      "expected": "2025-05-31"
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "day": "2026-05-31",
+        "months": 27
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "day": "2026-01-08",
+        "months": 0
+      },
+      "expected": "2026-01-08"
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "day": "2026-01-08",
+        "months": 1
+      },
+      "expected": "2025-12-08"
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "day": "2026-01-08",
+        "months": 3
+      },
+      "expected": "2025-10-08"
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "day": "2026-01-08",
+        "months": 12
+      },
+      "expected": "2025-01-08"
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "day": "2026-01-08",
+        "months": 27
+      },
+      "expected": "2023-10-08"
+    }
+  ]
+}

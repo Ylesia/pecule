@@ -1,0 +1,162 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id, r.category_id, c.name AS category_name, c.group_id, r.amount, r.member_id,\n                  m.name AS \"member_name?\", r.note, r.frequency AS \"frequency: Frequency\",\n                  r.start_month AS \"start_month: SqlDate\", r.end_month AS \"end_month: SqlDate\",\n                  r.is_active\n           FROM recurring_entries r\n           JOIN categories c ON c.id = r.category_id\n           JOIN category_groups g ON g.id = c.group_id\n           JOIN members m ON m.id = r.member_id\n           WHERE r.is_active AND r.amount > 0 AND c.kind = 'expense' AND c.direction = 'debit'\n             AND (r.end_month IS NULL OR r.end_month >= $1)\n             AND ($2::bigint IS NULL OR r.id = $2) AND ($3::bigint IS NULL OR r.member_id = $3)\n             AND NOT EXISTS (SELECT 1 FROM subscriptions s WHERE s.recurring_entry_id = r.id)\n             AND NOT EXISTS (SELECT 1 FROM categories f\n                             WHERE f.group_id = c.group_id AND f.kind = 'financing')\n           ORDER BY g.sort_order, c.sort_order, m.sort_order, r.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "category_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "category_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "group_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "group_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "member_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "member_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "frequency: Frequency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "frequency"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "start_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "start_month"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "end_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "end_month"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "is_active"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "0adae2c1a8ce8e0d3c4380eb87c437605a5a619409d95967e91eb6363bfe3d87"
+}

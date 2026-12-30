@@ -1,0 +1,160 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.id, r.category_id, c.name AS category_name, r.amount, r.member_id,\n                  m.name AS \"member_name?\", r.note, r.frequency AS \"frequency: Frequency\",\n                  r.start_month AS \"start_month: SqlDate\", r.end_month AS \"end_month: SqlDate\",\n                  r.is_active, s.name AS \"subscription_name?\"\n           FROM recurring_entries r\n           JOIN categories c ON c.id = r.category_id JOIN category_groups g ON g.id = c.group_id\n           JOIN members m ON m.id = r.member_id\n           LEFT JOIN subscriptions s ON s.recurring_entry_id = r.id\n           WHERE $1::bigint IS NULL OR r.id = $1\n           ORDER BY g.sort_order, c.sort_order, m.sort_order, r.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "category_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "category_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "category_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "member_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "member_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "frequency: Frequency",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "frequency"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "start_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "start_month"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "end_month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "end_month"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "recurring_entries",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "subscription_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "0cd1eabba972a668409c75667b4d77b6054a82a0a2e9eee08fa666bd1f92238a"
+}

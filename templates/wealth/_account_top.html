@@ -1,0 +1,13 @@
+{# Value of an account and its curve: what HTMX replaces when the period changes. #}
+{% let value = &view.valued.valuation %}
+<section id="curve" class="item-top">
+  <div class="figure-block">
+    <div class="muted-text">{{ page.t("wealth.value") }}</div>
+    <p class="main-figure">{% call wealth::total(page, value) %}{% endcall %}</p>
+    {% call wealth::period_change(page, view.curve) %}{% endcall %}
+    {% if account.has_holdings() %}{% if let Some(gain) = value.gain() %}<p class="figure-line"><span class="muted-text">{{ page.t("wealth.unrealised_gain_label") }}</span> {% call wealth::gain_text(page, gain, "EUR") %}{% endcall %}</p>{% endif %}{% endif %}
+    {% call wealth::converted(page, value) %}{% endcall %}
+    {% call wealth::missing(page, value) %}{% endcall %}
+  </div>
+  {% call wealth::curve_block(page, view.curve) %}{% endcall %}
+</section>

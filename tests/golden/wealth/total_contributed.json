@@ -1,0 +1,24 @@
+{
+  "function": "wealth::total_contributed",
+  "reference": "patrimoine.calculs.total_verse",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "amounts": []
+      },
+      "expected": "0.00"
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "amounts": [
+          "2000",
+          "-512.25"
+        ]
+      },
+      "expected": "1487.75"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{# Parts of the two income tax pages. #}
+{% import "simulator/_macros.html" as sim %}
+
+{% macro tabs(page, tab) %}
+<nav class="tax-tabs" aria-label="{{ page.t("income_tax.tab.label") }}">
+  <a class="choice-pill" href="/income-tax"{% if tab == "calculation" %} aria-current="page"{% endif %}>{{ page.t("income_tax.tab.calculation") }}</a>
+  <a class="choice-pill" href="/income-tax/withholding"{% if tab == "withholding" %} aria-current="page"{% endif %}>{{ page.t("income_tax.tab.withholding") }}</a>
+</nav>
+{% endmacro %}
+
+{# The partners side by side. #}
+{% macro partners(page, partners) %}
+<div class="partners">
+  {% for partner in partners.iter() %}
+  <section id="section-{{ partner.id }}" aria-labelledby="title-{{ partner.id }}"{% if partner.is_for_couple %} data-visible-if="filing:couple"{% endif %}>
+    <h2 class="section-title" id="title-{{ partner.id }}">{{ partner.title }}</h2>
+    {% call sim::fields(page, partner.fields) %}{% endcall %}
+  </section>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro groups(page, groups) %}
+{% for group in groups.iter() %}
+<fieldset class="field-group" id="group-{{ group.id }}"{% if group.is_for_couple %} data-visible-if="filing:couple"{% endif %}>
+  <legend class="block-title">{{ group.title }}</legend>
+  {% call sim::fields(page, group.fields) %}{% endcall %}
+</fieldset>
+{% endfor %}
+{% endmacro %}
+
+{% macro copy(page, copy, is_sent_alone) %}
+<div id="rental-values" class="rental-copy"{% if is_sent_alone %} hx-swap-oob="true"{% endif %}>
+  <input type="hidden" name="rental_copy" value="{{ copy.text }}">
+  {% if let Some(values) = &copy.values %}
+  <p class="mb-1">{{ values.title }} <em>{{ values.name }}</em>{{ values.details }}</p>
+  {% if values.is_changed %}<p class="mb-1 fw-semibold" id="rental-changed">{{ page.t("income_tax.copy.changed") }}</p>{% endif %}
+  <ul class="mb-0">{% for line in &values.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro lines(lines) %}
+<dl class="detail-lines">
+  {% for line in lines.iter() %}<div{% if line.is_strong %} class="fw-semibold"{% endif %}><dt>{{ line.label }}</dt><dd{% if line.is_gain %} class="text-success"{% endif %}>{{ line.amount }}</dd></div>{% endfor %}
+</dl>
+{% endmacro %}
+
+{% macro steps(steps) %}
+<ol class="steps">
+  {% for step in steps.iter() %}
+  <li>
+    <div class="step-title"><span>{{ step.title }}</span><span class="amount">{{ step.result }}</span></div>
+    {% for sentence in &step.sentences %}<div class="muted-text">{{ sentence }}</div>{% endfor %}
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro alerts(alerts) %}
+{% for alert in alerts.iter() %}<div class="alert {{ alert.class }}" role="alert">{{ alert.text }}</div>{% endfor %}
+{% endmacro %}
+
+{% macro advice(list) %}
+<ul class="bullet-list">{% for advice in list.iter() %}<li><strong>{{ advice.title }}.</strong> {{ advice.text }}</li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro rates(page, rates, is_sent_alone) %}
+<section id="withholding-rates" class="withholding-rates" aria-label="{{ page.t("withholding.region") }}" aria-live="polite"{% if is_sent_alone %} hx-swap-oob="true"{% endif %}>
+  <div><p class="muted-text">{{ rates.label }}</p><p class="main-figure" id="common-rate">{{ rates.rate }}</p></div>
+  {% for (label, rate) in &rates.partners %}<div><p class="muted-text">{{ label }}</p><p class="own-rate" id="rate-{{ loop.index }}">{{ rate }}</p></div>{% endfor %}
+</section>
+{% endmacro %}

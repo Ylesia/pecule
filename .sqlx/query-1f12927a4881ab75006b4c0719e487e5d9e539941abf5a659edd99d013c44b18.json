@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE tax_parameters SET value = $3, source = $4, is_estimate = $5, updated_at = now()\n         WHERE year = $1 AND key = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int2",
+        "Text",
+        "Numeric",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1f12927a4881ab75006b4c0719e487e5d9e539941abf5a659edd99d013c44b18"
+}

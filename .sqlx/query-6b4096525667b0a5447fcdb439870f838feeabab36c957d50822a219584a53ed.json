@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO tax_parameters (year, key, value, source, is_estimate)\n         SELECT (year + 1)::smallint, key, value, source, TRUE FROM tax_parameters\n         WHERE year = $1 AND key = ANY($2) ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int2",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6b4096525667b0a5447fcdb439870f838feeabab36c957d50822a219584a53ed"
+}

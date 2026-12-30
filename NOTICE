@@ -1,0 +1,58 @@
+Pécule
+Copyright (C) 2026 the Pécule contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License, version 3 only, as published
+by the Free Software Foundation. The full text is in the file LICENSE.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.
+
+The logo in static/brand/, the menu icons in static/icons/ and the pictograms in
+static/pictograms/ were drawn for this project and are under the same licence.
+
+
+Work of other people included in this repository
+================================================
+
+Bootstrap 5.3.9 - static/vendor/bootstrap/
+Copyright 2011-2026 The Bootstrap Authors
+MIT licence, text below. https://getbootstrap.com/
+
+Chart.js 4.6.3 - static/vendor/chartjs/
+Copyright 2014-2026 Chart.js Contributors
+MIT licence, text below. https://www.chartjs.org/
+It includes @kurkle/color, copyright Jukka Kurkela, MIT licence.
+
+htmx 2.0.11 - static/vendor/htmx/
+Zero-Clause BSD licence (0BSD). https://htmx.org/
+
+Inter - static/fonts/
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+SIL Open Font License 1.1, text in static/fonts/inter-LICENSE.txt
+
+The Rust crates are not in this repository: Cargo.lock names them, and
+"scripts/cargo deny list" prints the licence of each one. If you give somebody
+a compiled program or an image, their notices must go with it.
+
+
+The MIT licence
+===============
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

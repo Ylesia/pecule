@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO prices (asset_id, priced_at, price, source) VALUES ($1, $2, $3, 'manual')\n         ON CONFLICT (asset_id, priced_at, source) DO UPDATE SET price = EXCLUDED.price",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Timestamptz",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b42c55e3915fc47eaae9d3f4bd8391b4192f747ab0652dcfb8a4d49909f76583"
+}

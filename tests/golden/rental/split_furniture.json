@@ -1,0 +1,2707 @@
+{
+  "function": "rental::split_furniture",
+  "reference": "locatif.calculs.ventiler_mobilier",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "5621.66",
+          "depreciation_stock": "14061.07",
+          "depreciation_computed": "11768.81",
+          "depreciation_capped": "5985.15",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5621.66",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13697.58",
+        "stock_without_furniture": "10958.06",
+        "year_share": "0.7594"
+      },
+      "expected": {
+        "to_add_back": "4269.088604",
+        "stock": "11234.094306"
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "2044.02",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "8501.64",
+          "depreciation_computed": "9294.8",
+          "depreciation_capped": "8501.64",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8248"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "7012.152672"
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "18062.27",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "8866.47",
+          "depreciation_computed": "11713.2",
+          "depreciation_capped": "8866.47",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.2425"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "2150.118975"
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "718.28",
+          "depreciation_stock": "6820.13",
+          "depreciation_computed": "11388.02",
+          "depreciation_capped": "7538.41",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "718.28",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.4303"
+      },
+      "expected": {
+        "to_add_back": "309.075884",
+        "stock": "2934.701939"
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "324.77",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5828.27",
+          "depreciation_computed": "10597.01",
+          "depreciation_capped": "5828.27",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6303"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "3673.558581"
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "3299.31",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "12800.60",
+          "depreciation_computed": "10787.49",
+          "depreciation_capped": "1620.57",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "11180.03",
+        "stock_without_furniture": "8944.02",
+        "year_share": "0.382"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "9563.07774"
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "tax": {
+          "base": "1556.25",
+          "income_tax": "513.5625",
+          "social_contributions": "281.68125",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "8219.16",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11250.23",
+          "depreciation_capped": "3250.43",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3250.43",
+          "depreciation_used_from_stock": "4968.73",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "4968.73",
+        "stock_without_furniture": "3974.98",
+        "year_share": "0.142"
+      },
+      "expected": {
+        "to_add_back": "4436.54106",
+        "stock": "0.00000"
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "tax": {
+          "base": "2569.60",
+          "income_tax": "847.9680",
+          "social_contributions": "465.09760",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "6114.22",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11968.4",
+          "depreciation_capped": "6114.22",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "6114.22",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.732"
+      },
+      "expected": {
+        "to_add_back": "4475.60904",
+        "stock": "0.00000"
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "9758.90",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "17426.85",
+          "depreciation_computed": "9485.53",
+          "depreciation_capped": "7902.61",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "9524.24",
+        "stock_without_furniture": "7619.39",
+        "year_share": "0.8297"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "14176.185517"
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "5796.42",
+          "depreciation_stock": "2295.73",
+          "depreciation_computed": "9283.26",
+          "depreciation_capped": "8092.15",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5796.42",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7552"
+      },
+      "expected": {
+        "to_add_back": "4377.456384",
+        "stock": "1733.735296"
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "700",
+          "depreciation_used": "8789.97",
+          "depreciation_stock": "6893.83",
+          "depreciation_computed": "9256.8",
+          "depreciation_capped": "1986",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "1986",
+          "depreciation_used_from_stock": "6803.97",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13697.8",
+        "stock_without_furniture": "10958.24",
+        "year_share": "0.6529"
+      },
+      "expected": {
+        "to_add_back": "6739.8354",
+        "stock": "5515.064000"
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "6559.64",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "2366.26",
+          "depreciation_computed": "11168.08",
+          "depreciation_capped": "2366.26",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6093"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1441.762218"
+      }
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "8196.35",
+          "deficit_expired": "761",
+          "depreciation_used": "0",
+          "depreciation_stock": "22154.77",
+          "depreciation_computed": "9319.54",
+          "depreciation_capped": "8749.94",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13404.83",
+        "stock_without_furniture": "10723.86",
+        "year_share": "0.2419"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "12840.470486"
+      }
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "5415.95",
+          "depreciation_stock": "1530.43",
+          "depreciation_computed": "11929.68",
+          "depreciation_capped": "6946.38",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5415.95",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.3701"
+      },
+      "expected": {
+        "to_add_back": "2004.443095",
+        "stock": "566.412143"
+      }
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "tax": {
+          "base": "5762.08",
+          "income_tax": "1901.4864",
+          "social_contributions": "1042.93648",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "3261",
+          "depreciation_used": "440.8",
+          "depreciation_stock": "0.0",
+          "depreciation_computed": "9438.89",
+          "depreciation_capped": "440.8",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "440.8",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.3189"
+      },
+      "expected": {
+        "to_add_back": "140.57112",
+        "stock": "0.00000"
+      }
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "tax": {
+          "base": "3621.12",
+          "income_tax": "1194.9696",
+          "social_contributions": "655.42272",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "8444.8",
+          "depreciation_stock": "0.0",
+          "depreciation_computed": "9822.43",
+          "depreciation_capped": "8444.8",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "8444.8",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7565"
+      },
+      "expected": {
+        "to_add_back": "6388.49120",
+        "stock": "0.00000"
+      }
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "3486.36",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "3547.35",
+          "depreciation_computed": "11613.51",
+          "depreciation_capped": "3547.35",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.2218"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "786.802230"
+      }
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "tax": {
+          "base": "6420.04",
+          "income_tax": "2118.6132",
+          "social_contributions": "1162.02724",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "6658.47",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "10077.72",
+          "depreciation_capped": "6658.47",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "6658.47",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.5515"
+      },
+      "expected": {
+        "to_add_back": "3672.146205",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "tax": {
+          "base": "11534.61",
+          "income_tax": "3806.4213",
+          "social_contributions": "2087.76441",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "3400.46",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11732.52",
+          "depreciation_capped": "3400.46",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3400.46",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.759"
+      },
+      "expected": {
+        "to_add_back": "2580.94914",
+        "stock": "0.00000"
+      }
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "tax": {
+          "base": "5044.14",
+          "income_tax": "1664.5662",
+          "social_contributions": "912.98934",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "5903.12",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9750.58",
+          "depreciation_capped": "5903.12",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5903.12",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.3895"
+      },
+      "expected": {
+        "to_add_back": "2299.265240",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "7307.26",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "16547.25",
+          "depreciation_computed": "9831.86",
+          "depreciation_capped": "8707.14",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "7840.11",
+        "stock_without_furniture": "6272.09",
+        "year_share": "0.3428"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "9256.897592"
+      }
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "3696.90",
+          "depreciation_stock": "13809.79",
+          "depreciation_computed": "11701.45",
+          "depreciation_capped": "5556.09",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3696.90",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "11950.6",
+        "stock_without_furniture": "9560.48",
+        "year_share": "0.9054"
+      },
+      "expected": {
+        "to_add_back": "3347.173260",
+        "stock": "11243.790626"
+      }
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "2226.00",
+          "depreciation_stock": "10385.94",
+          "depreciation_computed": "11806.62",
+          "depreciation_capped": "3445.21",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "2226.00",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "9166.73",
+        "stock_without_furniture": "7333.38",
+        "year_share": "0.4906"
+      },
+      "expected": {
+        "to_add_back": "1092.075600",
+        "stock": "7931.524426"
+      }
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "2218.12",
+          "depreciation_stock": "13337.41",
+          "depreciation_computed": "11657.03",
+          "depreciation_capped": "604.31",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "604.31",
+          "depreciation_used_from_stock": "1613.81",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "14951.22",
+        "stock_without_furniture": "11960.98",
+        "year_share": "0.8384"
+      },
+      "expected": {
+        "to_add_back": "1797.701935753395375093136212",
+        "stock": "10669.93156824660462490686379"
+      }
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "tax": {
+          "base": "6369.51",
+          "income_tax": "2101.9383",
+          "social_contributions": "1152.88131",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "8825.01",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11523.73",
+          "depreciation_capped": "8825.01",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "8825.01",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.5404"
+      },
+      "expected": {
+        "to_add_back": "4769.035404",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1689.93",
+          "deficit_expired": "3261",
+          "depreciation_used": "0",
+          "depreciation_stock": "3954.75",
+          "depreciation_computed": "9548.64",
+          "depreciation_capped": "3954.75",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.4767"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1885.229325"
+      }
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "8993.67",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "7115.56",
+          "depreciation_computed": "9611.44",
+          "depreciation_capped": "139.81",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "6975.75",
+        "stock_without_furniture": "5580.60",
+        "year_share": "0.6425"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "5670.427925"
+      }
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1798.96",
+          "deficit_expired": "0",
+          "depreciation_used": "0.00",
+          "depreciation_stock": "19973.39",
+          "depreciation_computed": "10792.55",
+          "depreciation_capped": "6414.72",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0.00",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13558.67",
+        "stock_without_furniture": "10846.94",
+        "year_share": "0.2442"
+      },
+      "expected": {
+        "to_add_back": "0.000000",
+        "stock": "12413.414624"
+      }
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "15356.13",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "7909.11",
+          "depreciation_computed": "11707.56",
+          "depreciation_capped": "7909.11",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7819"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "6184.133109"
+      }
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "7717.42",
+          "depreciation_stock": "5731.37",
+          "depreciation_computed": "10410.34",
+          "depreciation_capped": "8349.65",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "7717.42",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "5099.14",
+        "stock_without_furniture": "4079.31",
+        "year_share": "0.007"
+      },
+      "expected": {
+        "to_add_back": "54.02194",
+        "stock": "4083.73561"
+      }
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "1227.47",
+          "depreciation_stock": "6444.75",
+          "depreciation_computed": "10242.51",
+          "depreciation_capped": "184.58",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "184.58",
+          "depreciation_used_from_stock": "1042.89",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "7487.64",
+        "stock_without_furniture": "5990.11",
+        "year_share": "0.4026"
+      },
+      "expected": {
+        "to_add_back": "908.6236294369280574386589099",
+        "stock": "5155.798278563071942561341090"
+      }
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "tax": {
+          "base": "5259.92",
+          "income_tax": "1735.7736",
+          "social_contributions": "952.04552",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "3539.18",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "10027.78",
+          "depreciation_capped": "3539.18",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3539.18",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8246"
+      },
+      "expected": {
+        "to_add_back": "2918.407828",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "tax": {
+          "base": "1361.67",
+          "income_tax": "449.3511",
+          "social_contributions": "246.46227",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "16493.81",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9953.16",
+          "depreciation_capped": "4657.52",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "4657.52",
+          "depreciation_used_from_stock": "11836.29",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "11836.29",
+        "stock_without_furniture": "9469.03",
+        "year_share": "0.0872"
+      },
+      "expected": {
+        "to_add_back": "9875.165744",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "17397.62",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "6914.03",
+          "depreciation_computed": "10744.57",
+          "depreciation_capped": "6914.03",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.5811"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "4017.742833"
+      }
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "10912.34",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "9051.82",
+          "depreciation_computed": "11804.67",
+          "depreciation_capped": "4627.44",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "4424.38",
+        "stock_without_furniture": "3539.50",
+        "year_share": "0.9013"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "7710.211672"
+      }
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1717.14",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "5585.67",
+          "depreciation_computed": "11498.94",
+          "depreciation_capped": "5585.67",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.3925"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "2192.375475"
+      }
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "18588.21",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "19228.69",
+          "depreciation_computed": "9137.11",
+          "depreciation_capped": "4827.95",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "14400.74",
+        "stock_without_furniture": "11520.59",
+        "year_share": "0.8361"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "15557.238995"
+      }
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "18872.36",
+          "depreciation_stock": "1628.08",
+          "depreciation_computed": "11212.48",
+          "depreciation_capped": "6542.36",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "6542.36",
+          "depreciation_used_from_stock": "12330.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13958.08",
+        "stock_without_furniture": "11166.46",
+        "year_share": "0.9911"
+      },
+      "expected": {
+        "to_add_back": "16348.12946256273642220133428",
+        "stock": "1302.463533437263577798665719"
+      }
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "6314.79",
+          "depreciation_stock": "9553.76",
+          "depreciation_computed": "10795.23",
+          "depreciation_capped": "8446.29",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "6314.79",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "7422.26",
+        "stock_without_furniture": "5937.81",
+        "year_share": "0.9502"
+      },
+      "expected": {
+        "to_add_back": "6000.313458",
+        "stock": "7963.161300"
+      }
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "7579.12",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "1523.54",
+          "depreciation_computed": "9223.79",
+          "depreciation_capped": "1523.54",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7812"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1190.189448"
+      }
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "tax": {
+          "base": "2964.29",
+          "income_tax": "978.2157",
+          "social_contributions": "536.53649",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "761",
+          "depreciation_used": "5451.77",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "10413.11",
+          "depreciation_capped": "5451.77",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5451.77",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8503"
+      },
+      "expected": {
+        "to_add_back": "4635.640031",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1586.37",
+          "deficit_expired": "0",
+          "depreciation_used": "0.00",
+          "depreciation_stock": "8120.12",
+          "depreciation_computed": "10286.98",
+          "depreciation_capped": "8120.12",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0.00",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.9998"
+      },
+      "expected": {
+        "to_add_back": "0.000000",
+        "stock": "8118.495976"
+      }
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "17604.25",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "7646.37",
+          "depreciation_computed": "9811.54",
+          "depreciation_capped": "7646.37",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8497"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "6497.120589"
+      }
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "10643.18",
+          "deficit_expired": "3261",
+          "depreciation_used": "0",
+          "depreciation_stock": "16484.04",
+          "depreciation_computed": "10577.17",
+          "depreciation_capped": "2064.47",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "14419.57",
+        "stock_without_furniture": "11535.66",
+        "year_share": "0.4151"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "12392.621497"
+      }
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "11218.14",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5242.04",
+          "depreciation_computed": "10968.65",
+          "depreciation_capped": "5242.04",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.3521"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1845.722284"
+      }
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "tax": {
+          "base": "15327.94",
+          "income_tax": "5058.2202",
+          "social_contributions": "2774.35714",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "2009.17",
+          "depreciation_stock": "0",
+          "depreciation_computed": "10180.15",
+          "depreciation_capped": "2009.17",
+          "depreciation_lost": "0.00",
+          "depreciation_used_from_year": "2009.17",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7914"
+      },
+      "expected": {
+        "to_add_back": "1590.057138",
+        "stock": "0.0000"
+      }
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "1959.67",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9972.93",
+          "depreciation_capped": "5849.68",
+          "depreciation_lost": "16996.12",
+          "depreciation_used_from_year": "1959.67",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "13106.11",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13106.11",
+        "stock_without_furniture": "10484.89",
+        "year_share": "0.7448"
+      },
+      "expected": {
+        "to_add_back": "1459.562216",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "12315.34",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "13895.38",
+          "depreciation_computed": "9482.79",
+          "depreciation_capped": "5771.88",
+          "depreciation_lost": "5771.88",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13895.38",
+        "stock_without_furniture": "11116.30",
+        "year_share": "0.1026"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "11116.300000"
+      }
+    },
+    {
+      "name": "case_048",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "10056.44",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "1174.63",
+          "depreciation_computed": "11497.09",
+          "depreciation_capped": "4238.32",
+          "depreciation_lost": "4238.32",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "1174.63",
+        "stock_without_furniture": "939.70",
+        "year_share": "0.9838"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "939.700000"
+      }
+    },
+    {
+      "name": "case_049",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "4737.64",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "0",
+          "depreciation_computed": "9208.18",
+          "depreciation_capped": "29.78",
+          "depreciation_lost": "29.78",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.9585"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "0.0000"
+      }
+    },
+    {
+      "name": "case_050",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "977.77",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "6756.02",
+          "depreciation_computed": "10830.05",
+          "depreciation_capped": "3807.54",
+          "depreciation_lost": "3807.54",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "6756.02",
+        "stock_without_furniture": "5404.82",
+        "year_share": "0.2531"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "5404.820000"
+      }
+    },
+    {
+      "name": "case_051",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "9528.60",
+          "depreciation_stock": "1494.26",
+          "depreciation_computed": "10175.5",
+          "depreciation_capped": "6032.58",
+          "depreciation_lost": "0.00",
+          "depreciation_used_from_year": "6032.58",
+          "depreciation_used_from_stock": "3496.02",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "4990.28",
+        "stock_without_furniture": "3992.22",
+        "year_share": "0.9447"
+      },
+      "expected": {
+        "to_add_back": "8495.791523736399560746090400",
+        "stock": "1195.406802263600439253909600"
+      }
+    },
+    {
+      "name": "case_052",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "7682.07",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "0",
+          "depreciation_computed": "11918.38",
+          "depreciation_capped": "8058.86",
+          "depreciation_lost": "15269.99",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "7211.13",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "7211.13",
+        "stock_without_furniture": "5768.90",
+        "year_share": "0.0864"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_053",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "6371.57",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "0",
+          "depreciation_computed": "10178.88",
+          "depreciation_capped": "8762.93",
+          "depreciation_lost": "8762.93",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.2032"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "0.0000"
+      }
+    },
+    {
+      "name": "case_054",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "6732.79",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5727.29",
+          "depreciation_computed": "10407.3",
+          "depreciation_capped": "7024.71",
+          "depreciation_lost": "7024.71",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "5727.29",
+        "stock_without_furniture": "4581.83",
+        "year_share": "0.0794"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "4581.830000"
+      }
+    },
+    {
+      "name": "case_055",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "21698.47",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "4729.26",
+          "depreciation_computed": "10307.65",
+          "depreciation_capped": "1600.72",
+          "depreciation_lost": "1600.72",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "4729.26",
+        "stock_without_furniture": "3783.41",
+        "year_share": "0.513"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "3783.41000"
+      }
+    },
+    {
+      "name": "case_056",
+      "input": {
+        "tax": {
+          "base": "9079.12",
+          "income_tax": "2996.1096",
+          "social_contributions": "1643.32072",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "1465.52",
+          "depreciation_stock": "0",
+          "depreciation_computed": "9900.33",
+          "depreciation_capped": "1465.52",
+          "depreciation_lost": "10279.13",
+          "depreciation_used_from_year": "1465.52",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "10279.13",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "10279.13",
+        "stock_without_furniture": "8223.30",
+        "year_share": "0.1881"
+      },
+      "expected": {
+        "to_add_back": "275.664312",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_057",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "2358.48",
+          "deficit_expired": "761",
+          "depreciation_used": "0.00",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9142.1",
+          "depreciation_capped": "7477.42",
+          "depreciation_lost": "9038.78",
+          "depreciation_used_from_year": "0.00",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "1561.36",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "1561.36",
+        "stock_without_furniture": "1249.09",
+        "year_share": "0.6752"
+      },
+      "expected": {
+        "to_add_back": "0.000000",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_058",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "12014.39",
+          "depreciation_stock": "389.34",
+          "depreciation_computed": "11040.99",
+          "depreciation_capped": "6098.66",
+          "depreciation_lost": "0.00",
+          "depreciation_used_from_year": "6098.66",
+          "depreciation_used_from_stock": "5915.73",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "6305.07",
+        "stock_without_furniture": "5044.06",
+        "year_share": "0.2926"
+      },
+      "expected": {
+        "to_add_back": "6517.055668998777174559521147",
+        "stock": "311.472247001222825440478853"
+      }
+    },
+    {
+      "name": "case_059",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "3261",
+          "depreciation_used": "4065.66",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "10000.96",
+          "depreciation_capped": "4221.46",
+          "depreciation_lost": "417.66",
+          "depreciation_used_from_year": "4065.66",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "261.86",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "261.86",
+        "stock_without_furniture": "209.49",
+        "year_share": "0.9424"
+      },
+      "expected": {
+        "to_add_back": "3831.477984",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_060",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "8164.63",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "6754.47",
+          "depreciation_computed": "11242.97",
+          "depreciation_capped": "6754.47",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.923"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "6234.37581"
+      }
+    },
+    {
+      "name": "case_061",
+      "input": {
+        "tax": {
+          "base": "7215.44",
+          "income_tax": "2381.0952",
+          "social_contributions": "1305.99464",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "1970.61",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9257.58",
+          "depreciation_capped": "1970.61",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "1970.61",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8371"
+      },
+      "expected": {
+        "to_add_back": "1649.597631",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_062",
+      "input": {
+        "tax": {
+          "base": "3830.96",
+          "income_tax": "1264.2168",
+          "social_contributions": "693.40376",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "5338.75",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9486.74",
+          "depreciation_capped": "5338.75",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "5338.75",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.7431"
+      },
+      "expected": {
+        "to_add_back": "3967.225125",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_063",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "15341.04",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "17875.86",
+          "depreciation_computed": "9766.01",
+          "depreciation_capped": "3717.51",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "14158.35",
+        "stock_without_furniture": "11326.68",
+        "year_share": "0.5298"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "13296.216798"
+      }
+    },
+    {
+      "name": "case_064",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "2928.18",
+          "depreciation_stock": "9636.81",
+          "depreciation_computed": "11188.5",
+          "depreciation_capped": "3130.14",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "2928.18",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "9434.85",
+        "stock_without_furniture": "7547.88",
+        "year_share": "0.9753"
+      },
+      "expected": {
+        "to_add_back": "2855.853954",
+        "stock": "7744.851588"
+      }
+    },
+    {
+      "name": "case_065",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1158.48",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "12835.83",
+          "depreciation_computed": "9285.09",
+          "depreciation_capped": "43.48",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "12792.35",
+        "stock_without_furniture": "10233.88",
+        "year_share": "0.009"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "10234.27132"
+      }
+    },
+    {
+      "name": "case_066",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "3689.79",
+          "depreciation_stock": "15298.01",
+          "depreciation_computed": "9040.03",
+          "depreciation_capped": "6876.34",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3689.79",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "12111.46",
+        "stock_without_furniture": "9689.17",
+        "year_share": "0.4535"
+      },
+      "expected": {
+        "to_add_back": "1673.319765",
+        "stock": "11134.270425"
+      }
+    },
+    {
+      "name": "case_067",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "1618.93",
+          "depreciation_stock": "12075.41",
+          "depreciation_computed": "9736.15",
+          "depreciation_capped": "8151.55",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "1618.93",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "5542.79",
+        "stock_without_furniture": "4434.23",
+        "year_share": "0.2366"
+      },
+      "expected": {
+        "to_add_back": "383.038838",
+        "stock": "5979.847892"
+      }
+    },
+    {
+      "name": "case_068",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "6898.51",
+          "deficit_expired": "900",
+          "depreciation_used": "0",
+          "depreciation_stock": "17374.27",
+          "depreciation_computed": "11291.8",
+          "depreciation_capped": "6740.44",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "10633.83",
+        "stock_without_furniture": "8507.06",
+        "year_share": "0.5827"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "12434.714388"
+      }
+    },
+    {
+      "name": "case_069",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "10135.72",
+          "depreciation_stock": "895.38",
+          "depreciation_computed": "10067.93",
+          "depreciation_capped": "848.27",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "848.27",
+          "depreciation_used_from_stock": "9287.45",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "10182.83",
+        "stock_without_furniture": "8146.26",
+        "year_share": "0.2903"
+      },
+      "expected": {
+        "to_add_back": "7676.209132721476249726254882",
+        "stock": "716.303648278523750273745118"
+      }
+    },
+    {
+      "name": "case_070",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "10324.38",
+          "depreciation_stock": "9693.34",
+          "depreciation_computed": "10201.87",
+          "depreciation_capped": "6544.93",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "6544.93",
+          "depreciation_used_from_stock": "3779.45",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "13472.79",
+        "stock_without_furniture": "10778.23",
+        "year_share": "0.9245"
+      },
+      "expected": {
+        "to_add_back": "9074.347223950655357947388774",
+        "stock": "7754.670561049344642052611226"
+      }
+    },
+    {
+      "name": "case_071",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "19013.93",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5388.34",
+          "depreciation_computed": "10772.17",
+          "depreciation_capped": "2834.04",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "2554.3",
+        "stock_without_furniture": "2043.44",
+        "year_share": "0.0577"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "2206.964108"
+      }
+    },
+    {
+      "name": "case_072",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "15571.20",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "11055.38",
+          "depreciation_computed": "10179.16",
+          "depreciation_capped": "8795.36",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "2260.02",
+        "stock_without_furniture": "1808.02",
+        "year_share": "0.673"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "7727.29728"
+      }
+    },
+    {
+      "name": "case_073",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "24492.76",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "12184.28",
+          "depreciation_computed": "11351.27",
+          "depreciation_capped": "1584.61",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "10599.67",
+        "stock_without_furniture": "8479.74",
+        "year_share": "0.4664"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "9218.802104"
+      }
+    },
+    {
+      "name": "case_074",
+      "input": {
+        "tax": {
+          "base": "6723.07",
+          "income_tax": "2218.6131",
+          "social_contributions": "1216.87567",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "2557.03",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11162.18",
+          "depreciation_capped": "2557.03",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "2557.03",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6318"
+      },
+      "expected": {
+        "to_add_back": "1615.531554",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_075",
+      "input": {
+        "tax": {
+          "base": "1430.49",
+          "income_tax": "472.0617",
+          "social_contributions": "258.91869",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "8072.55",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11943.58",
+          "depreciation_capped": "8072.55",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "8072.55",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.8349"
+      },
+      "expected": {
+        "to_add_back": "6739.771995",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_076",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "1442.15",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "1584.47",
+          "depreciation_computed": "11823.58",
+          "depreciation_capped": "1584.47",
+          "depreciation_lost": "12071.89",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "12071.89",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "12071.89",
+        "stock_without_furniture": "9657.51",
+        "year_share": "0.9983"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1581.776401"
+      }
+    },
+    {
+      "name": "case_077",
+      "input": {
+        "tax": {
+          "base": "6983.35",
+          "income_tax": "2304.5055",
+          "social_contributions": "1263.98635",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "7213.61",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9160.19",
+          "depreciation_capped": "7213.61",
+          "depreciation_lost": "967.44",
+          "depreciation_used_from_year": "7213.61",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "967.44",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "967.44",
+        "stock_without_furniture": "773.95",
+        "year_share": "0.3583"
+      },
+      "expected": {
+        "to_add_back": "2584.636463",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_078",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "457.23",
+          "depreciation_stock": "4962.12",
+          "depreciation_computed": "10817.22",
+          "depreciation_capped": "5419.35",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "457.23",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6575"
+      },
+      "expected": {
+        "to_add_back": "300.628725",
+        "stock": "3262.593900"
+      }
+    },
+    {
+      "name": "case_079",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "11331.55",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5539",
+          "depreciation_computed": "10718.2",
+          "depreciation_capped": "5539",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.1839"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "1018.6221"
+      }
+    },
+    {
+      "name": "case_080",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "16783.63",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5726.35",
+          "depreciation_computed": "9033.03",
+          "depreciation_capped": "5726.35",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6118"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "3503.380930"
+      }
+    },
+    {
+      "name": "case_081",
+      "input": {
+        "tax": {
+          "base": "17126.04",
+          "income_tax": "5651.5932",
+          "social_contributions": "3099.81324",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "5013.35",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11556.33",
+          "depreciation_capped": "3313.79",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3313.79",
+          "depreciation_used_from_stock": "1699.56",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "1699.56",
+        "stock_without_furniture": "1359.65",
+        "year_share": "0.6382"
+      },
+      "expected": {
+        "to_add_back": "3474.510778",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_082",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "900",
+          "depreciation_used": "158.56",
+          "depreciation_stock": "4225.72",
+          "depreciation_computed": "9125.14",
+          "depreciation_capped": "4384.28",
+          "depreciation_lost": "193.13",
+          "depreciation_used_from_year": "158.56",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "193.13",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "193.13",
+        "stock_without_furniture": "154.50",
+        "year_share": "0.1439"
+      },
+      "expected": {
+        "to_add_back": "22.816784",
+        "stock": "608.081108"
+      }
+    },
+    {
+      "name": "case_083",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "0",
+          "depreciation_used": "5019.82",
+          "depreciation_stock": "5680.32",
+          "depreciation_computed": "10903.64",
+          "depreciation_capped": "3344.32",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3344.32",
+          "depreciation_used_from_stock": "1675.50",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "7355.82",
+        "stock_without_furniture": "5884.66",
+        "year_share": "0.3549"
+      },
+      "expected": {
+        "to_add_back": "2527.300079115280145517427017",
+        "stock": "4544.259088884719854482572983"
+      }
+    },
+    {
+      "name": "case_084",
+      "input": {
+        "tax": {
+          "base": "0.00",
+          "income_tax": "0.0000",
+          "social_contributions": "0.00000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "819.46",
+          "deficit_expired": "0",
+          "depreciation_used": "0.00",
+          "depreciation_stock": "8296.71",
+          "depreciation_computed": "11959.91",
+          "depreciation_capped": "7680.96",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0.00",
+          "depreciation_used_from_stock": "0.00",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "615.75",
+        "stock_without_furniture": "492.60",
+        "year_share": "0.672"
+      },
+      "expected": {
+        "to_add_back": "0.00000",
+        "stock": "5654.20512"
+      }
+    },
+    {
+      "name": "case_085",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "5997.07",
+          "deficit_expired": "700",
+          "depreciation_used": "0",
+          "depreciation_stock": "12260.38",
+          "depreciation_computed": "10904.11",
+          "depreciation_capped": "2295.12",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "9965.26",
+        "stock_without_furniture": "7972.21",
+        "year_share": "0.1311"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "8273.100232"
+      }
+    },
+    {
+      "name": "case_086",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "4170.98",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "5202.25",
+          "depreciation_computed": "9729.35",
+          "depreciation_capped": "5202.25",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.5495"
+      },
+      "expected": {
+        "to_add_back": "0.0000",
+        "stock": "2858.636375"
+      }
+    },
+    {
+      "name": "case_087",
+      "input": {
+        "tax": {
+          "base": "5633.72",
+          "income_tax": "1859.1276",
+          "social_contributions": "1019.70332",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "700",
+          "depreciation_used": "3160.81",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "9468.59",
+          "depreciation_capped": "3160.81",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "3160.81",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.6238"
+      },
+      "expected": {
+        "to_add_back": "1971.713278",
+        "stock": "0.000000"
+      }
+    },
+    {
+      "name": "case_088",
+      "input": {
+        "tax": {
+          "base": "0",
+          "income_tax": "0.00",
+          "social_contributions": "0.000",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "15558.26",
+          "deficit_expired": "0",
+          "depreciation_used": "0",
+          "depreciation_stock": "2877.57",
+          "depreciation_computed": "11923.27",
+          "depreciation_capped": "2877.57",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "0",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.977"
+      },
+      "expected": {
+        "to_add_back": "0.000",
+        "stock": "2811.38589"
+      }
+    },
+    {
+      "name": "case_089",
+      "input": {
+        "tax": {
+          "base": "3680.51",
+          "income_tax": "1214.5683",
+          "social_contributions": "666.17231",
+          "tax_saving": "0",
+          "deficit_on_income": "0",
+          "deficit_carried": "0",
+          "deficit_expired": "761",
+          "depreciation_used": "586.98",
+          "depreciation_stock": "0.00",
+          "depreciation_computed": "11913.52",
+          "depreciation_capped": "586.98",
+          "depreciation_lost": "0",
+          "depreciation_used_from_year": "586.98",
+          "depreciation_used_from_stock": "0",
+          "depreciation_stock_expired": "0",
+          "exceeded_ceiling": null
+        },
+        "stock_before": "0",
+        "stock_without_furniture": "0.00",
+        "year_share": "0.714"
+      },
+      "expected": {
+        "to_add_back": "419.10372",
+        "stock": "0.00000"
+      }
+    }
+  ]
+}

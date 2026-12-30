@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO exchange_rates (currency, date, rate, source) VALUES ($1, $2, $3, 'ecb')\n         ON CONFLICT (currency, date) DO UPDATE SET rate = EXCLUDED.rate, source = 'ecb'\n         WHERE exchange_rates.rate <> EXCLUDED.rate",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Date",
+        "Numeric"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4b075088c17430f2b5708a3dd2578e803297d6fac589bad22819e67d69afc815"
+}

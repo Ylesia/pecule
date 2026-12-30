@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "_info.html" as info %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{{ view.account().name }} · {{ page.t("module.wealth") }}{% endblock %}
+{% block scripts %}{% include "wealth/_scripts.html" %}{% endblock %}
+{% block content %}
+{% let account = view.account() %}
+{% let is_part = false %}
+{% call wealth::back(page, "/wealth", page.t("module.wealth")) %}{% endcall %}
+<div class="item-head">
+  {{ page.item_icon(account.icon, account.name, 56) }}
+  <div class="item-name">
+    <h1 class="page-title">{{ account.name }}</h1>
+    <div class="muted-text">{{ page.member(account.owner_name) }} · {{ page.account_kind(account) }}{% if !account.institution.is_empty() %} · {{ account.institution }}{% endif %}{% if !account.is_active %} · <span class="edit-text">{{ page.t("wealth.account.inactive") }}</span>{% endif %}</div>
+    {% if let Some(manual) = view.valued.manual() %}
+    <div class="muted-text">{% if let Some((date, _)) = manual.latest %}{{ page.with("wealth.balance.of_title", "date", page.date(date)) }}{% else %}{{ page.t("wealth.balance.none_title") }}{% endif %}{% if manual.is_outdated %} · <span class="edit-text">{{ page.t("wealth.balance.to_update") }}</span>{% endif %}</div>
+    {% endif %}
+  </div>
+  {% if account.has_holdings() || page.is_admin() %}
+  <div class="item-actions">
+    {% if page.is_admin() %}<a class="button" href="/admin/accounts/{{ account.id }}">{{ page.icon("edit") }} {{ page.t("wealth.action.edit") }}</a>{% endif %}
+    {% if account.has_holdings() %}<a href="/wealth/accounts/{{ account.id }}/holdings/new" class="button button-primary">{{ page.icon("plus") }} <span><span class="visually-hidden">+ </span>{{ page.t("wealth.action.add") }}</span></a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% include "wealth/_account_top.html" %}
+
+{% if let Some(manual) = view.valued.manual() %}
+{% include "wealth/_manual_account.html" %}
+{% else %}
+{% include "wealth/_since_start.html" %}
+<section class="item-block">
+  <h2 class="section-title">{{ page.t("wealth.holding.many") }}</h2>
+  {% include "wealth/_holdings.html" %}
+</section>
+{% if !view.valued.contributions.is_empty() %}<div class="item-block">{% call wealth::contributions(page, view) %}{% endcall %}</div>{% endif %}
+{% endif %}
+{% endblock %}

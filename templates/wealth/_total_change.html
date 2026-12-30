@@ -1,0 +1,7 @@
+{# "+120.45 € (+0.2 %)", or a dash without a snapshot to compare with. #}
+{% if let Some(change) = change %}
+<span class="{{ page.change_class(change.amount) }}"><span class="text-nowrap">{{ page.signed_money(change.amount) }}</span>{% if change.percentage.is_some() %} <span class="text-nowrap">({{ page.signed_percentage(change.percentage) }})</span>{% endif %}{% if !change.is_complete %}<sup>*</sup>{% endif %}</span>
+{% if change.is_fallback %}<div class="muted-text">{{ page.with("wealth.dashboard.reference_of", "date", page.date(change.reference_date)) }}</div>{% endif %}
+{% else %}
+<span class="muted-text" title="{{ page.t("wealth.dashboard.no_reference") }}">–</span>
+{% endif %}

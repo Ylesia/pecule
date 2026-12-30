@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE assets SET last_price = $2, last_price_at = $3,\n             last_price_source = CASE WHEN $2::numeric IS NULL THEN NULL ELSE 'manual' END\n         WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Numeric",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "42b50da31614710c12e330cb7aa461aa36280f7dfd0bd7416e11872009447eda"
+}

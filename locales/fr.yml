@@ -1,0 +1,2740 @@
+app:
+  full_name: Pécule — finances du foyer
+language:
+  own_name: Français
+menu:
+  sections: Sections
+  settings: Menu
+  light_theme: Thème clair
+  dark_theme: Thème sombre
+  admin: Admin
+  security: Sécurité de la connexion
+  logout: Se déconnecter
+module:
+  wealth: Patrimoine
+  budget: Budget
+  rental: Locatif
+  income_tax: Impôts
+  loan: Crédit
+  disabled: Désactivé par l'administrateur
+login:
+  title: Connexion
+  username: Identifiant
+  password: Mot de passe
+  remember_me: Se souvenir de moi (30 jours)
+  submit: Se connecter
+  wrong: Identifiant ou mot de passe incorrect.
+  blocked: Trop de tentatives de connexion. Réessayez dans 15 minutes.
+  code_title: Deuxième étape
+  code: Code
+  code_help: Les 6 chiffres affichés par l'application du téléphone, ou l'un de vos codes de secours.
+  wrong_code: Ce code est faux ou a déjà servi.
+  start_again: Recommencer avec le mot de passe
+password:
+  too_short: le mot de passe doit avoir au moins 12 caractères.
+  too_long: le mot de passe est trop long.
+  same_as_username: le mot de passe doit être différent de l'identifiant.
+  too_simple: le mot de passe est trop simple.
+  only_digits: "le mot de passe ne peut pas être composé uniquement de chiffres."
+  well_known: "ce mot de passe fait partie des premiers qu'un attaquant essaie."
+login_security:
+  title: Sécurité de la connexion
+  of: "Compte : %{name}"
+  two_factor: Double authentification
+  "off": Désactivée.
+  why: Une fois activée, la connexion demande votre mot de passe, puis un code que votre téléphone change toutes les 30 secondes. Un mot de passe volé ne suffit alors plus.
+  needs: "Il faut une application de codes sur votre téléphone : Aegis, Google Authenticator ou celle de votre gestionnaire de mots de passe, par exemple."
+  your_password: Votre mot de passe
+  start: Activer
+  scan_title: Relier votre téléphone
+  scan: Scannez cette image avec l'application du téléphone, puis saisissez le code qu'elle affiche.
+  picture: Image à scanner avec l'application
+  same_phone: Cette page est ouverte sur ce téléphone ? Ouvrir l'application ici.
+  by_hand: "Ou saisissez cette clé à la main (type de code : temporel, 6 chiffres) :"
+  first_code: Code affiché par l'application
+  confirm: Vérifier le code et activer
+  too_late: Le lien a attendu plus de 15 minutes. Recommencez.
+  wrong_code: "Ce code n'est pas bon : vérifiez l'heure du téléphone, puis saisissez le code affiché maintenant."
+  wrong_password: Mot de passe incorrect. Rien n'a changé.
+  started: La double authentification est activée. Les autres sessions ouvertes de ce compte ont été fermées.
+  codes: Codes de secours
+  copy_now: "Imprimez-les ou copiez-les maintenant : ils ne seront plus jamais affichés."
+  codes_help: Si vous perdez votre téléphone, l'un de ces codes le remplace. Chacun sert une seule fois. Gardez-les loin de votre mot de passe.
+  do_not_reload: "Ne rechargez pas cette page : le navigateur proposerait de renvoyer le formulaire."
+  copied: J'ai copié les codes
+  on_since: "Activée depuis le %{date}."
+  codes_left:
+    one: "Il reste %{count} code de secours."
+    other: "Il reste %{count} codes de secours."
+  renew: Créer de nouveaux codes de secours
+  renew_help: Les anciens ne fonctionnent plus.
+  stop: Désactiver
+  stop_help: Le mot de passe suffit alors de nouveau.
+  stopped: La double authentification est désactivée.
+home:
+  title: Accueil
+  hello: "Bonjour %{name}"
+  today: "Nous sommes le %{date}."
+  partial_total: total partiel
+  partial_change: variation partielle
+  left_to_live_on: "reste à vivre en %{month}"
+  to_confirm:
+    one: "%{count} ligne à confirmer"
+    other: "%{count} lignes à confirmer"
+  per_month: "%{amount} par mois"
+  latest_scenario: "dernier scénario : %{name}"
+  latest_scenario_year: "dernier scénario, revenus %{year}"
+admin:
+  title: Administration
+  saved: Réglages enregistrés.
+  language: Langue
+  language_help: Langue de toutes les pages, pour tous les utilisateurs.
+  modules: Modules français
+  modules_help: Ces modules suivent les règles françaises. Quand un module est désactivé, son bouton est gris et ses pages ne s'ouvrent plus. Ses données sont gardées.
+  save: Enregistrer
+  saved_object: "Enregistré : %{name}."
+  deleted_object: "Supprimé : %{name}."
+  pages: "Pages de l'administration"
+  ask_delete: Supprimer cet élément ?
+  rows:
+    one: "%{count} ligne"
+    other: "%{count} lignes"
+  part:
+    agents: Agents IA
+    household: Foyer
+    prices: Cours
+    follow_up: Suivi et données
+  list:
+    select: Sélectionner
+    all: Tout
+    search: Rechercher
+    filter: Filtrer
+    empty: Rien à afficher.
+    pages: Pages de la liste
+    previous: Page précédente
+    next: Page suivante
+  subject:
+    agent_tokens: Jetons d'agent
+    agent_calls: Appels d'agent
+    agent_proposals: Requêtes IA
+    settings: Réglages
+    users: Utilisateurs
+    members: Membres
+    category_groups: Groupes
+    categories: Catégories
+    recurring_entries: Récurrences
+    subscriptions: Icônes des abonnements
+    budget_entries: Lignes du budget
+    accounts: Enveloppes
+    assets: Actifs
+    default_icons: Icônes par défaut
+    holdings: Positions
+    balances: Soldes manuels
+    contributions: Versements
+    snapshots: Instantanés
+    prices: Cours reçus
+    daily_prices: Cours quotidiens
+    exchange_rates: Taux de change
+    price_updates: Mises à jour des cours
+    price_incidents: Incidents de cours
+    tax_parameters: Paramètres fiscaux
+    scenarios: Scénarios enregistrés
+    changes: Journal des modifications
+    logins: Connexions
+    export: Exporter les données
+  about:
+    agent_tokens: "Un jeton par agent : il permet à un agent IA de lire les chiffres de Pécule et de proposer des modifications. Le désactiver coupe l'accès tout de suite."
+    agent_calls: Ce que les agents ont demandé, sur les 90 derniers jours. Les réponses ne sont pas gardées.
+    agent_proposals: "Ce que les agents proposent d'ajouter ou de modifier. Rien ne change sans l'accord d'un administrateur."
+    accounts: "Où se trouve l'argent : plans, livrets, portefeuilles. Les positions et les soldes se saisissent dans les pages Patrimoine."
+    budget_entries: Les lignes se saisissent et se modifient dans les pages Budget. Ici, une ligne ignorée peut être remise.
+    changes: Ce qui a été fait dans ces pages, par qui et quand. Le nom des champs est gardé, jamais leur valeur.
+    daily_prices: Un cours par jour pour chaque actif détenu, enregistré chaque soir. Les courbes en viennent.
+    default_icons: "Dessin de chaque type d'enveloppe et d'actif, quand rien d'autre n'est choisi."
+    exchange_rates: Taux de référence de la Banque centrale européenne, reçus chaque jour. Un taux saisi ici dépanne quand il en manque un.
+    members: "Les personnes du foyer. Chaque chose appartient à l'une d'elles, ou à toutes."
+    price_incidents: "Sources restées muettes plus d'un jour. Un e-mail part au début, un autre à la fin."
+    price_updates: Chaque demande aux sources de cours, sur les 30 derniers jours.
+    recurring_entries: Revenus et dépenses qui reviennent. Leurs lignes prévues apparaissent chaque mois dans le budget.
+    scenarios: Les scénarios se créent et se modifient dans leur simulateur.
+    snapshots: "Valeur de chaque enveloppe, enregistrée chaque soir. N'en supprimez une que si elle est fausse."
+    subscriptions: Les abonnements se gèrent dans les pages Budget. Ici, on choisit seulement leur icône.
+    tax_parameters: Valeurs fixées par la loi française, utilisées par les simulateurs. À vérifier chaque année.
+    users: "Les personnes qui peuvent se connecter. Un compte se ferme, il ne se supprime pas : ses saisies gardent son nom."
+    logins: Connexions des 90 derniers jours.
+  field:
+    token_prefix: Début du jeton
+    expires_on: Expire le
+    last_call_at: Dernière utilisation
+    created_at: Créé le
+    can_read_admin: Peut lire l'administration
+    can_propose: Peut proposer des modifications
+    agent: Agent
+    tool: Outil
+    parameters: Paramètres
+    duration: Durée
+    called_at: Date
+    number: N°
+    summary: Requête
+    username: "Nom d'utilisateur"
+    member: Membre
+    is_admin: Administrateur
+    is_active: Active
+    last_login_at: Dernière connexion
+    two_factor: Double authentification
+    reset_two_factor: Désactiver la double authentification
+    password: Mot de passe
+    password_again: Mot de passe, encore une fois
+    name: Nom
+    user: Utilisateur
+    sort_order: "Ordre d'affichage"
+    color: Couleur
+    section: Section
+    group: Groupe
+    direction: Sens
+    kind: Type
+    is_fixed_cost: Charge fixe
+    is_off_account: Hors compte courant
+    category: Catégorie
+    amount: Montant
+    frequency: Fréquence
+    start_month: Mois de début
+    end_month: Mois de fin
+    note: Note
+    subscription: Abonnement
+    icon: Icône
+    institution: Établissement
+    owner: Titulaire
+    currency: Devise
+    tracking_mode: Mode de suivi
+    isin: ISIN
+    price_source: Source de cours
+    symbol: Identifiant chez la source
+    asset_class: "Classe d'actif"
+    region: Zone géographique
+    sector: Secteur
+    last_price: Dernier cours
+    priced_at: Date du cours
+    date: Date
+    rate: Taux (1 EUR = x devise)
+    source: Source
+    year: Année
+    parameter: Paramètre
+    value: Valeur
+    is_estimate: Estimation
+    legal_source: Source légale
+    asset: Actif
+    account: Enveloppe
+    price: Prix
+    quantity: Quantité
+    value_eur: Valeur (EUR)
+    gain_eur: Plus-value latente (EUR)
+    is_complete: Complet
+    average_cost: PRU
+    updated_at: Modifié le
+    month: Mois
+    status: Statut
+    created_by: Saisi par
+    updated_by: Modifié par
+    label: Libellé
+    received_at: Reçu le
+    update_category: Source
+    started_at: Début
+    started_by: Déclencheur
+    updated_count: Mis à jour
+    skipped_count: Ignorés
+    error_count: Erreurs
+    finished_at: Fin
+    opened_at: Ouvert le
+    last_success_at: Dernière réussite
+    alert_sent: Alerte envoyée
+    recovered_at: Rétabli le
+    recovery_sent: Rétablissement envoyé
+    module: Module
+    changed_at: Date
+    action: Action
+    subject: Page
+    object: Élément
+    fields: Champs
+    attempted_at: Date
+    address: Adresse
+    outcome: Résultat
+    icon_choice: Icône affichée
+    pictogram: Pictogramme
+    logo: Logo
+    logo_file: Importer un logo
+    remove_logo: Retirer le logo
+    present_icon: Icône actuelle
+    language: Langue
+    rental: Locatif
+    income_tax: Impôts
+    loan: Crédit
+  help:
+    username: Lettres, chiffres et @ . + - _ seulement.
+    new_password: "Laisser vide pour garder l'actuel. Un nouveau mot de passe déconnecte la personne partout. Au moins 12 caractères."
+    is_admin: Peut ouvrir ces pages et exporter toutes les données.
+    user_active: "Décocher pour fermer le compte : la personne est déconnectée aussitôt et ne peut plus revenir."
+    reset_two_factor: "Pour une personne qui a perdu son téléphone et ses codes de secours. Le mot de passe suffit alors."
+    shared_member: Ce qui est à tout le foyer. Son nom suit la langue.
+    member_user: Compte avec lequel cette personne se connecte. Son nom est alors proposé dans ses saisies.
+    sort_order: Le plus petit nombre vient en premier.
+    section: "Grande partie de la vue année où le groupe s'affiche."
+    is_fixed_cost: "Dépense fixe (crédit, assurance…) : comptera dans le reste à vivre."
+    is_off_account: "Versé ailleurs que sur le compte courant (ex. abondement directement sur le PEE/PER) : compté dans les revenus et le taux d'épargne, exclu du solde du compte."
+    category_active: "Décocher pour archiver : la catégorie disparaît de la saisie, les lignes passées sont conservées."
+    recurring_amount: Négatif pour une écriture inverse. Jamais nul.
+    end_month: "Inclus. Laisser vide si la récurrence n'a pas de fin."
+    recurring_active: "Décocher pour arrêter la génération : les lignes déjà confirmées restent."
+    logo_file: PNG ou WebP carré, de 64 à 1024 px (256 conseillés), 200 Ko au plus. Envoyer un fichier choisit « Logo importé ». Rangé dans la base, donc sauvegardé avec elle.
+    account_currency: Code à 3 lettres (EUR, USD…). Devise des soldes manuels.
+    account_active: "Décocher pour une enveloppe clôturée : elle disparaît de la page et du total, son historique est conservé."
+    last_price: Il sera daté de maintenant.
+    last_price_of: Cours du %{date} (%{source}). Un nouveau sera daté de maintenant.
+    symbol: "Ce que la source de cours attend pour cet actif. Yahoo Finance : le symbole affiché sur fr.finance.yahoo.com, ex. CW8.PA (Euronext Paris), AAPL (Nasdaq), 0P0000XXXX.F (fonds). CoinMarketCap : l'ID numérique (« API ID » sur la page de la crypto), ex. 1 pour Bitcoin, 1027 pour Ethereum. Inutile en saisie manuelle."
+    isin: "Facultatif (une crypto n'en a pas). Ex. FR0000120271."
+    asset_currency: "Devise du cours et du PRU : celle dans laquelle la source donne le cours (Yahoo : USD pour AAPL, EUR pour CW8.PA). CoinMarketCap : toujours EUR."
+    rate: Ce que vaut 1 euro dans cette devise.
+    tax_year: Année des loyers ou des revenus, pas de la déclaration.
+    tax_value: Un pourcentage comme « 17,2 », un montant en euros, un nombre, ou 1 pour oui et 0 pour non.
+    is_estimate: "La loi n'est pas encore définitive. Les simulateurs le signalent."
+    legal_source: "Texte de loi ou page officielle d'où vient la valeur."
+  problem:
+    duplicate: Cela existe déjà.
+    gone: "Cet élément n'existe plus : il a été supprimé entre-temps."
+    still_used: "%{name} est encore utilisé : suppression impossible."
+    last_admin: "C'est le dernier administrateur actif : plus personne ne pourrait ouvrir ces pages."
+    shared_member: Le membre commun ne peut pas être supprimé.
+    color: "Choisissez une couleur comme #1F77B4."
+    end_before_start: Le mois de fin ne peut pas être avant le mois de début.
+    currency: Code à 3 lettres attendu, comme EUR ou USD.
+    has_holdings: "Cette enveloppe contient des positions : supprimez-les avant de passer en solde manuel."
+    has_balances: "Cette enveloppe a des soldes saisis : supprimez-les avant de passer en suivi par positions."
+    account_history: "Cette enveloppe a un historique : désactivez-la plutôt."
+    isin_format: "ISIN invalide : 12 caractères, 2 lettres puis 9 lettres ou chiffres puis 1 chiffre (ex. FR0000120271)."
+    isin_check_digit: "ISIN invalide : la clé de contrôle (dernier chiffre) ne correspond pas. Vérifiez une faute de frappe."
+    coinmarketcap_symbol: "CoinMarketCap attend l'ID numérique de la crypto (ex. 1 pour Bitcoin)."
+    coinmarketcap_currency: Les cours CoinMarketCap sont demandés en EUR.
+    yahoo_symbol: Indiquez le symbole Yahoo (ex. CW8.PA).
+    negative_price: Le cours ne peut pas être négatif.
+    rate_not_positive: Le taux doit être supérieur à zéro.
+    rate_of_euro: "L'euro n'a pas besoin de taux."
+    negative_value: La valeur ne peut pas être négative.
+    rate_over_100: Un pourcentage ne peut pas dépasser 100.
+    not_a_flag: Saisissez 1 pour oui ou 0 pour non.
+  choice:
+    "yes": "Oui"
+    "no": "Non"
+    no_user: Aucun compte
+    holdings: Positions (quantité × cours)
+    manual_balance: Solde manuel (valeur saisie)
+    typed_by_hand: Saisie manuelle
+    ecb: BCE
+  icon:
+    title: Icône
+    pictogram: Pictogramme choisi ci-dessous
+    logo: Logo importé
+    no_pictogram: Aucun
+    too_heavy: Cette image dépasse 200 Ko.
+    bad_format: "Format non accepté : envoyez une image PNG ou WebP (pas de SVG ni de JPEG)."
+    animated: Les images animées ne sont pas acceptées.
+    damaged: Cette image est abîmée ou incomplète.
+    bad_side: "Cette image fait %{width} × %{height} px : chaque côté doit faire entre 64 et 1024 px."
+    not_square: "Cette image fait %{width} × %{height} px : elle doit être carrée (écart de 2 % au plus)."
+    both: Importez un logo ou retirez-le, mais pas les deux à la fois.
+    missing_logo: "Aucun logo n'est importé : l'icône automatique s'affiche à la place."
+    missing_pictogram: "Aucun pictogramme n'est choisi : l'icône automatique s'affiche à la place."
+    first_letter: "Automatique : initiale du nom"
+    of_kind: "Automatique : pictogramme du type"
+    of_this_kind: "Automatique : pictogramme du type (ici, %{kind})"
+  section:
+    automatic_price: Cours automatique
+    automatic_price_text: Sans source, le cours se saisit à la main.
+    allocation: Répartition
+    last_price: Dernier cours
+  tax:
+    copy: Copier vers %{year}
+    copied:
+      one: "%{count} paramètre copié vers %{year}, marqué comme estimation."
+      other: "%{count} paramètres copiés vers %{year}, marqués comme estimations."
+    kept:
+      one: "%{count} existait déjà et n'a pas changé."
+      other: "%{count} existaient déjà et n'ont pas changé."
+  reset:
+    open: "Remettre à zéro l'historique des cours"
+    title: "Remettre à zéro l'historique des cours"
+    nothing: Aucun historique à effacer.
+    text:
+      one: "L'historique quotidien des cours des actifs choisis sera effacé : %{count} ligne pour les actifs cochés à présent. Cette action est définitive."
+      other: "L'historique quotidien des cours des actifs choisis sera effacé : %{count} lignes pour les actifs cochés à présent. Cette action est définitive."
+    assets: Actifs
+    none_chosen: Choisissez au moins un actif.
+    kept: Ce qui est conservé
+    kept_holdings: "les positions : quantités et PRU ;"
+    kept_prices: le dernier cours affiché et tous les cours reçus ;
+    kept_balances: les soldes manuels et les versements ;
+    kept_snapshots: les instantanés, donc la courbe du patrimoine et des enveloppes.
+    after: "Rien ne reviendra tout seul : l'historique repart au prochain relevé, à 23 h 30."
+    "yes": Oui, remettre à zéro
+    done: "Historique des cours remis à zéro : %{rows}, %{assets}."
+  entry:
+    restore: Remettre
+    restored: "Ligne de nouveau prévue : %{name}."
+  started_by:
+    schedule: Planificateur
+    button: Bouton « Rafraîchir »
+    command: Commande manuelle
+  update:
+    news: "%{value} (%{date})"
+    already_known: "%{news} : pas de cours plus récent"
+    skipped: "non demandé : %{reason}"
+    not_finished: Pas terminée.
+    no_line: Aucun détail.
+  done:
+    created: Ajout
+    changed: Modification
+    deleted: Suppression
+    restored: Remise
+    reset: Remise à zéro
+    copied: Copie
+    unlocked: Déblocage
+    exported: Export
+    approved: Approbation
+  login:
+    accepted: Acceptée
+    wrong: Mauvais mot de passe
+    wrong_code: Mauvais code
+    blocked: Bloquée
+    unknown_name: Nom inconnu
+    unlocked: "Débloqué : %{address} peut réessayer."
+    failures: Mots de passe refusés récemment
+    failures_help: Après 5 mots de passe ou codes refusés en 15 minutes, le compte est bloqué pour cette adresse. Il se débloque tout seul au bout de 15 minutes.
+    no_failure: Aucun depuis 15 minutes.
+    count:
+      one: "%{count} essai"
+      other: "%{count} essais"
+    locked: Bloqué
+    unlock: Débloquer
+    log: Journal
+setup:
+  title: Première configuration
+  intro: Créez le foyer. Cette page se ferme ensuite définitivement.
+  code: Code de configuration
+  code_help: Il est écrit dans les journaux du serveur web à chaque démarrage, tant que la configuration n'est pas faite.
+  partner: "Partenaire %{number}"
+  name: Nom affiché dans l'application
+  password_help: Au moins 12 caractères.
+  password_again: Mot de passe, encore une fois
+  is_admin: Ce compte est administrateur.
+  also_admin: Ce compte est aussi administrateur
+  submit: Créer le foyer
+  problem:
+    code: Le code de configuration n'est pas le bon. Il est dans les journaux du serveur web.
+    language: Choisissez une langue.
+    partner: "Partenaire %{number} : %{problem}"
+    name: le nom doit avoir de 1 à 50 caractères.
+    username: l'identifiant peut avoir seulement des lettres, des chiffres et @ . + - _
+    password_again: les deux mots de passe sont différents.
+    same_name: Les deux partenaires doivent avoir des noms différents.
+    same_username: Les deux partenaires doivent avoir des identifiants différents.
+error:
+  back_home: Retour à l'accueil
+  not_found:
+    title: Page introuvable
+    text: Cette adresse n'existe pas, ou l'élément a été supprimé.
+  forbidden:
+    title: Accès refusé
+    text: Ce compte n'a pas accès à cette page.
+  expired_form:
+    title: Formulaire expiré
+    text: "La page est restée ouverte trop longtemps, ou la connexion a changé entre-temps. Rien n'a été enregistré : il faut revenir en arrière, recharger la page, puis recommencer."
+  method_not_allowed:
+    title: Action impossible
+    text: Cette page n'accepte pas cette action.
+  too_large:
+    title: Envoi trop gros
+    text: Ce qui a été envoyé est trop gros. Rien n'a été enregistré.
+  bad_request:
+    title: Demande non comprise
+    text: Le serveur n'a pas pu lire cette demande. Rien n'a été enregistré.
+  internal:
+    title: Pécule a rencontré une erreur
+    text: La page n'a pas pu s'afficher. Un nouvel essai dans une minute suffit souvent. Si l'erreur revient, son détail est dans les journaux du conteneur « web ».
+date:
+  long: "%{weekday} %{day} %{month} %{year}"
+  weekday:
+    d1: lundi
+    d2: mardi
+    d3: mercredi
+    d4: jeudi
+    d5: vendredi
+    d6: samedi
+    d7: dimanche
+  month:
+    m1: janvier
+    m2: février
+    m3: mars
+    m4: avril
+    m5: mai
+    m6: juin
+    m7: juillet
+    m8: août
+    m9: septembre
+    m10: octobre
+    m11: novembre
+    m12: décembre
+  short_month:
+    m1: Jan
+    m2: Fév
+    m3: Mar
+    m4: Avr
+    m5: Mai
+    m6: Jui
+    m7: Jul
+    m8: Aoû
+    m9: Sep
+    m10: Oct
+    m11: Nov
+    m12: Déc
+member:
+  shared: Commun
+form:
+  required: Ce champ est obligatoire.
+  too_long: Assurez-vous que cette valeur comporte au plus %{max} caractères (actuellement %{length}).
+  bad_character: Le caractère nul n'est pas autorisé.
+  not_in_list: Sélectionnez un choix valide. Ce choix ne fait pas partie de ceux disponibles.
+  pick_active_category: Choisissez une catégorie active.
+  pick_active_expense: Choisissez une catégorie de dépense active.
+  bad_month: "Mois invalide (attendu : AAAA-MM)."
+  bad_date: Saisissez une date valide.
+  date_range: "Date attendue entre %{from} et %{to}."
+  not_a_whole_number: Saisissez un nombre entier.
+  bad_day: Jour attendu entre 1 et 31.
+  bad_amount: "Montant invalide : chiffres uniquement, par exemple 12,50 ou -257."
+  bad_number: "Nombre invalide : chiffres uniquement, par exemple 12,50 ou -257."
+  ambiguous_number: "Nombre ambigu : écrivez 1234 ou 1.234, sans virgule."
+  amount_is_zero: Le montant ne peut pas être nul.
+  amount_not_positive: Le montant doit être supérieur à zéro.
+  too_many_digits: Assurez-vous qu'il n'y a pas plus de %{max} chiffres au total.
+  too_many_decimals: Assurez-vous qu'il n'y a pas plus de %{max} chiffres après la virgule.
+  too_large: Assurez-vous qu'il n'y a pas plus de %{max} chiffres avant la virgule.
+  too_low: Assurez-vous que cette valeur est supérieure ou égale à %{limit}.
+  too_high: Assurez-vous que cette valeur est inférieure ou égale à %{limit}.
+  bad_plain_number: "Nombre invalide : chiffres uniquement, par exemple 1 234,56."
+  owned_label: "%{owner} : %{label}"
+budget:
+  tab:
+    label: Onglets du budget
+    entry: Saisie
+    month: Mois
+    year: Année
+    subscriptions: Abonnements
+  action:
+    save: Enregistrer
+    save_changes: Enregistrer les modifications
+    save_and_confirm: Enregistrer et confirmer
+    back: Annuler
+    edit: Modifier
+    delete: Supprimer
+    confirm: Confirmer
+    adjust: Ajuster
+    apply: Valider
+    not_this_month: Pas ce mois-ci
+    reverse: Inverser le signe
+    reverse_long: "Inverser le signe (écriture inverse : retrait, remboursement)"
+  field:
+    choose: "— Choisir —"
+    archived: "%{name} (archivée)"
+    amount: Montant
+    amount_euro: Montant (€)
+    amount_placeholder: "0,00"
+    amount_help: Négatif pour une écriture inverse (retrait d'épargne, remboursement d'impôt).
+    actual_amount: Montant réel (€)
+    category: Catégorie
+    budget_category: Catégorie du budget
+    member: Pour
+    month: Mois
+    note: Note
+    note_placeholder: Note (facultatif)
+    optional: facultatif
+    name: Nom
+    frequency: Fréquence
+    first_payment: Premier prélèvement
+    day_of_month: Jour de prélèvement
+    day_of_month_help: De 1 à 31.
+    deadline: À décider avant le
+    deadline_help: "« À décider avant le » est facultatif : fin d'essai gratuit, d'engagement ou de préavis."
+    reminder: Me prévenir par mail
+    reminder_help: "Conseillé pour un paiement annuel ou semestriel : 15 jours avant."
+    last_month: Dernier mois prélevé
+  frequency:
+    monthly: Mensuelle
+    quarterly: Trimestrielle
+    half_yearly: Semestrielle
+    yearly: Annuelle
+  period:
+    monthly: par mois
+    quarterly: par trimestre
+    half_yearly: par semestre
+    yearly: par an
+  reminder:
+    none: "Non"
+    before: "%{days} jours avant"
+  eye:
+    hide: Masquer temporairement
+    show: Réafficher
+    show_all: Tout réafficher
+    entry_label: Masquer la ligne %{category}
+    subscription_label: Masquer l'abonnement %{name}
+  entry:
+    new_title: Nouvelle ligne
+    edit_title: Modifier la ligne
+    delete_title: Supprimer une ligne
+    ask_delete: Supprimer cette ligne ?
+    ask_skip: Ignorer cette ligne prévue ce mois-ci ?
+    confirm_delete: Supprimer la ligne %{category}, %{amount} ?
+    confirm_skip: Ignorer la ligne prévue %{category}, %{amount}, pas ce mois-ci ?
+    edit_label: Modifier la ligne %{category}
+    delete_label: Supprimer la ligne %{category}
+    confirm_label: Confirmer %{category}
+    adjust_label: Ajuster %{category}
+    skip_label: "Pas ce mois-ci : %{category}"
+    to_confirm: À confirmer — %{month}
+    list_title:
+      other: Lignes de %{month}
+      vowel: Lignes d'%{month}
+    none: Aucune ligne pour %{month}.
+    saved: "Ligne enregistrée : %{category}, %{amount} (%{month})."
+    changed: "Ligne modifiée : %{category}, %{amount} (%{month})."
+    confirmed: "Ligne confirmée : %{category}, %{amount} (%{month})."
+    moved: "Ligne modifiée et déplacée en %{month} : %{category}, %{amount}."
+    deleted: Ligne supprimée.
+    skipped: Ligne prévue ignorée ce mois-ci.
+    gone: "Cette ligne n'existe plus : elle a déjà été supprimée."
+    not_adjusted: "%{category} : %{error}"
+    month_is_locked: "Le mois de cette ligne ne peut pas changer : elle vient d'une récurrence."
+    month_locked_help: "Mois non modifiable : cette ligne vient d'une récurrence. Si elle changeait de mois, la récurrence la recréerait dans son mois d'origine."
+  month:
+    change: Changer de mois
+    previous: Mois précédent
+    previous_label: "Mois précédent : %{month}"
+    next: Mois suivant
+    next_label: "Mois suivant : %{month}"
+    see_year: voir l'année %{year}
+    summary: Bilan du mois
+    credits: Total crédits
+    debits: Total débits
+    balance: Solde du compte
+    income: Revenus
+    fixed_costs: Charges fixes
+    taxes: Impôts
+    savings: Épargne
+    left_to_live_on: Reste à vivre
+    savings_rate: Taux d'épargne
+    of_income: sur %{amount} de revenus
+    detail: Détail
+    hide_detail: Masquer le détail
+    actual: Réel
+    planned: Prévu
+    planned_help:
+      one: "« Prévu » ajoute %{count} ligne prévue pas encore confirmée"
+      other: "« Prévu » ajoute %{count} lignes prévues pas encore confirmées"
+    confirm_from: à confirmer depuis
+    help: Taux d'épargne = épargne ÷ revenus. Reste à vivre = revenus − charges fixes − impôts − épargne. L'abondement (hors compte) compte dans les revenus et l'épargne, pas dans le solde.
+    hidden:
+      one: "%{count} ligne masquée : totaux provisoires, rien n'est enregistré."
+      other: "%{count} lignes masquées : totaux provisoires, rien n'est enregistré."
+    split: Répartition des revenus
+    deficit: Dépenses supérieures aux revenus
+    entries: Lignes du mois
+    no_entry: Aucune ligne ce mois-ci.
+    expected_tag: prévue
+    off_account_tag: hors compte
+  section:
+    income: Revenus
+    real_estate: Immobilier & crédits
+    taxes: Taxes
+    savings: Épargne & investissements
+    everyday: Dépenses courantes
+  year:
+    title: Année %{year}
+    change: Changer d'année
+    previous: Année précédente
+    next: Année suivante
+    summary: Synthèse
+    summary_help: crédits, débits, épargne, reste à vivre
+    summary_label: Synthèse de l'année %{year}
+    categories_label: Catégories de l'année %{year}
+    credits: Crédits
+    debits: Débits
+    balance: Solde
+    total: Total
+    average: Moyenne
+    mixed_title: "Groupe mêlant crédits et débits : solde crédits − débits"
+    mixed_help: "± %{group} : groupe mêlant crédits et débits, la ligne de groupe est un solde (crédits − débits)."
+    help: "Lignes confirmées seulement. Montants tels que saisis (négatif = écriture inverse). À partir de 100 €, un montant est arrondi à l'euro, sauf dans « Total » : le montant exact s'affiche au survol."
+    average_help:
+      one: Moyenne = total ÷ %{count} mois écoulé.
+      other: Moyenne = total ÷ %{count} mois écoulés.
+    average_help_none: Moyenne = total ÷ mois écoulés (aucun pour l'instant).
+    rate_help: Le taux d'épargne de l'année = épargne de l'année ÷ revenus de l'année.
+  subscription:
+    everybody: Ensemble
+    filter: Filtrer par membre
+    add: + Abonnement
+    cost: Coût des abonnements
+    average_per_month: Coût moyen par mois
+    per_year: Par an
+    within_30_days: Sous 30 jours
+    active_count: Abonnements actifs
+    hidden:
+      one: "%{count} abonnement masqué"
+      other: "%{count} abonnements masqués"
+    saving: " : %{amount} de moins par an. Rien n'est enregistré."
+    next_payments: Prochains prélèvements
+    none: Aucun abonnement actif.
+    none_for: Aucun abonnement actif pour %{member}.
+    upcoming: À venir
+    paused: En pause
+    cancelled: Résiliés
+    ends_in: Se termine en %{month}
+    decide_before: À décider avant le %{date}
+    last_paid: "Dernier montant payé : %{amount}."
+    update_amount: Mettre à jour ?
+    update_amount_label: Mettre à jour le montant de %{name}
+    monthly_cost: "%{amount}/mois"
+    edit_label: Modifier l'abonnement %{name}
+    delete_label: Supprimer l'abonnement %{name}
+    trackable: Déjà dans tes récurrences
+    trackable_help: pas encore suivies ici
+    track: Suivre
+    track_label: Suivre %{name}
+    track_title: Suivre une récurrence
+    track_help: "La récurrence n'est pas modifiée. Pour changer ces valeurs : « Modifier », une fois l'abonnement suivi."
+    since: ", depuis %{month}"
+    until: ", jusqu'en %{month}"
+    tracked: "Abonnement suivi : %{name}."
+    not_trackable: Cette récurrence est déjà suivie, ou ne peut plus l'être.
+    new_title: Nouvel abonnement
+    edit_title: Modifier l'abonnement
+    starts_after_end: "L'abonnement se termine en %{month} : le premier prélèvement ne peut pas être après."
+    added: "Abonnement ajouté : %{name}, %{amount} %{period}."
+    changed: "Abonnement modifié : %{name}, %{amount} %{period}."
+    amount_updated: "%{name} : %{amount} %{period} à partir des prochaines lignes."
+    gone: "Cet abonnement n'existe plus : il a déjà été supprimé."
+    is_paused: En pause
+    is_cancelled: "Résilié, dernier mois : %{month}"
+    first_payment_on: Premier prélèvement le %{date}
+    next_payment_on: Prochain prélèvement le %{date}
+    and_ends_in: ", se termine en %{month}"
+    reminder: "Rappel par mail : %{when}"
+    note: "Note : %{note}"
+    paid_in: Payé en %{year}
+    no_payment: Aucune ligne confirmée dans le budget.
+    resume: Reprendre
+    resumed: "%{name} : abonnement repris, sans date de fin."
+    cancel: Résilier
+    cancel_title: Résilier %{name}
+    cancel_help: Les lignes prévues après ce mois disparaissent du budget. Les lignes confirmées restent.
+    cancel_before: Aucun prélèvement n'a eu lieu ? Choisis un mois avant %{month}, le mois du premier prélèvement.
+    stopped: "%{name} : dernier prélèvement en %{month}."
+    stopped_before_start: "%{name} : arrêté avant le premier prélèvement."
+    ask_delete: Supprimer %{name} ?
+    rather_cancel: L'abonnement est terminé ? Choisis plutôt
+    rather_cancel_why: " : il reste dans la liste des résiliés, avec son historique."
+    stop_tracking: Arrêter le suivi
+    stop_tracking_help: La récurrence reste dans le budget, avec toutes ses lignes.
+    delete_all: Supprimer aussi la récurrence
+    delete_all_help: Plus aucune ligne prévue à partir de ce mois-ci. Les lignes confirmées restent, ainsi que celles des mois passés.
+    tracking_stopped: "%{name} : suivi arrêté, la récurrence reste dans le budget."
+    all_deleted: "%{name} : abonnement et récurrence supprimés, les lignes confirmées restent."
+  duplicate:
+    title: Déjà saisi ce mois-ci ?
+    text:
+      one: "Une ligne du budget ressemble à cet abonnement :"
+      other: "Des lignes du budget ressemblent à cet abonnement :"
+    note: "« %{note} »"
+    same: " : c'est le même"
+    none: Aucune, c'est un autre paiement
+    unanswered: Choisis une réponse avant d'enregistrer.
+  kind:
+    income: Revenu
+    expense: Dépense
+    tax: Impôt
+    savings: Épargne
+    financing: Financement
+  direction:
+    credit: Crédit
+    debit: Débit
+  status:
+    expected: Prévue
+    actual: Réelle
+    skipped: Ignorée
+  source:
+    manual: Saisie
+    recurring: Récurrence
+    import: Import
+price_source:
+  no_symbol: pas d'identifiant chez la source
+  not_a_number: "ID CoinMarketCap non numérique : %{symbol}"
+  missing_key: "COINMARKETCAP_API_KEY absente : cryptos non mises à jour (saisie manuelle possible)"
+  yahoo_off: "PECULE_YAHOO_PRICES non activé : bourse et fonds non mis à jour (saisie manuelle possible)"
+  unreachable: la source ne répond pas
+  refused: "refus de la source (%{reason})"
+  unreadable: réponse de la source illisible
+  unknown_symbol: "identifiant inconnu chez la source : %{symbol}"
+  no_price: "pas de cours pour %{symbol}"
+  other_currency: "cours en %{given} au lieu de %{expected}"
+  not_saved: le cours n'a pas pu être enregistré
+wealth:
+  value: Valeur
+  gain: Plus-value
+  unrealised_gain: Plus-value latente
+  unrealised_gain_label: "Plus-value latente :"
+  average_cost: PRU
+  member: Membre
+  everybody: Ensemble
+  stable: stable
+  colon: " :"
+  since_date: "depuis le %{date}"
+  converted: "dont %{original} ≈ %{euros}"
+  not_converted: "%{amount} non convertis"
+  value_not_converted: non convertie
+  at_rate_of_day: au taux du jour
+  gain_at_rate_of_day: plus-value au taux du jour
+  unallocated: Non ventilé
+  action:
+    add: Ajouter
+    edit: Modifier
+    delete: Supprimer
+    save: Enregistrer
+    cancel: Annuler
+    back: Retour
+    close: Fermer
+    show: Afficher
+    reverse_sign: Inverser le signe
+  field:
+    choose: — Choisir —
+    quantity: Quantité
+    average_cost: PRU (prix de revient unitaire)
+    average_cost_help: Dans la devise de l'actif (celle de son cours).
+    amount: Montant
+    amount_placeholder: "0,00"
+    kind: Type
+    date: Date
+    note: Note
+    note_placeholder: Note (facultatif)
+    label: Libellé
+    label_placeholder: Libellé (facultatif)
+  refresh:
+    button: Rafraîchir
+    title: "Rafraîchir les cours. Un clic par minute au plus"
+    label: Rafraîchir les cours
+    label_age: "Rafraîchir les cours : dernier cours %{age}"
+    wait: "Les cours viennent d'être rafraîchis : réessayez dans %{seconds} s."
+    done: "Cours rafraîchis : %{count} mis à jour."
+    done_with_errors: "Cours rafraîchis : %{count} mis à jour, %{errors} en erreur."
+    failed: "%{name} : %{reason}"
+    separator: " ; "
+    crypto_off: "Cryptos : %{reason}."
+    stocks_off: "Bourse et fonds : %{reason}."
+  automatic:
+    all: "Cours mis à jour automatiquement (crypto toutes les 10 min, bourse toutes les 15 min en séance, fonds une fois par jour) ; les actifs en saisie manuelle se mettent à jour depuis leur enveloppe."
+    crypto: "Cours des cryptos mis à jour automatiquement (toutes les 10 min) ; les actifs en saisie manuelle se mettent à jour depuis leur enveloppe."
+    stocks: "Cours mis à jour automatiquement (bourse toutes les 15 min en séance, fonds une fois par jour) ; les actifs en saisie manuelle se mettent à jour depuis leur enveloppe."
+    all_help: "Cours : crypto toutes les 10 min, bourse toutes les 15 min en séance (lun–ven 9 h–22 h), fonds et taux de change 1 fois par jour."
+    crypto_help: "Cours : crypto toutes les 10 min, taux de change 1 fois par jour."
+    stocks_help: "Cours : bourse toutes les 15 min en séance (lun–ven 9 h–22 h), fonds et taux de change 1 fois par jour."
+  dashboard:
+    household_total: Total du foyer
+    total_of: "Total · %{member}"
+    not_counted: "Non compté :"
+    no_rate: "%{amount} (pas de taux)"
+    detail: Détail
+    hide_detail: Masquer
+    changes: Variations
+    about_changes: À propos des variations
+    changes_help: "Variations par rapport à la veille, à la fin du mois précédent et au 31/12 précédent (instantané pris chaque soir à 23 h 30 ; s'il manque, la date du précédent est affichée) ; les versements et retraits y sont comptés."
+    partial_help: "* Comparaison partielle : des montants non convertis ou sans cours sont exclus."
+    since_yesterday: Depuis hier
+    since_end_of: "Depuis fin %{month}"
+    since_year_end: Depuis le 31/12
+    reference_of: "référence du %{date}"
+    no_reference: Pas encore d'instantané de référence
+    by_member: Par membre
+    updated_at: "Actualisé le %{date} à %{time}"
+    manual_prices: Les actifs en saisie manuelle se mettent à jour depuis leur enveloppe.
+    rates_of: "Devises converties au taux de référence BCE du %{date}."
+    no_rates: Sans taux de change BCE, les autres devises ne sont pas additionnées.
+  axis:
+    class: Classe d'actif
+    account: Enveloppe
+    region: Zone
+    currency: Devise
+  allocation:
+    title: Répartition
+    about: Classement des soldes manuels
+    help: "Soldes manuels classés selon le type d'enveloppe : livret et compte courant → Liquidités (France) ; assurance-vie → Fonds euros ; immobilier et crypto → leur classe ; les autres (PER, PEE, PERCOL…) → Non ventilé."
+    axis_label: Découpage de la répartition
+    none: Aucune valeur à répartir pour l'instant.
+    others: "Autres (%{count})"
+    negative:
+      one: "Non compté dans la répartition : %{count} valeur négative."
+      other: "Non compté dans la répartition : %{count} valeurs négatives."
+  account:
+    one: Enveloppe
+    new: Nouvelle enveloppe
+    add: Ajouter une enveloppe
+    add_title: Ajouter une enveloppe ou un actif
+    create_one: Créez-en une avec « Ajouter ».
+    many: Enveloppes
+    none: Aucune enveloppe pour l'instant.
+    none_for: "Aucune enveloppe pour %{member}."
+    inactive: inactive
+  holding:
+    many: Positions
+    new: Nouvelle position
+    edit: Modifier la position
+    edit_label: "Modifier la position %{name}"
+    of_account: "Positions de %{account}"
+    quantity_price: Quantité × cours
+    actions: Actions
+    see_curve: Voir la courbe
+    value_in: "valeur %{amount}"
+    none: Aucune position. Touchez « + Ajouter ».
+    quantity_not_positive: La quantité doit être supérieure à zéro.
+    cost_negative: Le PRU ne peut pas être négatif.
+    duplicate: "Cet actif est déjà dans l'enveloppe : modifiez sa position existante."
+    saved: "Position enregistrée : %{name}."
+    deleted: "Position supprimée : %{name}."
+    ask_delete: Supprimer cette position ?
+    description: "%{asset} dans %{account}"
+  balance:
+    of: "solde du %{date}"
+    of_title: "Solde du %{date}"
+    none_yet: aucun solde saisi
+    none_title: Aucun solde saisi
+    none: Aucun solde saisi.
+    to_update: à mettre à jour
+    value_to_update: valeur à mettre à jour
+    history: Historique
+    new: Nouveau solde
+    edit_title: "Modifier le solde du %{date}"
+    delete_label: "Supprimer le solde du %{date}"
+    date: Date du relevé
+    same_date: "Une date déjà saisie : sa valeur est remplacée."
+    saved: "Solde du %{date} enregistré : %{amount}."
+    replaced: "Solde du %{date} remplacé : %{amount}."
+    deleted: "Solde du %{date} supprimé."
+    ask_delete: Supprimer ce solde ?
+    description: "%{account}, %{date} : %{amount}"
+  contribution:
+    many: Versements
+    one: Versement
+    new: Nouveau versement
+    edit: Modifier le versement
+    edit_label: "Modifier le versement du %{date}"
+    delete_label: "Supprimer le versement du %{date}"
+    none: "Aucun versement saisi. Commencez par un « point de départ » (solde connu à une date) ou par le premier versement."
+    after_balance: "après le dernier solde : non compté"
+    upcoming: "à venir : non compté"
+    opening_help: "Point de départ : solde connu à une date, pour ne pas ressaisir tout l'historique. Il compte comme un versement à cette date."
+    amount_help: "Toujours positif : choisissez « Retrait » pour de l'argent sorti."
+    amount_not_positive: Saisissez un montant positif (le type dit si c'est un retrait).
+    second_opening: Cette enveloppe a déjà un point de départ.
+    earlier_exists: "Un versement est daté d'avant ce point de départ (%{date}) : choisissez une date antérieure ou au même jour."
+    before_opening: "Le point de départ est au %{date} : aucun versement ne peut être daté d'avant."
+    saved: "%{kind} du %{date} enregistré : %{amount}."
+    ask_delete: Supprimer ce versement ?
+    description: "%{kind} du %{date} dans %{account} : %{amount}"
+    deleted: "Supprimé : %{description}."
+  asset:
+    new: Nouvel actif
+    new_in_admin: Nouvel actif (admin)
+    one: Actif
+    held: Ce que vous détenez
+    not_held: Aucune enveloppe active ne contient cet actif.
+    my_value: Ma valeur
+    shown_curve: Courbe affichée
+    mean_cost: PRU moyen
+    not_converted: non converti
+  price:
+    one: Cours
+    lower: cours
+    missing: cours manquant
+    missing_count:
+      one: "%{count} cours manquant"
+      other: "%{count} cours manquants"
+    stale: cours ancien
+    without_date: Cours sans date
+    of: "cours du %{date}"
+    present: "Cours actuel : %{price}"
+    update: Mettre à jour le cours
+    update_label: "Mettre à jour le cours de %{name}"
+    title: "Cours de %{name}"
+    latest: "Dernier cours : %{price} %{currency}, le %{date} à %{time}."
+    no_dated_price: Aucun cours daté.
+    new: Nouveau cours
+    new_help: Il sera daté de maintenant.
+    negative: Le cours ne peut pas être négatif.
+    saved: "Cours de %{name} enregistré : %{price} %{currency}."
+  price_origin:
+    manual: saisie manuelle
+    coinmarketcap: CoinMarketCap
+    yahoo: Yahoo Finance
+  age:
+    just_now: à l'instant
+    minutes: "il y a %{count} min"
+    hours: "il y a %{count} h"
+    days: "il y a %{count} j"
+  performance:
+    title: Rentabilité
+    contributed: Total versé net
+    typed_after: "%{amount} saisis après le solde du %{date} : non comptés tant qu'un solde plus récent n'est pas saisi."
+    type_a_balance: Saisissez un solde pour calculer la rentabilité.
+    no_contribution: Saisissez les versements pour connaître la plus-value.
+  yearly_return:
+    name: Rendement annualisé
+    about: À propos du rendement annualisé
+    value: "≈ %{rate}/an"
+    help_manual: "Taux annuel équivalent (méthode du TRI) : le taux d'un compte qui, alimenté aux mêmes dates et des mêmes montants, vaudrait aujourd'hui la dernière valeur saisie. Indicatif : il dépend de la date des relevés et des versements saisis. « – » s'il y a moins de 30 jours d'historique ou si aucun taux ne convient."
+    help_holdings: "Taux annuel équivalent (méthode du TRI) : le taux d'un compte qui, alimenté aux mêmes dates et des mêmes montants, vaudrait aujourd'hui la valeur actuelle. Indicatif. « – » s'il y a moins de 30 jours d'historique, si la valeur est nulle ou incomplète, ou si aucun taux ne convient."
+  since_start:
+    title: Depuis le début
+    about: À propos du gain depuis le début
+    help: La plus-value compare tes actifs actuels à leur PRU. Le gain depuis le début compte aussi ce que tu as déjà vendu et retiré.
+    no_rate: "Pas de taux de change pour %{currency} : le gain n'est pas calculé."
+    incomplete: "Un cours ou un taux de change manque : la valeur est incomplète, le gain n'est pas calculé."
+    contributed: Total versé
+    withdrawn: Total retiré
+    invested: Investi net
+    present_value: Valeur actuelle
+    incomplete_value: incomplète
+    gain: Gain
+    of_contributed: "sur %{amount} versés"
+    converted: "Versements en %{currency}, convertis au taux du jour."
+    all_upcoming: "Tous les versements sont à venir : rien à compter pour l'instant."
+    none: Saisissez l'argent versé et retiré pour connaître le gain depuis le début, ventes comprises.
+  curve:
+    wealth_title: Évolution du patrimoine
+    account_title: Évolution de l'enveloppe
+    asset_title: Évolution
+    with_contributions: versements compris
+    with_trades: achats et ventes compris
+    description: "%{title} : du %{from} au %{to}, de %{first} à %{last}."
+    invested_on: "Capital investi au %{date} : %{amount}."
+    in_table: Valeurs dans le tableau ci-dessous.
+    average_cost: "PRU %{price}"
+    present_cost: "PRU actuel : %{price}"
+    value: "Valeur : %{amount}"
+    invested: "Investi : %{amount}"
+    invested_short: Investi
+    invested_capital: Capital investi
+    converted_note: " (versements en %{currency} au taux du jour)"
+    gap: "Écart : %{amount}"
+    incomplete: incomplet
+    incomplete_point: " (incomplet)"
+    incomplete_days:
+      one: "%{count} jour incomplet : des montants non convertis ou sans cours n'y sont pas comptés."
+      other: "%{count} jours incomplets : des montants non convertis ou sans cours n'y sont pas comptés."
+    too_short: "L'historique se construit : un point par jour."
+    table: Tableau des valeurs
+    current: (actuel)
+  period:
+    label: Période
+    week:
+      name: 7 j
+      text: sur 7 jours
+    month:
+      name: 1 mois
+      text: sur 1 mois
+    quarter:
+      name: 3 mois
+      text: sur 3 mois
+    year:
+      name: 1 an
+      text: sur 1 an
+    since_january:
+      name: Depuis janv.
+      text: depuis janvier
+    all:
+      name: Tout
+      text: depuis le début
+  account_kind:
+    pea: PEA
+    pea_pme: PEA-PME
+    cto: CTO
+    life_insurance: Assurance-vie
+    per: PER individuel
+    pee: PEE
+    percol: PERCOL
+    crypto: Crypto
+    savings_book: Livret
+    current_account: Compte courant
+    real_estate: Immobilier
+    other: Autre
+  asset_kind:
+    stock: Action
+    etf: ETF
+    fund: Fonds
+    bond: Obligation
+    crypto: Crypto
+    other: Autre
+  asset_class:
+    stocks: Actions
+    bonds: Obligations
+    money_market: Monétaire
+    real_estate: Immobilier
+    commodities: Matières premières / or
+    crypto: Crypto
+    mixed: Mixte
+    other: Autre
+    cash: Liquidités
+    euro_fund: Fonds euros
+  region:
+    france: France
+    europe: Europe
+    north_america: Amérique du Nord
+    world: Monde
+    emerging: Émergents
+    asia_pacific: Asie-Pacifique
+    other: Autre
+  contribution_kind:
+    contribution: Versement
+    withdrawal: Retrait
+    opening_amount: Point de départ
+  tracking_mode:
+    holdings: Positions
+    manual_balance: Solde manuel
+starter:
+  group:
+    work: Revenus du travail
+    employer: Épargne salariale
+    home: Logement
+    loans: Crédits
+    everyday: Vie courante
+    bills: Factures
+    transport: Transports
+    health_leisure: Santé & loisirs
+    taxes: Impôts
+    savings: Épargne
+  category:
+    salary: Salaires
+    bonus: Primes
+    other_income: Autres revenus
+    top_up: Abondement
+    rent: Loyer
+    home_insurance: Assurance habitation
+    home_repairs: Travaux et entretien
+    loan_received: Déblocage de prêt
+    loan_payment: Remboursement de prêt
+    groceries: Courses
+    restaurants: Restaurants
+    clothes: Vêtements
+    other: Divers
+    energy: Électricité et gaz
+    phone: Téléphone et internet
+    subscriptions: Abonnements
+    fuel: Carburant
+    public_transport: Transports en commun
+    car: Voiture
+    health: Santé
+    leisure: Loisirs
+    holidays: Vacances
+    gifts: Cadeaux
+    income_tax: Impôt sur le revenu
+    other_taxes: Autres impôts et taxes
+    savings_book: Livret d'épargne
+    investments: Placements
+    retirement: Épargne retraite
+unit:
+  euro: "€"
+  percent: "%"
+  euro_month: "€/mois"
+  percent_year: "%/an"
+  years: ans
+  months: mois
+  months_year: mois/an
+  euro_year: "€/an"
+  square_metres: m²
+  euro_square_metre: "€/m²"
+simulator:
+  about_field: À propos de ce champ
+  see_results: Voir le résultat
+  calculating: Calcul en cours…
+  calculate: Calculer
+  mistake_of: "%{field} : "
+scenario:
+  history: Créé par %{created_by} le %{created_on} · modifié par %{updated_by} le %{updated_on} à %{updated_time}
+  authors: créé par %{created_by} · modifié par %{updated_by} le %{updated_on} à %{updated_time}
+  change: modifié par %{updated_by} le %{updated_on}
+  deleted_account: compte supprimé
+  saved: Scénario « %{name} » enregistré.
+  duplicated: "Scénario dupliqué : « %{name} »."
+  deleted: Scénario « %{name} » supprimé.
+  copy_suffix: "(copie)"
+  delete_question: Supprimer ce scénario ?
+  delete_text: "« %{name} », modifié par %{updated_by} le %{updated_on}. Cette action est définitive."
+  delete: Supprimer
+  cancel: Annuler
+  name: Nom
+  notes: Notes
+  save: Enregistrer
+  saved_one: Scénario enregistré
+  saved_ones: Scénarios enregistrés
+  save_this: Enregistrer cette simulation
+  first_name: Nom du scénario
+  save_as_scenario: Enregistrer comme scénario
+  save_as_new: Enregistrer comme nouveau scénario
+  save_as_new_help: Crée un autre scénario avec la saisie en cours ; « %{name} » reste tel qu'il est enregistré.
+  new_name: Nom du nouveau scénario
+  create: Créer le nouveau scénario
+  duplicate: Dupliquer
+  duplicate_help: Copie de la version enregistrée
+  new_simulation: Nouvelle simulation
+  not_saved: "Scénario non enregistré :"
+  list_title: Scénarios
+  compare_this: Comparer « %{name} »
+  compare_selection: Comparer la sélection
+  back_to_list: Retour à la liste
+  compare:
+    short_title: Comparer
+    side_by_side: Scénarios côte à côte
+    bad_id: "Identifiant de scénario invalide : « %{id} »."
+    title: Comparer des scénarios
+    best_value: meilleure valeur
+  familiar:
+    name_missing: Donne un nom au scénario.
+    choose:
+      one: Choisis 2 ou 3 scénarios différents à comparer (%{count} choisi).
+      other: Choisis 2 ou 3 scénarios différents à comparer (%{count} choisis).
+    not_found: "Scénario introuvable (supprimé ?) : n° %{ids}. Choisis-en d'autres dans la liste."
+  formal:
+    name_missing: Donnez un nom au scénario.
+    choose:
+      one: Choisissez 2 ou 3 scénarios différents à comparer (%{count} choisi).
+      other: Choisissez 2 ou 3 scénarios différents à comparer (%{count} choisis).
+    not_found: "Scénario introuvable (supprimé ?) : n° %{ids}. Choisissez-en d'autres dans la liste."
+loan:
+  example_name: "Ex. : maison sur 20 ans"
+  intro:
+    example: "Les montants affichés à l'ouverture sont un exemple fictif : remplace-les par les tiens."
+    scenario: Les montants sont ceux du scénario enregistré.
+    nothing_saved: Rien n'est enregistré tant que tu ne le demandes pas
+    lost: " : une saisie non enregistrée est perdue si tu recharges la page."
+  section:
+    loan: Le crédit
+    insurance: Assurance
+    and_fees: et frais
+    prepayment: Remboursement anticipé
+    debt_ratio: Endettement
+    optional: facultatif
+  field:
+    situation: Situation
+    loan_kind: Type de crédit
+    solve_for: Je cherche
+    current_solve_for: Je cherche
+    principal: Montant emprunté
+    remaining_capital: Capital restant dû
+    total_monthly_payment: Mensualité, assurance comprise
+    loan_monthly_payment: Mensualité hors assurance
+    duration: Durée
+    duration_unit: Unité de la durée
+    remaining_payments: Mensualités restantes
+    rate: Taux annuel hors assurance
+    first_payment_on: Date de 1re échéance
+    insurance_mode: Calcul de l'assurance
+    current_insurance_mode: Calcul de l'assurance
+    insurance_rate: Taux d'assurance
+    insurance_amount: Assurance
+    arrangement_fee: Frais de dossier
+    guarantee_fee: Frais de garantie
+    other_fees: Autres frais
+    insurance_required: Assurance exigée par le prêteur
+    prepayment_amount: Montant remboursé
+    prepayment_after: Après l'échéance n°
+    prepayment_keeps: Ensuite, je garde
+    prepayment_fee_mode: Indemnité
+    prepayment_fee_amount: Montant de l'indemnité
+    signed_since_threshold: Signé depuis le 20/11/2026
+    schedule_view: Échéancier
+    income: Revenus nets avant impôt
+    other_loans: Autres crédits
+    rents: Loyers perçus
+    rent_share_counted: Part des loyers retenue
+  help:
+    first_payment_on: "Facultative. Crédit en cours : la prochaine échéance."
+    other_loans: Sans le crédit simulé ici, même s'il est déjà en cours.
+  info:
+    insurance_required: Le TAEG n'inclut l'assurance que si le prêteur l'exige. C'est presque toujours le cas en immobilier. Le coût total, lui, la compte toujours.
+    prepayment_fee_mode: Le plafond légal est le maximum que le prêteur peut demander. En immobilier, aucune indemnité en cas de vente après une mutation, de perte d'emploi ou de décès.
+    signed_since_threshold: "Pour ces crédits, un remboursement TOTAL fait rendre une part des frais du prêteur. Seuls les frais de dossier sont comptés : la garantie et les autres frais vont souvent à un tiers. Remboursement partiel : rien n'est compté, car le calcul dépend du prêteur."
+    rent_share_counted: "Beaucoup de banques ne comptent que 70 % des loyers. C'est un usage, pas une règle : adapte ce taux à la tienne."
+  option:
+    situation:
+      new: Nouveau crédit
+      current: Crédit en cours
+    kind:
+      mortgage: Immobilier
+      car: Auto
+      works: Travaux
+      personal: Personnel
+    solve_for:
+      monthly_payment: La mensualité
+      principal: Le montant
+      duration: La durée
+    insurance:
+      initial_capital: "% du capital initial"
+      remaining_capital: "% du capital restant dû"
+      amount: "€ par mois"
+    early_fee:
+      legal: Plafond légal
+      none: Aucune
+      typed: Montant saisi
+  without_js:
+    new: Nouveau crédit.
+    current: Crédit en cours.
+    principal: Nouveau crédit, sauf si tu cherches le montant.
+    duration: Nouveau crédit, sauf si tu cherches la durée.
+    remaining_payments: Crédit en cours, si tu cherches la mensualité.
+    total_monthly_payment: Nouveau crédit, si tu cherches le montant.
+    loan_monthly_payment: Si tu cherches la durée.
+    insurance_rate: Si l'assurance est en %.
+    insurance_amount: Si l'assurance est en €/mois.
+    prepayment_fee_amount: Si l'indemnité est un montant saisi.
+    signed_since_threshold: Nouveau crédit, sauf immobilier.
+  error:
+    value_missing: indique une valeur.
+    not_above_zero: indique une valeur supérieure à 0.
+    duration: "%{years} ans (%{months} mois) au plus."
+    first_payment_year: année entre %{from} et %{to}.
+    payment_too_low: Cette mensualité ne couvre pas les intérêts (%{amount} le 1er mois).
+    too_long: Avec cette mensualité, le crédit durerait plus de %{years} ans (%{months} mois). Augmente la mensualité.
+    insurance_too_high: "L'assurance prend toute la mensualité : il ne reste rien pour le crédit."
+    nothing_to_borrow: Cette mensualité ne permet pas d'emprunter 1 €.
+    fees_too_high: Les frais atteignent ou dépassent le montant emprunté.
+    prepayment_date_missing: Indique après quelle échéance tu rembourses.
+    prepayment_too_late: Le remboursement doit suivre une échéance entre 1 et %{last}.
+    too_short: "Ce crédit n'a qu'une échéance : rien à rembourser plus tôt."
+    early_fee_missing: Indique le montant de l'indemnité (0 s'il n'y en a pas).
+    no_income: Indique des revenus supérieurs à 0 pour calculer l'endettement.
+    missing_parameters: "Calcul impossible, paramètre absent pour %{year} : %{names}. À ajouter dans l'administration."
+  duration:
+    years:
+      one: "%{count} an"
+      other: "%{count} ans"
+    months:
+      one: "%{count} mois"
+      other: "%{count} mois"
+    and: et
+  year: Année %{number}
+  result:
+    fix: "Corrige la saisie pour relancer le calcul :"
+    disclaimer: Simulation indicative. Seule l'offre de la banque fait foi.
+    ends_early: "La mensualité est arrondie au centime : le crédit est remboursé en %{months} mois au lieu de %{requested}."
+    odd_last_payment: "La mensualité, arrondie au centime, rembourse trop peu de capital : la dernière échéance serait de %{amount} hors assurance. Une banque ne proposerait pas ce crédit tel quel."
+    prepayment_notice: "Remboursement anticipé :"
+    debt_ratio_notice: "Endettement :"
+    too_long: Durée au-dessus du repère de %{duration}. Certaines banques vont un peu plus loin pour du neuf ou de gros travaux.
+    principal: Montant empruntable
+    remaining_duration: Durée restante
+    duration: Durée du crédit
+    monthly_payment: Mensualité
+    monthly_payment_insured: Mensualité, assurance comprise
+    months:
+      one: "%{count} mois."
+      other: "%{count} mois."
+    payment: "Mensualité : %{amount}."
+    payment_split: "Mensualité : %{amount}, soit %{loan} de prêt et %{insurance} d'assurance%{falling}."
+    split: "%{loan} de prêt et %{insurance} d'assurance%{falling}."
+    falling_insurance: le 1er mois, puis de moins en moins
+    no_insurance: Sans assurance.
+    total_cost: Coût total du crédit
+    remaining_cost: Coût restant
+    without_principal: hors capital
+    apr: TAEG estimé
+    about_apr: À propos du TAEG estimé
+    apr_info: Coût annuel du crédit, intérêts et frais compris. Celui de la banque peut différer un peu, car il tient compte des dates exactes.
+    apr_without_insurance: hors assurance
+    apr_all_included: tout compris
+    debt_ratio: Taux d'effort, assurance comprise
+    no_benchmark: Le repère d'endettement des banques ne vise que les crédits immobiliers.
+    above_benchmark: Au-dessus du repère de %{benchmark}
+    within_benchmark: Dans le repère de %{benchmark}
+  cost:
+    title: Détail du coût
+    title_without_prepayment: Détail du coût, sans remboursement anticipé
+    summary: intérêts, assurance, dernière échéance
+    interest: Intérêts
+    insurance: Assurance
+    fees: Frais
+    last_payment: Dernière échéance, hors assurance
+  debt_ratio:
+    summary: revenus retenus, charges
+    counted_income: Revenus retenus
+    costs: Charges de crédit
+    monthly_payment_max: Mensualité maximale, assurance comprise
+    principal_max: Montant maximal, même taux et même durée
+  chart:
+    remaining_capital: Capital restant dû
+    start: Départ
+    payment: Échéance %{number}
+    years:
+      one: "%{count} an"
+      other: "%{count} ans"
+    months:
+      one: "%{count} mois"
+      other: "%{count} mois"
+    with: "Avec : %{amount}"
+    without: "Sans : %{amount}"
+    legend_with: avec remboursement anticipé
+    legend_without: sans
+    description: "Capital restant dû : de %{amount} à 0 € en %{months} mois. Valeurs dans l'échéancier ci-dessous."
+    description_with_prepayment: "Capital restant dû : de %{amount} à 0 € en %{months} mois sans remboursement anticipé, en %{shorter} mois avec. Valeurs dans l'échéancier ci-dessous."
+    curve_needs_js: "La courbe demande JavaScript : les mêmes valeurs sont dans l'échéancier."
+    bars_title: Capital et intérêts par année
+    bars_title_with: Capital et intérêts par année, avec remboursement anticipé
+    bars_title_without: Capital et intérêts par année, sans remboursement anticipé
+    bars_description:
+      one: Capital et intérêts payés chaque année, sur %{count} année. Valeurs dans l'échéancier ci-dessous.
+      other: Capital et intérêts payés chaque année, sur %{count} années. Valeurs dans l'échéancier ci-dessous.
+    bars_note: Les %{amount} remboursés en plus ne sont pas dans les barres.
+    bars_need_js: "Le graphique demande JavaScript : les mêmes montants sont dans l'échéancier, année par année."
+    legend_interest: intérêts
+    legend_principal: capital
+    interest: "Intérêts : %{amount}"
+    principal: "Capital : %{amount}"
+    monthly_payment: "Mensualité totale : %{amount}"
+    monthly_payment_at_start: "Mensualité totale en début d'année : %{amount}"
+  schedule:
+    title: Échéancier
+    summary: par année, puis par mois
+    summary_without_dates: par année de crédit, puis par mois
+    choice: Remboursement anticipé dans l'échéancier
+    with: Avec
+    without: Sans
+    prepayment: remboursement anticipé
+    without_js: Choisis « Avec » ou « Sans », puis « Calculer ».
+    note: "%{amount} remboursés en plus %{when} : le « reste dû » en tient compte à partir de l'échéance suivante."
+    year_interest: intérêts %{amount}
+    year_principal: capital %{amount}
+    year_insurance: assurance %{amount}
+    year_remaining: reste dû %{amount}
+    year_payments: Échéances, année %{year}
+    date: Date
+    number: N°
+    principal: Capital
+    short_insurance: Assur.
+    remaining: Reste dû
+  prepayment:
+    in_month: en %{month}
+    after_payment: après l'échéance %{number}
+    title: "%{amount} remboursés %{when}"
+    saved: "%{amount} gagnés"
+    net_gain: "Gain net : %{amount}"
+    settled:
+      one: Crédit soldé, %{count} mois plus tôt.
+      other: Crédit soldé, %{count} mois plus tôt.
+    shorter:
+      one: "%{count} mois de moins."
+      other: "%{count} mois de moins."
+    same_duration: Même nombre de mois.
+    new_payment: "Nouvelle mensualité : %{new} hors assurance, au lieu de %{old}."
+    fee: Indemnité de %{amount} déduite.
+    no_fee: Sans indemnité.
+    capped: "Montant ramené au capital restant dû : %{amount}."
+    can_be_refused: Ton contrat peut refuser un remboursement de 10 % ou moins du montant initial.
+    could_be_refused: "Un contrat immobilier peut refuser un petit remboursement (10 % ou moins du montant initial) : vérifie le tien."
+    unknown_fees: "Crédit signé depuis le 20/11/2026 : une part des frais du prêteur est rendue en plus. Elle n'est pas comptée ici, car les frais d'un crédit en cours ne sont pas saisis."
+    details: Détail du gain
+    saved_interest: Intérêts évités
+    saved_insurance: Assurance évitée
+    refunded_fees: Frais rendus
+    early_fee: Indemnité
+    owed_after: Reste dû après le remboursement
+  list:
+    title: Scénarios de crédit
+    empty: Aucun scénario pour l'instant. Remplis la page Crédit, puis « Enregistrer comme scénario ».
+    instructions: Coche 2 ou 3 scénarios pour les comparer.
+    monthly: "%{amount}/mois"
+    cost: Coût %{amount}
+    not_calculated: "Saisie à corriger (ouvre le scénario) : non calculé."
+    no_prepayment: "Remboursement anticipé non calculé : %{reason}"
+    no_debt_ratio: "Endettement non calculé : %{reason}"
+  compare:
+    title: Comparer des crédits
+    caution: "Simulation indicative. Seule l'offre de la banque fait foi. Le coût total ne tient pas compte du remboursement anticipé : son gain a sa propre ligne."
+    lowest_is_marked: À montant égal, le coût total le plus bas est surligné.
+    different_amounts: "Les montants empruntés diffèrent : le coût total le plus bas n'est pas signalé."
+    lowest_cost: coût le plus bas
+    principal: Montant ou capital restant dû
+    monthly_payment: Mensualité, assurance comprise
+    duration: Durée
+    total_cost: Coût total, hors capital
+    apr: TAEG estimé
+    apr_without_insurance: "%{rate} hors assurance"
+    debt_ratio: Endettement
+    above_benchmark: "%{ratio}, au-dessus du repère de %{benchmark}"
+    prepayment_gain: Gain du remboursement anticipé
+tax_parameter:
+  rental_income_social_rate: PS sur revenus fonciers (%)
+  furnished_social_rate: PS sur BIC LMNP (%)
+  micro_foncier_allowance: "Micro-foncier : abattement (%)"
+  micro_foncier_ceiling: "Micro-foncier : plafond de loyers (€)"
+  micro_bic_allowance: "Micro-BIC meublé : abattement (%)"
+  micro_bic_ceiling: "Micro-BIC meublé : plafond de recettes (€)"
+  rental_deficit_income_cap: Déficit foncier imputable sur le revenu global (€/an)
+  rental_deficit_carry_years: "Déficit foncier : durée de report (années)"
+  furnished_deficit_carry_years: "Déficit LMNP : durée de report (années)"
+  foncier_flat_management_fee: "Foncier réel : frais de gestion forfaitaires (€/an)"
+  lmnp_depreciation_max_rate: "LMNP réel : plafond annuel d'amortissement (% de la base ; 0 = aucun)"
+  lmnp_depreciation_household_cap: "LMNP réel : plafond d'amortissement par foyer (€/an ; 0 = aucun)"
+  lmnp_depreciation_carry_allowed: "LMNP réel : report de l'amortissement non déduit (1 = oui, 0 = non)"
+  lmnp_depreciation_stock_last_year: "LMNP réel : dernière année d'usage du stock reporté (0 = sans limite)"
+  lmnp_depreciation_cap_includes_furniture: "LMNP réel : plafond appliqué aussi au mobilier (1 = oui, 0 = non)"
+  lmp_revenue_threshold: Seuil de recettes LMP (€/an)
+  property_gain_income_tax_rate: "Plus-value immobilière : taux d'IR (%)"
+  property_gain_social_rate: "Plus-value immobilière : prélèvements sociaux (%)"
+  property_gain_flat_purchase_costs: "Plus-value : forfait frais d'acquisition (% du prix d'achat)"
+  property_gain_flat_works: "Plus-value : forfait travaux après 5 ans (% du prix d'achat)"
+  energy_class_g_ban_year: "DPE G : location interdite à partir de l'année (0 = jamais)"
+  energy_class_f_ban_year: "DPE F : location interdite à partir de l'année (0 = jamais)"
+  energy_class_e_ban_year: "DPE E : location interdite à partir de l'année (0 = jamais)"
+  energy_class_fg_rent_freeze_year: "DPE F et G : loyers gelés à partir de l'année (0 = jamais)"
+  income_tax_threshold_11: "IR : seuil de la tranche à 11 % (€ par part)"
+  income_tax_threshold_30: "IR : seuil de la tranche à 30 % (€ par part)"
+  income_tax_threshold_41: "IR : seuil de la tranche à 41 % (€ par part)"
+  income_tax_threshold_45: "IR : seuil de la tranche à 45 % (€ par part)"
+  family_quotient_half_share_cap: "IR : gain maximal du quotient familial (€ par demi-part)"
+  low_tax_relief_single: "IR : forfait de décote, personne seule (€)"
+  low_tax_relief_couple: "IR : forfait de décote, couple (€)"
+  low_tax_relief_rate: "IR : taux de la décote (% de l'impôt brut)"
+  collection_threshold_before_credits: "IR : impôt avant crédits non réclamé en dessous de (€)"
+  collection_threshold_after_credits: "IR : impôt après crédits non réclamé en dessous de (€)"
+  work_expenses_rate: "IR : frais professionnels forfaitaires (% du salaire)"
+  work_expenses_min: "IR : frais professionnels forfaitaires, minimum (€)"
+  work_expenses_max: "IR : frais professionnels forfaitaires, maximum (€)"
+  overtime_exemption_cap: "IR : heures supplémentaires exonérées, plafond (€/an)"
+  adult_child_support_max: "IR : pension déductible par enfant majeur, maximum (€/an)"
+  per_deduction_floor: "IR : PER, plancher de déduction (€/an)"
+  per_deduction_cap: "IR : PER, plafond de déduction (€/an)"
+  per_salary_rate: "IR : PER, part du salaire déductible (%)"
+  home_help_rate: "IR : emploi à domicile, taux du crédit (%)"
+  home_help_cap: "IR : emploi à domicile, plafond de dépenses (€/an)"
+  home_help_increase_per_person: "IR : emploi à domicile, majoration par personne (€/an)"
+  home_help_cap_max: "IR : emploi à domicile, plafond majoré maximal (€/an)"
+  home_help_cap_first_year: "IR : emploi à domicile, plafond la 1re année d'emploi direct (€)"
+  home_help_cap_max_first_year: "IR : emploi à domicile, plafond majoré maximal la 1re année (€)"
+  childcare_rate: "IR : garde d'enfant hors domicile, taux du crédit (%)"
+  childcare_cap: "IR : garde d'enfant hors domicile, plafond par enfant (€/an)"
+  donations_rate: "IR : dons d'intérêt général, taux de la réduction (%)"
+  donations_income_limit: "IR : dons, limite (% du revenu imposable)"
+  aid_donations_rate: "IR : dons aux personnes en difficulté, taux de la réduction (%)"
+  aid_donations_cap: "IR : dons aux personnes en difficulté, plafond (€/an)"
+  union_dues_rate: "IR : cotisation syndicale, taux du crédit (%)"
+  union_dues_salary_limit: "IR : cotisation syndicale, limite (% du salaire imposable)"
+  tax_breaks_overall_cap: "IR : plafond global des niches fiscales (€/an)"
+  flat_tax_rate: "IR : prélèvement forfaitaire sur revenus du capital (%)"
+  dividend_allowance: "IR : dividendes au barème, abattement (%)"
+  capital_deductible_csg: "IR : placements au barème, CSG déductible (% du montant brut)"
+  loan_debt_ratio_max: "Crédit immobilier : repère de taux d'effort, assurance comprise (%)"
+  mortgage_duration_max: "Crédit immobilier : repère de durée (mois)"
+  mortgage_early_fee_months: "Remboursement anticipé immobilier : mois d'intérêts sur le capital remboursé"
+  mortgage_early_fee_rate: "Remboursement anticipé immobilier : plafond (% du capital restant dû)"
+  consumer_early_fee_threshold: "Remboursement anticipé hors immobilier : sans indemnité jusqu'à (€ sur 12 mois)"
+  consumer_early_fee_rate: "Remboursement anticipé hors immobilier : plafond s'il reste plus d'un an (%)"
+  consumer_early_fee_rate_short: "Remboursement anticipé hors immobilier : plafond s'il reste un an ou moins (%)"
+rental:
+  title: Calculateur locatif
+  example_name: "Ex. : T2 centre-ville, prêt 20 ans"
+  fix: "Corrigez la saisie pour relancer le calcul :"
+  disclaimer: Simulation indicative, à valider avec un professionnel.
+  missing_parameters: "Aucun paramètre fiscal complet pour %{year} (manquent : %{names}). Ajoutez-les dans les pages d'administration, ou choisissez une autre année."
+  best: Meilleur
+  not_applicable: non applicable
+  no_regime_applies: aucun régime applicable
+  subject: Année %{year}
+  regime:
+    micro_foncier: Micro-foncier
+    foncier_reel: Foncier réel
+    micro_bic: Micro-BIC
+    lmnp_reel: LMNP réel
+  letting:
+    unfurnished: Location nue
+    furnished: Location meublée
+  short_letting:
+    unfurnished: Nu
+    furnished: Meublé
+  lettings: Location nue et meublée
+  section:
+    purchase: Acquisition
+    financing: Financement
+    owned: "Bien détenu : acquisition"
+    letting: Mise en location
+    loans: Prêts existants
+    operation: Exploitation
+    tax: Fiscalité
+    depreciation: Amortissement (LMNP réel)
+    sale: Revente (facultatif)
+    checks: Contrôles réglementaires (facultatif)
+  situation_note:
+    purchase: achat
+    owned: bien déjà détenu
+  form:
+    loans: Jusqu'à 3 prêts, communs aux locations nue et meublée. Un prêt sans capital (ou sans capital restant dû) est ignoré.
+    components: Composants du bâti (mode « Par composants » uniquement)
+    components_help: Part de la base amortissable du bâti et durée de chaque composant ; le total des parts doit faire 100 %. Chaque composant cesse de s'amortir après sa durée. Ignorés en mode Simple.
+  component:
+    structure: Gros œuvre
+    facade: Façades, toiture, étanchéité
+    installations: Installations techniques
+    fittings: Agencements intérieurs
+    share: Part
+    years: Durée
+  option:
+    property_mode:
+      purchase: Achat
+      owned: Bien déjà détenu (mise en location)
+    agency_fee:
+      percent: "% du prix"
+    tax_rate:
+      none: Aucune
+      0: "0 %"
+      11: "11 %"
+      30: "30 %"
+      41: "41 %"
+      45: "45 %"
+    depreciation:
+      components: Par composants
+      simple: Simple (bâti sur N ans)
+    loan_kind:
+      offer: Amortissable (capital, taux, durée)
+      balance: Montant restant dû (CRD à une date)
+    energy_class:
+      unknown: Inconnue
+      a: A
+      b: B
+      c: C
+      d: D
+      e: E
+      f: F
+      g: G
+  field:
+    property_mode: Situation du bien
+    price: Prix net vendeur
+    agency_fee: Frais d'agence
+    agency_fee_mode: Frais d'agence en
+    notary_rate: Frais de notaire
+    works: Travaux
+    furniture: Mobilier
+    bank_fees: Frais bancaires et de garantie
+    purchase_date: Date d'achat
+    purchase_price: Prix d'achat
+    actual_purchase_costs: Frais d'acquisition réels (facultatif)
+    works_done: Travaux déjà réalisés depuis l'achat (facultatif)
+    was_main_home: C'était ma résidence principale
+    market_value: Valeur vénale estimée
+    letting_works: Travaux avant location
+    letting_furniture: Mobilier
+    down_payment: Apport
+    nominal_rate: Taux nominal annuel
+    duration_months: Durée du prêt
+    insurance_rate: Assurance emprunteur
+    unfurnished_rent: Loyer nu mensuel (hors charges)
+    furnished_rent: Loyer meublé mensuel (hors charges)
+    vacancy_months: Vacance locative
+    non_recoverable_condo_fees: Charges de copro non récupérables
+    recoverable_charges: Charges récupérables refacturées (dont TEOM)
+    property_tax: Taxe foncière
+    landlord_insurance: Assurance PNO
+    management_rate: Gestion locative
+    rent_guarantee_rate: Garantie loyers impayés (GLI)
+    maintenance_rate: Provision entretien (%)
+    yearly_maintenance: Provision entretien (€)
+    cfe: CFE (meublé)
+    cfe_exempt_first_year: CFE exonérée la 1re année
+    accountant_fee: Comptable (LMNP réel)
+    rent_growth: Revalorisation des loyers
+    cost_growth: Revalorisation des charges
+    year: Année fiscale
+    marginal_tax_rate: Tranche marginale d'imposition (TMI)
+    alternative_marginal_tax_rate: TMI alternative (facultative)
+    land_share: Part du terrain (non amortissable)
+    depreciation_mode: Mode d'amortissement du bâti
+    building_years: Amortissement du bâti (mode Simple uniquement)
+    furniture_years: Amortissement du mobilier
+    works_years: Amortissement des travaux
+    structure_share: Gros œuvre (part)
+    structure_years: Gros œuvre (durée)
+    facade_share: Façades, toiture, étanchéité (part)
+    facade_years: Façades, toiture, étanchéité (durée)
+    installations_share: Installations techniques (part)
+    installations_years: Installations techniques (durée)
+    fittings_share: Agencements intérieurs (part)
+    fittings_years: Agencements intérieurs (durée)
+    property_growth: Revalorisation du bien
+    sale_year: Année de revente (facultative)
+    sale_price: Prix de vente (facultatif)
+    sale_costs: Frais de vente
+    floor_area: Surface habitable (facultative)
+    increased_reference_rent: Loyer de référence majoré (facultatif)
+    energy_class: Classe DPE
+  help:
+    notary_rate: "Estimation : 7,5 % dans l'ancien, 2,5 % dans le neuf."
+    furniture: Compté uniquement pour la location meublée.
+    actual_purchase_costs: Notaire, agence… payés à l'achat. Serviront à la plus-value.
+    market_value: "Valeur du bien à la mise en location : base de l'amortissement au réel."
+    letting_furniture: Compté uniquement pour la location meublée.
+    insurance_rate: "% par an du capital emprunté."
+    recoverable_charges: "Location meublée uniquement : ajoutées aux recettes et aux charges."
+    management_rate: "% des loyers encaissés."
+    rent_guarantee_rate: "% des loyers encaissés."
+    maintenance_rate: "% des loyers encaissés."
+    rent_growth: Par an.
+    cost_growth: Par an.
+    year: "En mode Bien déjà détenu : 1re année complète de location."
+    building_years: Ignorée en mode « Par composants ». Défaut usuel, à valider avec un comptable.
+    property_growth: Par an. Sert au prix de vente par défaut et à la valeur du bien dans la projection.
+    sale_year: "Vente le 31/12 de cette année, comprise dans la projection. Vide : pas de revente."
+    sale_price: "Vide : valeur du bien revalorisée jusqu'à l'année de revente."
+    sale_costs: Agence, diagnostics… déduits du prix de vente.
+    floor_area: "Avec le loyer de référence majoré : contrôle de l'encadrement des loyers."
+    increased_reference_rent: Par m² et par mois, meublé, d'après l'arrêté préfectoral de la commune.
+  info:
+    works_done: "Travaux faits depuis l'achat, avant la mise en location. Ils ne sont PAS amortis : leur effet est déjà compris dans la valeur vénale, qui sert de base d'amortissement. Ils servent seulement au calcul de la plus-value lors d'une future revente."
+  loan:
+    field:
+      label: "Prêt %{number} : libellé"
+      kind: "Prêt %{number} : type"
+      capital: "Prêt %{number} : capital initial"
+      rate: "Prêt %{number} : taux annuel"
+      duration_months: "Prêt %{number} : durée"
+      first_payment_on: "Prêt %{number} : date de la 1re échéance"
+      monthly_payment: "Prêt %{number} : mensualité hors assurance"
+      insurance: "Prêt %{number} : assurance"
+      insurance_growth: "Prêt %{number} : hausse annuelle de l'assurance"
+      remaining_capital: "Prêt %{number} : capital restant dû"
+      remaining_capital_on: "Prêt %{number} : date du capital restant dû"
+    short:
+      label: Libellé
+      kind: Type
+      capital: Capital initial
+      rate: Taux annuel
+      duration_months: Durée
+      first_payment_on: Date de la 1re échéance
+      monthly_payment: Mensualité hors assurance
+      insurance: Assurance
+      insurance_growth: Hausse annuelle de l'assurance
+      remaining_capital: Capital restant dû
+      remaining_capital_on: Date du capital restant dû
+    help:
+      capital: Prêt amortissable.
+      duration_months: Prêt amortissable.
+      first_payment_on: Prêt amortissable.
+      monthly_payment: Facultative pour un prêt amortissable (sinon calculée) ; obligatoire pour un montant restant dû.
+      insurance: Montant de la 1re année de location ; nulle une fois le prêt soldé.
+      remaining_capital: Type « montant restant dû ».
+      remaining_capital_on: Après l'échéance de ce jour ; la suivante tombe un mois plus tard.
+  error:
+    price_not_above_zero: Le prix doit être supérieur à 0.
+    needed_when_owned: Obligatoire pour un bien déjà détenu.
+    market_value_not_above_zero: La valeur vénale doit être supérieure à 0.
+    bought_too_late: Le bien doit être acheté au plus tard en %{year}.
+    needed_for_loan: Obligatoire pour ce prêt.
+    payment_not_above_zero: La mensualité doit être supérieure à 0.
+    components_total: Le total des parts des composants du bâti doit faire 100 % (actuellement %{total}).
+    with_floor_area: À saisir avec la surface.
+    with_reference_rent: À saisir avec le loyer de référence majoré.
+    sale_year: L'année de revente doit être comprise entre %{from} et %{to} (durée de la projection).
+    unexpected: Cette location ne peut pas être calculée.
+  main:
+    label: Cash-flow mensuel après impôt
+    best_regime: "Avec le meilleur régime en %{year} :"
+  row:
+    rents: Loyers encaissés
+    recovered_charges: dont charges récupérables
+    costs: Charges
+    loan_costs: Intérêts + assurance
+    taxable_income: Revenu imposable
+    gross_tax: Impôt (IR + PS)
+    tax_saving: Économie d'impôt sur vos autres revenus
+    cash_flow_before_tax: Cash-flow / mois avant impôt
+    cash_flow_after_tax: Cash-flow / mois après impôt
+    savings_effort: Effort d'épargne / mois
+    net_yield: Rendement net
+    after_tax_yield: Rendement net-net
+    deficit_carried: Déficit reportable
+    depreciation_carried: Amortissement reporté
+    total_cost: Coût total
+    notary_fee: dont notaire (estimation)
+    agency_fee: dont agence
+    capital: Capital emprunté
+    monthly_payment: Mensualité hors assurance
+    monthly_insurance: Assurance emprunteur / mois
+    gross_yield: Rendement brut
+    owned_cost: Coût (valeur vénale + travaux + mobilier)
+    owned_capital: Capital restant dû au départ
+    owned_monthly_payment: Mensualités des prêts (hors assurance)
+    owned_gross_yield: Rendement brut (valeur vénale)
+    gross_yield_on_purchase_price: Rendement brut sur le prix d'achat
+  regimes:
+    title: Régimes fiscaux en %{year}
+    about: À propos des régimes
+    info: "Meilleur régime = meilleur cash-flow après impôt parmi les régimes applicables (un régime micro au-dessus de son plafond est exclu). Location nue : micro-foncier ou foncier réel ; meublée : micro-BIC ou LMNP réel. En foncier réel, les travaux et les frais d'emprunt sont déduits l'année 1 (valable pour l'entretien, la réparation et l'amélioration, pas pour l'agrandissement)."
+    the_four: Les quatre régimes
+    regime: Régime
+    tax: Impôt an 1
+    best_in_year: Meilleur an %{number}
+    best_in_years: Meilleur régime en année %{years}.
+    above_ceiling: "Recettes de %{rents} au-dessus du plafond de %{ceiling} : régime non applicable."
+    details: Détail des régimes
+    details_summary: loyers, charges, revenu imposable, reports
+    about_saving: "Le déficit foncier réduit l'impôt sur vos salaires et autres revenus : c'est pourquoi le cash-flow après impôt peut dépasser le cash-flow avant impôt."
+    parameters: Paramètres fiscaux %{year} pour l'année 1 (modifiables dans l'admin).
+  alternative:
+    title: Avec une TMI de %{rate}
+    table: Régimes avec l'autre TMI
+    best: "Meilleur régime avec cette TMI :"
+  fold:
+    owned: Bien et prêts existants
+    purchase: Acquisition et prêt
+    lettings: location nue ou meublée
+  alert:
+    lmp: "Recettes supérieures à %{threshold} : vérifier le statut LMP (cotisations sociales, autres règles)."
+    lmp_later: "Recettes supérieures à %{threshold} à partir de %{year} : vérifier le statut LMP (cotisations sociales, autres règles)."
+    above_ceiling: "%{regime} : recettes de %{rents} au-dessus du plafond de %{ceiling}, régime non applicable."
+    odd_payment: "%{loan} : la mensualité saisie (%{typed}) s'écarte de %{gap} de la mensualité calculée (%{calculated}). C'est la mensualité saisie qui est utilisée : vérifiez le taux, la durée, et qu'elle ne comprend pas l'assurance."
+    depreciation_cap: "LMNP réel : amortissement plafonné (loi de finances 2027), au plus %{cap} par an et par foyer."
+  checks:
+    title: Contrôles réglementaires
+    respected: encadrement des loyers respecté
+    under_the_cap: "Encadrement des loyers : loyer meublé de %{rent} HC, sous le plafond de %{cap} (%{area} m² × %{reference}/m²)."
+    above_the_cap: "Encadrement des loyers : le loyer meublé de %{rent} HC dépasse le plafond de %{cap} (%{area} m² × %{reference}/m²) de"
+    excess: "%{amount} par mois"
+    after_excess: ". Au-delà, seul un complément de loyer justifié par des caractéristiques exceptionnelles est permis."
+  energy:
+    banned: "DPE %{class} : logement non décent depuis %{year}, il ne peut pas être loué (nouveau bail ou renouvellement). Les chiffres sont calculés comme si la location restait possible."
+    banned_during: "DPE %{class} : location interdite à partir de %{year} (année %{number} de la projection) pour un nouveau bail ou un renouvellement. Prévoir des travaux de rénovation énergétique ; les chiffres suivants sont calculés comme si la location restait possible."
+    banned_after: "DPE %{class} : location interdite à partir de %{year}, après la fin de la projection. Prévoir des travaux de rénovation énergétique avant cette date."
+    frozen: "Loyers gelés (classes F et G) : ni révision annuelle ni hausse à la relocation."
+    growth_does_not_apply: "La revalorisation saisie (%{rate}) n'est pas applicable : mettez 0 % pour un calcul réaliste."
+  projection:
+    title: Projection année par année
+    summary: loyers, charges, intérêts, impôt, capital restant dû
+    table: Projection, %{regime}
+    household_cap: "Amortissement plafonné (loi de finances 2027) : au plus %{cap} par an et par foyer."
+    about_cap: À propos du plafond d'amortissement
+    cap_info: "Le plafond par foyer est commun à TOUS les meublés du foyer : ici, il est appliqué à ce seul bien. Si vous louez déjà un autre meublé au réel, la part disponible pour ce bien est plus faible. L'amortissement au-dessus du plafond n'est jamais déductible. Ordre d'imputation retenu (hypothèse à valider avec un comptable) : déficits reportés, amortissement de l'année, puis stock d'amortissement reporté avant 2027."
+    year: Année
+    rents: Loyers
+    tax: Impôt
+    above_cap: Amort. hors plafond
+    lost: Amort. perdu
+    cash_flow: Cash-flow / mois
+    remaining_capital: Capital restant dû
+    property_value: Valeur du bien
+    best_this_year: Meilleur régime cette année
+    sale: vente
+    energy_class: DPE
+    banned: Location interdite (DPE %{class})
+    saving: "dont économie d'impôt sur vos autres revenus : %{amount}"
+    above_ceiling: plafond dépassé
+    note: Montants en euros ; cash-flow mensuel après impôt. Les loyers et charges sont revalorisés chaque année ; les reports de déficit et d'amortissement passent d'une année à l'autre.
+    note_value: Valeur du bien au 31/12, revalorisée chaque année.
+    note_best: "✓ = meilleur régime de l'année."
+  parameters:
+    separator: " ; "
+    sentence: "%{text}."
+    sentence_with_guess: "%{text} (barèmes futurs inconnus)."
+    own_year: barème %{year} pour %{year}
+    own_year_then_one: barème %{year} pour %{year}, puis appliqué en %{to}
+    own_year_then_more: barème %{year} pour %{year}, puis appliqué de %{from} à %{to}
+    applied_one: barème %{year} appliqué en %{to}
+    applied_more: barème %{year} appliqué de %{from} à %{to}
+  repayment:
+    title: Tableau d'amortissement du prêt
+    no_loan: aucun emprunt
+    payments:
+      one: "%{count} échéance"
+      other: "%{count} échéances"
+    nothing_borrowed: "Aucun emprunt : l'apport couvre le coût total."
+    payment: Échéance
+  loans:
+    name: Prêt %{number}
+    none: aucun prêt en cours
+    count:
+      one: "%{count} prêt"
+      other: "%{count} prêts"
+    all_paid: "Aucun prêt en cours : le bien est entièrement payé."
+    summary_table: Synthèse des crédits par année
+    caption: Synthèse des crédits par année (tous prêts réunis).
+    about: À propos des prêts existants
+    info: "Échéancier recalculé comme une banque : intérêts de chaque échéance = capital restant dû × taux / 12, arrondis au centime ; la dernière échéance solde le prêt. Intérêts et capital sont comptés par année civile, selon la date de chaque échéance. L'assurance saisie est celle de la 1re année de location, puis augmente de la hausse annuelle ; elle s'arrête quand le prêt est soldé."
+    interest: Intérêts
+    principal: Capital
+    insurance: Assurance
+    total_paid: Total décaissé
+    remaining: Reste dû
+    remaining_at_year_end: Reste dû au 31/12
+    date: Date
+    monthly_payment: "Mensualité hors assurance : %{amount}"
+    last_payment: dernière échéance le %{date}
+    no_payment: Aucune échéance pendant la période affichée (prêt déjà soldé).
+    year_interest: intérêts %{amount}
+    year_principal: capital %{amount}
+    year_insurance: assurance %{amount}
+    year_remaining: reste dû %{amount}
+    year_payments: Échéances %{year}
+  sale:
+    title:
+      one: Revente fin %{year}, après %{count} an de détention
+      other: Revente fin %{year}, après %{count} ans de détention
+    summary: gain net %{gain} en %{regime}
+    missing_parameters: paramètres absents
+    missing_year: "Paramètres de plus-value absents pour %{year} : ajoutez les lignes « Plus-value… » dans les pages d'administration."
+    was_main_home: "Ancienne résidence principale : l'exonération de la plus-value n'est conservée que pour une vente dans un délai normal après le départ (environ 1 an). Au-delà, comme ici, la plus-value est imposable quel que soit le régime."
+    price: Prix de vente
+    price_after_growth: Prix de vente (valeur revalorisée)
+    proceeds: Produit net de la vente
+    purchase_price: Prix d'achat (le %{date})
+    purchase_costs: Frais d'acquisition retenus (%{basis})
+    actual: réels
+    flat: forfait
+    flat_rate: forfait %{rate}
+    holding_allowances: Abattements pour durée de détention
+    allowances: IR %{income_tax} · PS %{social}
+    by_regime: Revente par régime
+    above_ceiling: "plafond micro dépassé : non applicable"
+    best: "Meilleur régime revente incluse :"
+    net_gain_text: Gain net = cash-flows cumulés après impôt + produit de la vente − capital restant dû − impôt de plus-value.
+    about: À propos du calcul de la revente
+    info: "Vente le 31/12 de l'année choisie (ce jour compte dans la durée de détention). Mode Achat : détention depuis le 1er janvier de l'année 1. Plus-value = prix de vente − frais de vente − prix d'achat − frais d'acquisition (réels ou forfait de 7,5 %) − travaux (réels ou forfait de 15 % après 5 ans), avec abattements pour durée de détention (IR exonéré à 22 ans, prélèvements sociaux à 30 ans) et surtaxe au-delà de 50 000 €. Au LMNP réel, les amortissements réellement déduits (hors mobilier) sont réintégrés ; l'exception des résidences services (étudiants, seniors, EHPAD) n'est pas gérée. Gain net = cash-flows cumulés après impôt + produit de la vente − capital restant dû − impôt de plus-value ; l'enrichissement net retire en plus la mise de départ."
+    details: Détail du calcul par régime
+    details_by_regime: Détail de la revente par régime
+    about_works: À propos des travaux
+    works_info: Seuls comptent les travaux facturés par des entreprises et non déduits ailleurs (pas ceux déduits des revenus fonciers au réel). Sinon, après plus de 5 ans de détention, le forfait de 15 % du prix d'achat est retenu automatiquement s'il est plus favorable. Au LMNP réel, les travaux amortis sont comptés, mais leur amortissement déduit est réintégré.
+    invested_text: Mise de départ = apport (achat), ou valeur vénale + travaux + mobilier − capital restant dû au départ (bien déjà détenu). Enrichissement net = gain net − mise de départ. Le TRI tient compte de la mise de départ.
+    row:
+      works: Travaux retenus
+      depreciation_added_back: Amortissements réintégrés
+      adjusted_price: Prix d'acquisition corrigé
+      gross_gain: Plus-value brute
+      income_tax: Impôt sur le revenu
+      social_contributions: Prélèvements sociaux
+      surtax: Surtaxe
+      total_tax: Impôt de plus-value
+      cash_flows: Cash-flows cumulés après impôt
+      remaining_capital: Capital restant dû à la vente
+      net_gain: Gain net revente incluse
+      invested: Mise de départ
+      net_enrichment: Enrichissement net
+  list:
+    title: Scénarios locatifs
+    empty: Aucun scénario pour l'instant. Faites une simulation puis « Enregistrer comme scénario ».
+    instructions: Chiffres de l'année 1 avec le meilleur régime, recalculés avec les paramètres fiscaux de l'année de chaque scénario. Cochez 2 ou 3 scénarios pour les comparer.
+    monthly: "%{amount} / mois"
+    net_yield: Rendement net %{rate}
+    missing_parameters: Paramètres fiscaux %{year} absents
+    to_correct: Entrées à corriger (ouvrir le scénario)
+    no_regime: Aucun régime applicable
+  compare:
+    caution: Simulation indicative, à valider avec un professionnel. Chaque scénario est recalculé avec les paramètres fiscaux de son année ; la meilleure valeur de chaque ligne est surlignée.
+    missing_parameters: "Paramètres fiscaux %{year} absents : non calculé."
+    to_correct: "Entrées à corriger : non calculé."
+    none_applies: aucun applicable
+    purchase: Acquisition et prêt
+    situation: Situation
+    cost_unfurnished: Coût total (nu)
+    cost_furnished: Coût total (meublé)
+    down_payment: Apport
+    paid_unfurnished: Mensualité + assurance (nu)
+    paid_furnished: Mensualité + assurance (meublé)
+    rents_unfurnished: Loyers encaissés an 1 (nu)
+    rents_furnished: Loyers encaissés an 1 (meublé)
+    yield_unfurnished: Rendement brut (nu)
+    yield_furnished: Rendement brut (meublé)
+    regime_in_year_1: "%{regime} (an 1)"
+    tax: Impôt an 1 (IR + PS)
+    summary: Synthèse
+    best_regime: Meilleur régime an %{number}
+    savings_effort: Effort d'épargne / mois (meilleur régime an 1)
+    alternative: Avec la TMI alternative (an 1)
+    alternative_rate: TMI alternative
+    cash_flow_of: Cash-flow / mois après impôt (%{regime})
+    best_tax: Impôt an 1 (meilleur régime)
+    sale: Revente incluse
+    sale_year: Année de revente
+    best_with_sale: Meilleur régime revente incluse
+    sale_tax: Impôt de plus-value (meilleur régime)
+    net_gain: Gain net revente incluse
+    net_enrichment: Enrichissement net
+    irr: TRI
+    situation_purchase: Achat
+    situation_owned: Bien déjà détenu
+name:
+  of:
+    vowel: d'%{name}
+    other: de %{name}
+income_tax:
+  partner: Partenaire %{number}
+  title: Impôt sur le revenu
+  example_name: "Ex. : revenus 2026, avec PER"
+  tab:
+    label: Onglets des impôts
+    calculation: Calcul de l'impôt
+    withholding: Taux de prélèvement
+  intro:
+    example: "Les montants affichés sont un exemple fictif : remplacez-les par les vôtres."
+    scenario: Les montants sont ceux du scénario enregistré.
+    nothing_saved: Rien n'est enregistré tant que vous ne le demandez pas
+    unsaved: " : une saisie non enregistrée est perdue si vous rechargez la page."
+    who: Calcul pour un couple marié ou pacsé, avec une déclaration commune, ou pour une personne seule. La part en plus d'un parent isolé n'est pas comptée.
+  see_rates: Voir nos taux
+  see_rates_help: Taux de prélèvement à la source, d'après le scénario enregistré.
+  fix: "Corrigez la saisie pour relancer le calcul :"
+  disclaimer: Simulation indicative. L'impôt officiel reste celui calculé par impots.gouv.fr.
+  missing_parameters: "Paramètres fiscaux incomplets pour %{year} (manquent : %{names}). Complétez-les dans les pages d'administration, ou choisissez une autre année."
+  option:
+    year: "%{year}, déclarés au printemps %{next}"
+    estimated_year: "%{year}, déclarés au printemps %{next} (estimation)"
+    filing:
+      couple: Couple, déclaration commune
+      single: Personne seule
+    work_expenses:
+      flat: Déduction de 10 %
+      actual: Frais réels
+    to_choose: Choisissez…
+    rental_mode:
+      none: Aucun
+      typed: Saisie manuelle
+      scenario: Depuis un scénario Locatif
+    rental_regime:
+      micro_foncier: Micro-foncier (nu)
+      foncier_profit: Foncier réel, bénéfice (nu)
+      foncier_deficit: Foncier réel, déficit (nu)
+      micro_bic: Micro-BIC (meublé)
+      lmnp_reel: LMNP réel (meublé)
+    rental_scenario: "%{name} (dès %{year})"
+    deleted_scenario: "%{name} (supprimé)"
+    unread_scenario: "%{name} (module Locatif désactivé)"
+  section:
+    household: Foyer
+    household_summary: enfants, CSG déductible, avances
+    capital: Dividendes et intérêts
+    capital_help: "Ne saisissez pas le Livret A, le LDDS, le LEP, ni les gains restés dans un PEA ou une assurance-vie. Les prélèvements sociaux sont déjà retenus par la banque : ils ne sont pas ajoutés ici."
+    benefits: Avantages fiscaux
+    benefits_summary: emploi à domicile, garde, dons, PER
+    home_help: Emploi à domicile
+    childcare: Garde hors du domicile
+    donations: Dons
+    couple_per: PER du couple
+    others: Pension et autres avantages
+    rental: Revenus locatifs
+  field:
+    year: Année des revenus
+    filing: Déclaration
+    taxable_salary: Salaire net imposable annuel
+    work_expenses_mode: Frais professionnels déduits
+    actual_work_expenses: Montant des frais réels
+    overtime: Heures supplémentaires exonérées
+    other_income: Autres revenus imposables
+    withheld_tax: Prélèvement à la source déjà versé
+    dividends: Dividendes
+    interest: Intérêts imposables
+    capital_tax_withheld: Impôt déjà prélevé par la banque (12,8 %)
+    union_dues: Cotisation syndicale
+    per_contribution: Versement PER
+    per_cap: Plafond PER de l'avis d'imposition
+    children: Nombre d'enfants à charge
+    deductible_csg: CSG déductible
+    credit_advances: Avances de crédit d'impôt déjà reçues
+    home_help_expenses: Dépenses de l'année
+    home_help_subsidies: Aides reçues
+    people_over_65: Membres du foyer de plus de 65 ans
+    home_help_first_year: "1re année d'emploi direct"
+    children_under_6: Enfants de moins de 6 ans
+    donations: Dons à 66 %
+    aid_donations: Dons à 75 %
+    per_shared_cap: Mutualiser les plafonds PER du couple
+    adult_child_support: Pension versée à un enfant majeur
+    other_deductions: Autres déductions
+    other_reduction: Autre réduction d'impôt
+    other_reduction_is_capped: Réduction soumise au plafond global
+    other_credit: Autre crédit d'impôt
+    other_credit_is_capped: Crédit soumis au plafond global
+    rental_mode: Revenus locatifs
+    rental_regime: Régime fiscal
+    rental_revenue: Loyers encaissés dans l'année
+    rental_costs: Charges refacturées au locataire
+    rental_result: Résultat de l'année
+    rental_deficit: Déficit hors intérêts d'emprunt
+    rental_scenario: Scénario
+    rental_scenario_regime: Régime fiscal du scénario
+    rental_copy: Valeurs lues dans le scénario
+  childcare:
+    field:
+      expenses: "Enfant %{number} : dépenses de garde"
+      subsidies: "Enfant %{number} : aides reçues de garde"
+    short:
+      expenses: "Enfant %{number} : dépenses"
+      subsidies: "Enfant %{number} : aides reçues"
+    info:
+      expenses: "Crèche, assistante maternelle, garderie : sommes payées dans l'année, sans les repas."
+      subsidies: Complément de libre choix du mode de garde (CMG) et aides de l'employeur.
+  help:
+    actual_work_expenses: Ignoré avec la déduction de 10 %.
+  info:
+    taxable_salary: Fiche de paie de décembre, cumul annuel du « net imposable » (pas le net payé). Ajoutez-y les allocations chômage et les indemnités journalières imposables.
+    work_expenses_mode: La déduction de 10 % est automatique. Les frais réels ne sont intéressants que s'ils la dépassent, et il faut pouvoir les justifier.
+    actual_work_expenses: "Ce montant n'est pas sur la fiche de paie : c'est le total annuel de vos justificatifs (trajets domicile-travail, repas, matériel…)."
+    overtime: "Fiche de paie de décembre, cumul annuel des heures supplémentaires exonérées. Le net imposable ne les contient déjà plus : seul un dépassement du plafond est taxé."
+    other_income: "Ils ne sont pas sur la fiche de paie. Ils sont ajoutés tels quels, sans la déduction de 10 %. N'y mettez ni placements, ni loyers : ils ont leur section plus bas."
+    dividends: "Montant brut, avant tout prélèvement : relevé fiscal annuel de la banque (IFU), case 2DC. Ne saisissez pas les gains restés dans un PEA ou une assurance-vie."
+    interest: "Montant brut, avant tout prélèvement : relevé fiscal annuel de la banque (IFU), case 2TR. Livrets bancaires, comptes à terme… Ne saisissez pas les intérêts du Livret A, du LDDS et du LEP, ni les gains restés dans un PEA ou une assurance-vie."
+    capital_tax_withheld: Relevé fiscal annuel de la banque (IFU), case 2CK. Il compte comme déjà payé. N'y ajoutez pas les prélèvements sociaux. Rien si vous aviez demandé une dispense.
+    withheld_tax: Fiche de paie de décembre, cumul annuel de l'« impôt sur le revenu prélevé à la source ». Ajoutez les acomptes prélevés directement sur votre compte.
+    children: Un enfant né dans l'année compte pour l'année entière.
+    deductible_csg: "Dernier avis d'imposition, ligne « CSG déductible » (revenus du patrimoine). Celle de votre salaire est déjà retirée du net imposable : ne la ressaisissez pas. Celle des dividendes et intérêts saisis plus bas est calculée automatiquement."
+    credit_advances: "Crédit d'impôt déjà touché : acompte versé en janvier, avance immédiate du CESU ou de l'Urssaf. Vous l'avez déjà reçu, il s'ajoute donc au solde."
+    home_help_expenses: Ménage, jardinage, soutien scolaire, garde à la maison… Salaires et cotisations, ou factures de l'organisme, payés dans l'année.
+    home_help_subsidies: "Aides qui ont payé une partie de la dépense : CESU de l'employeur, APA, CMG… Pas l'avance immédiate de crédit d'impôt : elle se saisit dans la section « Foyer »."
+    home_help_first_year: Seulement si vous êtes vous-même l'employeur (CESU déclaratif, Pajemploi) et pour la première fois. Le plafond est alors plus élevé. Pas pour un organisme prestataire.
+    people_over_65: Chaque membre du foyer de plus de 65 ans augmente le plafond de dépenses.
+    children_under_6: Enfants à charge de moins de 6 ans au 1er janvier, ou nés dans l'année, gardés hors de la maison (3 au plus sur cette page).
+    donations: "Associations d'intérêt général : montant des reçus fiscaux. L'excédent au-delà de la limite de revenu se reporte sur 5 ans."
+    aid_donations: Associations qui fournissent repas, soins ou logement aux personnes en difficulté. Au-delà du plafond, le surplus compte comme un don à 66 %.
+    union_dues: Montant de l'attestation du syndicat. Sans effet avec les frais réels.
+    per_contribution: Versements volontaires de l'année sur un plan d'épargne retraite. Après 70 ans, un versement n'est plus déductible.
+    per_cap: Prenez-le sur le dernier avis d'imposition reçu, à la ligne du plafond pour les cotisations versées pendant l'année des revenus choisie. Laissé vide, il est estimé avec le salaire de l'année, alors que la règle se base sur celui de l'année précédente. Ce calcul ignore aussi les reports de plafonds non utilisés.
+    per_shared_cap: "Réservé aux couples mariés ou pacsés, à demander dans la déclaration : le plafond inutilisé de l'un sert à l'autre."
+    adult_child_support: "Pour UN enfant majeur qui fait sa propre déclaration : ne le comptez pas dans les enfants à charge. Pour un deuxième, ajoutez sa pension, dans la même limite, aux « autres déductions »."
+    other_deductions: "Montant déjà limité à ce qui est déductible : pension à un parent, pension fixée par un jugement…"
+    other_reduction: Montant de la réduction elle-même, pas de la dépense. Au-delà de l'impôt, elle est perdue.
+    other_credit: Montant du crédit lui-même, pas de la dépense. Au-delà de l'impôt, il est remboursé.
+    other_reduction_is_capped: À cocher pour PME, Denormandie, Loc'Avantages…
+    other_credit_is_capped: La plupart des crédits y sont soumis ; vérifiez la notice.
+    rental_regime: "Celui de votre déclaration. Nu : revenus fonciers. Meublé : BIC non professionnels. Le micro-BIC proposé ici est celui de la location de longue durée, pas du tourisme."
+    rental_revenue: "Loyers de l'année avant abattement : il est appliqué automatiquement."
+    rental_costs: "Charges et taxe d'ordures ménagères remboursées par le locataire : au micro-BIC, elles comptent dans les recettes."
+    rental_result: "Foncier réel : loyers moins charges et intérêts, déficits antérieurs déduits. LMNP réel : résultat après amortissement ; négatif, il compte pour 0."
+    rental_deficit: "Montant positif. N'y mettez pas la part due aux intérêts d'emprunt : elle ne se déduit que des loyers des années suivantes."
+    rental_scenario_regime: "On reprend la base imposable de ce régime, jamais l'impôt affiché dans Locatif : votre vraie tranche dépend de tout le foyer."
+  error:
+    actual_work_expenses: indiquez le montant, ou choisissez la déduction de 10 %.
+    children_under_6: ce nombre ne peut pas dépasser celui des enfants à charge.
+    negative_result: un résultat négatif se saisit avec le régime « Foncier réel, déficit ».
+    scenario_gone: ce scénario n'existe plus. Choisissez-en un autre dans la liste.
+  import:
+    module_off: "Location non comptée : le module Locatif est désactivé."
+    not_found: Ce scénario n'existe plus. Location non comptée.
+    deleted: Le scénario Locatif « %{name} » a été supprimé. Le calcul utilise ses dernières valeurs, lues le %{date}.
+    deleted_other_choice: "Le scénario Locatif « %{name} » a été supprimé. Ses dernières valeurs sont celles de %{year}, régime %{regime} : location non comptée pour un autre choix. Revenez à ce choix, ou passez en saisie manuelle."
+    not_let_yet: "Ce bien n'est pas encore loué en %{year} : le scénario « %{name} » commence en %{start}. Revenu compté : 0 €."
+    missing_parameters: "Locatif ne peut pas calculer le scénario « %{name} » : paramètres fiscaux %{year} incomplets. Location non comptée."
+    to_correct: "Locatif ne peut pas calculer le scénario « %{name} » : sa saisie est à corriger dans Locatif. Location non comptée."
+    ended: La projection du scénario « %{name} » s'arrête en %{year}. Location non comptée.
+    choose_regime: "Location non comptée : choisissez son régime fiscal."
+    no_scenario: "Location non comptée : aucun scénario enregistré dans Locatif."
+    choose_scenario: "Location non comptée : choisissez un scénario et un régime fiscal."
+  copy:
+    of: Valeurs copiées de
+    of_deleted: Valeurs gardées du scénario supprimé
+    read_on: ", lues le %{date} à %{time} (%{regime}, année %{year})"
+    changed: "Le scénario a changé depuis la lecture précédente : le calcul suit les nouvelles valeurs."
+    revenue: "Recettes : %{amount}"
+    deficit: "Déficit imputable : %{amount}"
+    base: "Base imposable : %{amount}"
+  rental:
+    none_saved: "Aucun scénario enregistré :"
+    create_one: en créer un dans Locatif
+    refresh: Actualiser
+    about_import: Le scénario est relu à chaque calcul, jamais modifié. Locatif compte des années pleines, même la première.
+    one_property: Un seul bien à la fois, alors que les plafonds valent pour toutes vos locations.
+  main:
+    refund: Crédit d'impôt remboursé
+    income_tax: Impôt sur le revenu
+    household_tax: Impôt du foyer
+    year: Revenus %{year}, déclarés au printemps %{next}
+    estimate: estimation
+    estimate_text: "Le barème de ces revenus n'est pas encore voté : le dernier connu est reconduit."
+    to_pay: Reste à payer
+    to_receive: À recevoir
+    nothing_to_pay: Rien à payer
+    marginal: Tranche marginale
+    about_marginal: À propos de la tranche marginale
+    marginal_info: Taux du barème appliqué à vos derniers euros de revenu, et non à tout le revenu.
+    before_next: "Tranche à %{rate} : encore %{amount} avant celle à %{next}"
+    highest: "Tranche à %{rate} : tranche la plus haute"
+    average: Taux moyen
+    about_average: À propos du taux moyen
+    average_info: Impôt au barème divisé par le revenu imposable, avant réductions et crédits d'impôt. Le prélèvement forfaitaire sur les placements n'y entre pas.
+    social: Prélèvements sociaux
+    total: Total
+    rounding: "Chaque montant est arrondi à part : un écart de 1 € est normal."
+  alert:
+    high_income: "Revenu imposable supérieur à %{amount} : les contributions sur les hauts revenus ne sont pas calculées, l'impôt réel sera plus élevé."
+    high_income_capital: "Revenu imposable et placements supérieurs à %{amount} : les contributions sur les hauts revenus ne sont pas calculées, l'impôt réel sera plus élevé."
+    capital_withheld: "%{name} : l'impôt déjà prélevé par la banque (%{withheld}) dépasse %{rate} des dividendes et intérêts saisis (%{highest}). Vérifiez que les prélèvements sociaux n'y sont pas ajoutés."
+    above_ceiling: "Recettes de %{revenue}, au-dessus du plafond du régime micro (%{ceiling}) : vérifiez si vous devez passer au réel."
+    lmnp_loss: "LMNP réel : un résultat négatif compte pour 0. Il ne réduit pas vos autres revenus."
+    deficit_carried: "Déficit au-dessus du plafond annuel : %{amount} non déduits cette année, à reporter sur les loyers des années suivantes."
+    negative_income: Le déficit dépasse les revenus du foyer de %{amount}. Ce surplus est reportable, mais Pécule ne le suit pas.
+  child:
+    title: Et avec un enfant de plus ?
+    no_tax: "Vous n'avez déjà pas d'impôt à payer : un enfant de plus ne change rien."
+    no_change: un enfant de plus ne change rien.
+    now: Impôt actuel
+    then: Impôt avec un enfant de plus
+    saving: Économie par an
+    capped: "Le plafond du quotient familial limite ce gain : %{amount} au plus par demi-part."
+    negative: Un montant négatif est un remboursement.
+    childcare: "Frais de garde non comptés : des frais de crèche ajouteraient jusqu'à %{amount} de crédit d'impôt par an, dans la limite du plafond global de %{limit}."
+  effect:
+    saves: Ce que cette location vous fait économiser
+    adds: Ce que cette location ajoute à votre impôt
+    about: À propos de ce calcul
+    info: Tout l'impôt est recalculé sans la location, et on affiche la différence. Elle peut dépasser votre tranche, car un revenu de plus réduit aussi la décote.
+    total: Total par an
+    negative: Un montant négatif est une économie.
+  capital:
+    about: À propos de ce choix
+    info: L'impôt du foyer est calculé en entier avec chaque option. Le choix vaut pour tous les placements des deux conjoints, y compris les plus-values, que Pécule ne calcule pas.
+    flat: Impôt avec le prélèvement forfaitaire
+    brackets: Impôt avec l'option barème
+    chosen: retenu
+    tick: Dans la déclaration, cochez la case 2OP pour choisir le barème.
+    no_tick: "Rien à cocher dans la déclaration : le forfait s'applique d'office."
+    social: "Les prélèvements sociaux sont déjà retenus par la banque : ils ne sont pas ajoutés."
+  fold:
+    steps: Détail du calcul
+    benefits: Vos avantages fiscaux
+    benefits_summary:
+      one: "%{count} avantage"
+      other: "%{count} avantages"
+    benefits_lost:
+      one: "%{count} avantage, une partie perdue ou reportée"
+      other: "%{count} avantages, une partie perdue ou reportée"
+    advice: Y ai-je pensé ?
+    advice_summary: avantages non utilisés, revenus exonérés
+  step:
+    income_of: Revenu %{of_name}
+    salary: "Salaire imposable : %{amount}."
+    taxable_overtime: Il comprend %{amount} d'heures supplémentaires au-dessus du plafond exonéré de %{limit}.
+    exempt_overtime: "Heures supplémentaires de %{amount} : exonérées, non comptées."
+    actual_expenses: "On retire les frais réels : %{amount}."
+    flat_expenses: "On retire %{rate} pour les frais professionnels : %{amount}."
+    flat_expenses_min: "On retire %{rate} pour les frais professionnels : %{amount} (minimum)."
+    flat_expenses_max: "On retire %{rate} pour les frais professionnels : %{amount} (maximum)."
+    other_income: "On ajoute les autres revenus : %{amount}."
+    rental: Revenus locatifs
+    rental_scenario: Valeurs du scénario Locatif « %{name} ».
+    allowance: "Recettes : %{amount}. On retire l'abattement de %{rate}."
+    deficit: Le déficit foncier, hors intérêts d'emprunt, se retire des autres revenus, dans la limite de %{limit} par an.
+    real_result: Au réel, le résultat de l'année est imposable.
+    taxable_income: Revenu imposable du foyer
+    both_incomes: "On additionne les deux revenus : %{amount}."
+    one_income: "On part de ce revenu : %{amount}."
+    minus_deficit: "On retire le déficit foncier : %{amount}."
+    plus_rental: "On ajoute les revenus locatifs : %{amount}."
+    plus_dividends: "On ajoute les placements, au barème : %{amount} (dividendes après abattement de %{rate})."
+    plus_interest: "On ajoute les placements, au barème : %{amount} (intérêts en entier)."
+    plus_capital: "On ajoute les placements, au barème : %{amount} (dividendes après abattement de %{rate}, intérêts en entier)."
+    capital_csg: "On retire la CSG déductible des placements : %{amount} (%{rate} de %{capital})."
+    minus_csg: "On retire la CSG déductible : %{amount}."
+    minus_per: "On retire les versements PER déductibles : %{amount}."
+    minus_support: "On retire la pension versée : %{amount}."
+    minus_other: "On retire les autres déductions : %{amount}."
+    to_the_euro: On arrondit à l'euro.
+    shares: Nombre de parts
+    couple_shares: "%{shares} parts pour le couple."
+    single_share: "%{shares} part pour une personne seule."
+    child_shares:
+      one: "%{shares} de plus pour %{count} enfant (une demi-part pour chacun des deux premiers, une part à partir du 3e)."
+      other: "%{shares} de plus pour %{count} enfants (une demi-part pour chacun des deux premiers, une part à partir du 3e)."
+    bracket_tax: Impôt selon le barème
+    per_share: "On divise le revenu par le nombre de parts : %{amount} par part."
+    apply_brackets: On applique le barème par tranches à une part, puis on multiplie par le nombre de parts.
+    children: Effet des enfants
+    without_children: Sans enfant, l'impôt serait de %{amount}.
+    capped_gain: "Le gain est plafonné à %{limit} par demi-part : il est limité à %{amount}."
+    gain: Les enfants font gagner %{amount}, sous le plafond autorisé.
+    relief: Décote
+    relief_amount: "Ce rabais réduit les petits impôts : ici %{amount}."
+    relief_formula: "Formule : %{flat} − %{rate} de l'impôt, sans dépasser l'impôt."
+    reductions: Réductions d'impôt
+    minus_reductions: "On retire les réductions : %{amount}."
+    lost_reductions: "Une réduction ne descend pas sous zéro : %{amount} sont perdus."
+    flat_tax: Prélèvement forfaitaire
+    flat_tax_amount: "%{rate} de %{capital} de dividendes et intérêts : %{amount}."
+    flat_tax_after: Il s'ajoute après la décote et les réductions, qui ne le diminuent pas.
+    credits: Crédits d'impôt
+    minus_credits: "On retire les crédits : %{amount}."
+    credits_refund: "Ils dépassent l'impôt : la différence est remboursée."
+    overall_cap: "Le plafond global de %{limit} a déjà été appliqué : %{amount} de moins."
+    waived: Petit impôt non réclamé
+    waived_before: Il resterait %{amount}. L'impôt n'est pas réclamé quand il est, avant crédits, sous %{limit}.
+    waived_after: Il resterait %{amount}. L'impôt n'est pas réclamé quand il est, après crédits, sous %{limit}.
+    social: Prélèvements sociaux
+    social_text: Ils s'ajoutent à l'impôt et portent sur le seul revenu locatif imposable. Un déficit n'en paie pas et ne les réduit pas.
+    balance: Solde
+    rounded_tax: "Impôt du foyer, arrondi à l'euro : %{amount}."
+    plus_social: "On ajoute les prélèvements sociaux : %{amount}."
+    minus_withheld: "On retire le prélèvement à la source : %{amount}."
+    minus_bank: "On retire l'impôt déjà prélevé par la banque : %{amount}."
+    plus_advances: "On ajoute les avances de crédit d'impôt déjà reçues : %{amount}."
+    sign: "Positif : reste à payer. Négatif : à recevoir."
+  bracket:
+    title: Tranches d'imposition du foyer
+    caption: Revenu imposable de tout le foyer, et non par part.
+    rate: Taux
+    from: De
+    to: À
+    income: Votre revenu
+    tax: Impôt
+    here: vous êtes ici
+    and_more: et plus
+    total: "Total : impôt brut, avant décote."
+    room: Il reste %{amount} de revenu imposable avant la tranche à %{rate}.
+    room_as_salary: Il reste %{amount} de revenu imposable avant la tranche à %{rate}, soit environ %{salary} de salaire net imposable en plus.
+    highest: Vous êtes dans la tranche la plus haute.
+    only_above: Seule la partie au-dessus du seuil est imposée au taux supérieur.
+    relief: "Une décote s'applique : une hausse de revenu la réduit aussi."
+    moved: "Le gain apporté par les enfants est plafonné : la tranche à %{rate} commence donc à %{start}, et non à %{without}."
+    skipped: "« – » : ce plafond fait passer directement au taux suivant."
+    flat: "Les dividendes et intérêts sont au forfait : ils ne sont pas dans ce tableau."
+    with_capital: "Les dividendes et intérêts sont au barème : ils sont compris dans le revenu imposable."
+  benefit:
+    home_help: Emploi à domicile
+    childcare: Garde hors du domicile
+    donations: Dons, intérêt général
+    aid_donations: Dons, personnes en difficulté
+    union_dues: Cotisation syndicale
+    per: PER
+    adult_child_support: Pension, enfant majeur
+    other_deductions: Autres déductions
+    other_reduction: Autre réduction
+    other_credit: Autre crédit
+    of_partner: "%{benefit} : %{name}"
+  saving:
+    table: Avantages fiscaux utilisés
+    benefit: Avantage
+    kept: Montant retenu
+    calculated: Avantage calculé
+    real: Économie réelle
+    deducted: déduit du revenu
+    about: À propos de l'économie réelle
+    info: "Économie réelle : l'impôt est recalculé sans cet avantage, et on affiche la différence. Les économies ne s'additionnent pas exactement, car la décote et les plafonds dépendent de l'ensemble."
+    per_note: "PER : cette économie est un gain à l'entrée. Les versements déduits seront imposés à la sortie, au moment de la retraite."
+    lost_title: Ce qui est perdu ou reporté
+  lost:
+    per: "%{benefit} : %{amount} non déductibles. Plafond personnel : %{limit}."
+    per_estimated: "%{benefit} : %{amount} non déductibles. Plafond personnel : %{limit} (estimé)."
+    above_limit: "%{benefit} : %{amount} au-dessus du plafond, sans avantage."
+    union_dues: "%{benefit} : aucun crédit avec les frais réels, ajoutez-la à ces frais."
+    donations: "Dons : %{amount} au-dessus de %{rate} du revenu imposable, reportables pendant 5 ans."
+    overall_cap: "Plafond global de %{limit} dépassé : %{amount} perdus."
+    reductions: "Réductions supérieures à l'impôt : %{amount} perdus (non remboursés)."
+  advice:
+    unused: Avantages non utilisés
+    exempt: Revenus à ne pas déclarer
+    removed: Supprimé
+    home_help:
+      title: Emploi à domicile
+      text: "Ménage, jardinage, soutien scolaire… : %{rate} de la dépense en crédit d'impôt, jusqu'à %{limit} de dépenses par an, un peu plus avec des enfants. Condition : salarié déclaré ou organisme agréé. Sous-plafonds : jardinage %{gardening}, informatique %{computing}, petit bricolage %{repairs}."
+    childcare:
+      title: Garde hors du domicile
+      text: "Crèche ou assistante maternelle : %{rate} en crédit d'impôt, jusqu'à %{limit} de dépenses par enfant. Condition : moins de 6 ans au 1er janvier, ou né dans l'année."
+    donations:
+      title: Dons à une association d'intérêt général
+      text: "%{rate} du don en réduction d'impôt, dans la limite de %{limit} du revenu imposable. Condition : garder le reçu fiscal."
+    aid_donations:
+      title: Dons aux personnes en difficulté
+      text: "%{rate} en réduction d'impôt jusqu'à %{limit}. Condition : l'association fournit repas, soins ou logement, et vous gardez le reçu fiscal."
+    union_dues:
+      title: Cotisation syndicale
+      text: "%{rate} en crédit d'impôt, dans la limite de %{limit} du salaire. Condition : ne pas être aux frais réels."
+    per:
+      title: Plan d'épargne retraite (PER)
+      text: Le versement est déduit du revenu, dans la limite de votre plafond. En contrepartie, l'argent est bloqué jusqu'à la retraite, sauf exceptions, et imposé à la sortie.
+    adult_child_support:
+      title: Pension à un enfant majeur
+      text: "Déductible jusqu'à %{limit} par enfant. Condition : il fait sa propre déclaration et a besoin de cette aide."
+    others:
+      title: Autres réductions et crédits
+      text: Investissement dans une PME, Denormandie, Loc'Avantages… Conditions propres à chacun ; la plupart comptent dans le plafond global de %{limit}.
+    overtime:
+      title: Heures supplémentaires
+      text: Exonérées jusqu'à %{limit} par an. Votre net imposable ne les contient déjà plus.
+    savings_books:
+      title: Livret A, LDDS, LEP
+      text: Les intérêts sont exonérés.
+    profit_sharing:
+      title: Intéressement et participation
+      text: Exonérés s'ils sont placés sur le PEE ou le PERCOL ; imposables si vous les touchez.
+    employer_top_up:
+      title: Abondement de l'employeur
+      text: Exonéré quand il est versé sur le PEE ou le PERCOL.
+    pea:
+      title: PEA
+      text: Les gains ne sont pas imposés tant qu'ils restent dans le plan.
+    family_benefits:
+      title: Allocations familiales
+      text: Exonérées.
+    value_bonus:
+      title: Prime de partage de la valeur
+      text: "Exonérée sous conditions : taille de l'entreprise, salaire, ou placement sur un plan d'épargne salariale."
+    school_fees:
+      title: Frais de scolarité
+      text: La réduction pour un enfant au collège, au lycée ou dans le supérieur (61, 153 et 183 €) n'existe plus à partir des revenus 2026.
+  subject: Revenus %{year}
+  list:
+    title: Scénarios d'impôt
+    empty: Aucun scénario pour l'instant. Remplissez la page Impôts, puis « Enregistrer comme scénario ».
+    instructions: Montants recalculés avec le barème de l'année de chaque scénario ; un montant négatif est un remboursement. Cochez 2 ou 3 scénarios pour les comparer.
+    total: Total %{amount}
+    balance: Solde %{amount}
+    to_correct: "Entrées à corriger (ouvrir le scénario) : non calculé."
+    missing_parameters: "Paramètres fiscaux %{year} incomplets : non calculé."
+    rental_changed: "Le scénario Locatif « %{name} » a changé depuis l'enregistrement : le calcul suit ses nouvelles valeurs."
+  compare:
+    caution: Simulation indicative. L'impôt officiel reste celui calculé par impots.gouv.fr. Chaque scénario est recalculé avec le barème de son année ; le total le plus bas est surligné. Un montant négatif est un remboursement.
+    different_years: Les années de revenus sont différentes
+    because_of_brackets: " : l'écart vient aussi du barème."
+    household_tax: Impôt du foyer
+    savings: Économies par avantage
+    taxable_income: Revenu imposable
+    shares: Nombre de parts
+    income_tax: Impôt sur le revenu
+    capital: Dividendes et intérêts
+    under_brackets: au barème
+    under_flat_tax: au forfait
+    balance: Solde
+    balance_to_pay: "%{amount} à payer"
+    balance_to_receive: "%{amount} à recevoir"
+withholding:
+  title: Taux de prélèvement à la source
+  region: Taux de prélèvement à la source
+  not_found: Ce scénario n'existe pas ou a été supprimé. Les montants affichés sont ceux du foyer d'exemple.
+  from_scenario: Partir d'un scénario d'impôt
+  no_scenario: "Aucun : foyer d'exemple"
+  scenario: "%{name} (revenus %{year})"
+  open: Ouvrir
+  intro_scenario: Les champs sont remplis avec le scénario enregistré, qui n'est jamais modifié.
+  nothing_saved: Rien n'est enregistré sur cette page.
+  declared_by: Location meublée déclarée par
+  both: Les deux
+  choice_not_saved: Ce choix n'est pas enregistré.
+  common_rate: Taux commun
+  single_rate: Votre taux
+  rate_of: Taux %{of_name}
+  ignored_childcare: "Le scénario compte plus d'enfants gardés que d'enfants saisis ici : les frais de garde en trop sont ignorés."
+  taken: "Repris tel quel du scénario : %{list}."
+  nothing_taken: Le scénario ne contient aucun autre montant qui compte ici.
+  taken_deficit: déficit foncier de %{amount}
+  taken_unfurnished: location nue (%{amount} imposables)
+  taken_furnished: location meublée (%{amount} imposables)
+  taken_capital: dividendes et intérêts (%{amount})
+  taken_overtime: heures supplémentaires %{of_name} (%{amount})
+  taken_csg: CSG déductible (%{amount})
+  taken_benefit: "%{benefit} (%{amount})"
+  estimate_text: "Le barème des revenus %{year} n'est pas encore voté : le dernier connu est reconduit."
+  different_rates: Taux différents
+  same_rate: Même taux pour les deux
+  single: Avec ce taux
+  per_month: "%{name}, par mois"
+  about_month: "Par mois : prélèvement moyen sur le salaire de chacun. Total par an : tout le foyer."
+  about_month_rental: "Par mois : prélèvement moyen sur le salaire de chacun. Total par an : tout le foyer, acomptes de la location compris."
+  refund: Remboursement
+  balance_title: Au moment du solde
+  net_tax: "Impôt net du foyer : %{amount}. On en retire le total prélevé dans l'année."
+  net_credit: "Crédit d'impôt du foyer : %{amount}. On en retire le total prélevé dans l'année."
+  without_social: Les prélèvements sociaux de la location (%{amount}) n'y sont pas.
+  without_flat_tax: L'impôt forfaitaire sur les placements (%{amount}) n'y est pas.
+  without_advances: "Les avances de crédit d'impôt déjà reçues (%{amount}) ne sont pas comptées : elles réduisent d'autant le remboursement, ou s'ajoutent au reste à payer."
+  to_know: À savoir
+  no_tax: "L'impôt est nul : l'administration peut appliquer 0 % sous conditions, le calcul reste indicatif."
+  same_tax: L'impôt du foyer est le même dans les deux cas, seule la répartition change (à quelques euros d'arrondi près).
+  official_rule: "Ces taux ignorent les réductions et crédits d'impôt, qui sont rendus plus tard : c'est la règle officielle."
+  when: L'administration applique ces taux d'elle-même de septembre %{next} à août %{after}. Pour les avoir dès l'année %{year}, demande une actualisation sur impots.gouv.fr, menu Prélèvement à la source. Une baisse n'est acceptée que si l'écart dépasse 5 %.
+  default_rates: Les taux différents s'appliquent par défaut depuis septembre 2025. Le taux commun se demande sur impots.gouv.fr et s'applique dans les 3 mois.
+  disclaimer: Simulation indicative. Les taux officiels sont ceux d'impots.gouv.fr.
+  step:
+    tax: Impôt du foyer pour le calcul (IR)
+    brackets: Barème sur %{income} imposables et %{shares} parts, avec le plafond du quotient familial et la décote.
+    no_credits: Les réductions et crédits d'impôt ne sont pas retirés.
+    no_flat_tax: L'impôt forfaitaire sur les placements n'est pas compté.
+    factor: "Les dividendes et intérêts ne sont pas prélevés à la source. On garde la part des autres revenus, %{share} : %{amount}."
+    reference: Revenus de référence
+    before_expenses: Avant les 10 % ou les frais réels.
+    reference_of: "%{name} : %{amount}."
+    common_income: "Location nue, revenu commun : %{amount}."
+    not_lowered: "Les charges et les déficits ne les réduisent pas : ils réduisent seulement IR."
+    division: "%{part} ÷ %{whole} = %{rate}, arrondi à une décimale."
+    lowest: "%{name} a les revenus personnels nets les plus faibles (à égalité, c'est la première personne de la page)."
+    alone: "On refait le calcul pour cette personne seule : ses revenus, la moitié des revenus communs, moins la moitié des charges et déficits du foyer."
+    alone_brackets: Barème sur %{income} imposables et %{shares} part, soit la moitié des parts du foyer, avec la décote d'une personne seule.
+    alone_factor: "La moitié des dividendes et intérêts y est comprise. On garde la part des autres revenus, %{share} : %{amount}."
+    alone_tax: Impôt %{of_name} calculé à part (IR1)
+    no_income: "Aucun revenu personnel : pas de taux."
+    divisor: "Diviseur : ses revenus et la moitié des revenus communs."
+    start: "On part de l'impôt du foyer : %{amount}."
+    minus_first: "On retire la part %{of_name} : %{amount}."
+    minus_common: "On retire la part des revenus communs : %{amount}."
+    never_negative: Un taux n'est jamais négatif.
+icon_choice:
+  auto: Automatique
+  pictogram: Pictogramme
+  logo: Logo importé
+pictogram:
+  stock: Action
+  etf: ETF
+  crypto: Crypto
+  fund: Fonds
+  bond: Obligation
+  savings_book: Livret
+  euro_fund: Fonds euros
+  real_estate: Immobilier
+  employee_savings: Épargne salariale
+  other: Autre
+price_category:
+  crypto: Crypto
+  stocks: Bourse
+  funds: Fonds
+  exchange_rates: Change (BCE)
+export:
+  warning: Fichier contenant toutes vos données financières, à stocker en lieu sûr.
+  warning_help: Rangez-le dans un coffre chiffré et supprimez les copies inutiles (dossier Téléchargements, pièces jointes).
+  archive: "Le fichier %{file} est une archive ZIP qui contient :"
+  json: " : toutes les données, pour un autre programme."
+  sheets: "des tableaux à ouvrir dans LibreOffice ou Excel :"
+  left_out: "Aucun mot de passe, aucune session ni connexion n'est exporté. Pour déplacer ou restaurer Pécule, utilisez une sauvegarde de la base, pas ce fichier."
+  download: "Télécharger l'export"
+  file:
+    read_me: LISEZMOI.txt
+    budget_entries: budget_lignes
+    categories: budget_categories
+    subscriptions: budget_abonnements
+    accounts: patrimoine_enveloppes
+    holdings: patrimoine_positions
+    contributions: patrimoine_versements
+    prices: patrimoine_cours
+    daily_prices: patrimoine_cours_quotidiens
+    snapshots: patrimoine_instantanes
+    rental_scenarios: locatif_scenarios
+    income_tax_scenarios: impots_scenarios
+    loan_scenarios: credit_scenarios
+  column:
+    month: Mois
+    category: Catégorie
+    member: Membre
+    amount: Montant
+    status: Statut
+    source: Source
+    note: Note
+    notes: Notes
+    created_at: Créé le
+    updated_at: Modifié le
+    group: Groupe
+    direction: Sens
+    kind: Type
+    is_fixed_cost: Charge fixe
+    is_off_account: Hors compte
+    is_active: Active
+    name: Nom
+    frequency: Fréquence
+    day_of_month: Jour
+    start_month: Mois de début
+    end_month: Mois de fin
+    decision_deadline: À décider avant le
+    reminder_days: Rappel par mail (jours avant)
+    icon_choice: Icône
+    pictogram: Pictogramme
+    account: Enveloppe
+    institution: Établissement
+    owner: Titulaire
+    currency: Devise
+    tracking_mode: Suivi
+    asset: Actif
+    isin: ISIN
+    symbol: Identifiant chez la source
+    quantity: Quantité
+    average_cost: PRU
+    last_price: Dernier cours
+    priced_at: Date du cours
+    price_time: Heure du cours
+    price: Prix
+    date: Date
+    label: Libellé
+    value_eur: Valeur (EUR)
+    gain_eur: Plus-value (EUR)
+    is_complete: Complet
+    tax_year: Année fiscale
+    income_year: Année des revenus
+    inputs: Entrées (JSON)
+  read_me: "Export Pécule du %{date}\n\nATTENTION : ce fichier contient toutes vos données financières.\nStockez-le en lieu sûr (coffre chiffré) et supprimez les copies inutiles.\n\nContenu\n- %{json} : toutes les données, pour un autre programme. Pas de mot de passe ni de session :\n  les comptes de connexion n'apparaissent que par leur numéro. Les logos importés y sont\n  aussi, en base64.\n%{files}\n  Tableaux lisibles : séparateur « ; », virgule décimale, dates JJ/MM/AAAA.\n  Une apostrophe devant un texte qui commence par = + - ou @ l'empêche d'agir comme une formule.\n\nPour déplacer ou restaurer Pécule, utilisez une sauvegarde de sa base, pas ce fichier.\n"
+mail:
+  incident:
+    silent_subject: cours « %{source} » non mis à jour depuis plus de 24 h
+    silent: "La source de cours « %{source} » n'a eu aucune mise à jour réussie depuis plus de 24 h."
+    silent_on_working_days: "La source de cours « %{source} » n'a eu aucune mise à jour réussie depuis plus de 24 h ouvrées."
+    never: aucune dans le journal (30 derniers jours)
+    last_success: "Dernière réussite : %{date}"
+    last_failure: "Dernière erreur : %{date}"
+    no_failure: "Dernière erreur : aucune enregistrée"
+    prices_stay: Les derniers cours connus restent affichés, avec leur âge.
+    where: "Détail : Administration → Mises à jour des cours."
+    only_one: Un seul e-mail est envoyé pour cet incident ; un autre suivra quand la source sera rétablie.
+    works_subject: cours « %{source} » rétabli
+    works: La source de cours « %{source} » fonctionne à nouveau.
+    silent_since: "Muette depuis : %{date}"
+    opened_at: "Alerte ouverte le : %{date}"
+    works_since: "Mise à jour réussie le : %{date}"
+  reminder:
+    decide_subject: "%{name} : à décider avant le %{date}"
+    payment_subject: "%{name} : prélèvement le %{date}"
+    subscription: "Abonnement : %{value}"
+    amount: "Montant : %{value}"
+    decide_before: "À décider avant le : %{value}"
+    next_payment: "Prochain prélèvement : %{value}"
+    member: "Pour : %{value}"
+    link: "Voir, modifier ou résilier : %{value}"
+    only_one: Un seul mail est envoyé pour cette échéance.
+  test:
+    subject: e-mail de test
+    text: "Ceci est un e-mail de test envoyé par Pécule le %{date}.\n\nRelais : %{server}\nExpéditeur : %{sender}\n\nSi vous le recevez, les alertes (cours non mis à jour) arriveront aussi."
+tax_parameters:
+  open: Ouvrir les paramètres fiscaux
+agent:
+  menu_count: requêtes à regarder
+  number: "N° %{number}"
+  empty_value: vide
+  unknown_option: "%{value} (inconnu)"
+  unknown_field: "%{name} (champ inconnu)"
+  only_with: "Seulement avec « %{choice} »."
+  status:
+    waiting: En attente
+    approved: Approuvée
+  call:
+    succeeded: Réussi
+    failed: Refusé
+    duration: "%{count} ms"
+  token:
+    one: Jeton
+    where_figures_go: "L'agent transmet à son modèle d'IA ce qu'il lit dans Pécule : avec un modèle hébergé chez vous, les chiffres restent à la maison ; avec un modèle en ligne, ils partent chez son fournisseur."
+    shown_once: "Le jeton s'affichera une seule fois, juste après « Enregistrer »."
+    no_call: jamais, ou il y a plus de 90 jours
+    created: "Jeton de l'agent %{name}"
+    copy_now: "Copiez-le maintenant : il ne sera plus jamais affiché."
+    if_lost: "S'il est perdu, supprimez ce jeton et créez-en un autre."
+    do_not_reload: "Ne rechargez pas cette page : le navigateur proposerait de renvoyer le formulaire."
+    copied: "J'ai copié le jeton, retour à la liste"
+    help:
+      name: "Ex. Assistant du salon."
+      is_active: "Décocher pour couper l'accès dès l'appel suivant."
+      expires_on: "Ce jour compris. Vide : pas d'expiration."
+      can_read_admin: Catégories, récurrences, actifs, paramètres fiscaux… Jamais les comptes.
+      can_propose: "Rien ne change sans l'accord d'un administrateur."
+  form:
+    entry:
+      one: une ligne de budget
+      the: de la ligne de budget
+    subscription:
+      one: un abonnement
+      the: "de l'abonnement"
+    holding:
+      one: une position
+      the: de la position
+    balance:
+      one: un solde
+      the: du solde
+    rental_scenario:
+      one: un scénario Locatif
+      the: du scénario Locatif
+    income_tax_scenario:
+      one: un scénario Impôts
+      the: du scénario Impôts
+    loan_scenario:
+      one: un scénario Crédit
+      the: du scénario Crédit
+    recurring_entry:
+      one: une récurrence
+      the: de la récurrence
+    category:
+      one: une catégorie
+      the: de la catégorie
+    account:
+      one: une enveloppe
+      the: "de l'enveloppe"
+    asset:
+      one: un actif
+      the: "de l'actif"
+    tax_parameter:
+      one: un paramètre fiscal
+      the: du paramètre fiscal
+  summary:
+    add: "Ajout d'%{form} : %{title}"
+    change: "Modification %{form} n° %{key}, « %{title} »"
+  remark:
+    becomes_actual: la ligne prévue deviendra réelle
+    replaces_balance: "remplace le solde déjà saisi à cette date, %{amount}"
+  problem:
+    unknown_field: "ce champ n'existe pas dans le formulaire."
+    fixed_field: ce champ ne peut pas être modifié.
+    no_effect: sans effet avec les autres choix de ce formulaire.
+  refusal:
+    unknown_form: "Le formulaire de cette requête n'est pas autorisé."
+    module_off: Le module de cette requête est désactivé.
+    damaged: Les valeurs de cette requête sont abîmées.
+    object_gone: "L'objet à modifier n'existe plus : il a été supprimé ou ignoré depuis la proposition. Cette requête ne peut plus être approuvée, seulement supprimée."
+    nothing: "Aucun changement : ces valeurs sont déjà celles de Pécule."
+    duplicate: Pécule a déjà un objet identique.
+    simultaneous: "Quelqu'un modifiait la même chose au même moment. Réessayez."
+    proposal_gone: "Cette requête n'existe plus : elle a déjà été supprimée."
+    already_approved: "Cette requête a déjà été approuvée : rien n'a été appliqué une seconde fois."
+    approved_cannot_change: "Cette requête est déjà approuvée : elle ne se modifie plus."
+  warning:
+    title: "À vérifier avant d'approuver"
+    changed: "%{field} : cette valeur a changé depuis la proposition : %{before} alors, %{now} maintenant."
+    similar: "Le budget a déjà une ligne pour ce mois, cette catégorie et ce membre : risque de doublon."
+    adds: "Approuver ajoute une ligne : celles-ci restent en place et comptent aussi."
+    expected_entry: "%{entry} : ligne prévue"
+    actual_entry: "%{entry} : ligne réelle"
+    question: "Une ligne du mois ressemble à cet abonnement : ouvrez la requête pour répondre."
+    confirm: "J'ai vérifié, approuver quand même"
+  proposed_by: "Proposée par l'agent %{agent} le %{date}."
+  approved_by: "Approuvée le %{date} par %{user}."
+  approved_on: "Approuvée le %{date}."
+  waiting: "En attente : les données de Pécule n'ont pas changé."
+  reason: "Motif donné par l'agent : « %{reason} »"
+  no_reason: "Motif donné par l'agent : aucun"
+  see_object: "Voir l'élément"
+  cannot_approve: "Cette requête ne peut pas être approuvée telle quelle :"
+  no_field: Aucun champ à changer.
+  also: "En plus : %{remark}."
+  defaults: "Non précisé par l'agent : valeurs habituelles du formulaire"
+  table:
+    field: Champ
+    present: Valeur actuelle
+    before: Valeur avant
+    proposed: Valeur proposée
+    value: Valeur
+  edit_help: "Les champs proposés par l'agent sont en gras. Rien ne change dans Pécule avant l'approbation."
+  not_saved: "Rien n'a été enregistré :"
+  ask_delete: "Supprimer la requête n° %{number} de l'agent « %{agent} » ?"
+  delete_waiting: La requête disparaît. Les données de Pécule ne changent pas.
+  delete_approved: "Cette requête est déjà approuvée. La supprimer n'annule pas la modification : les données de Pécule restent comme elles sont."
+  action:
+    approve: Approuver
+    edit: Modifier
+    delete: Oui, supprimer la requête
+    save_and_approve: Enregistrer et approuver
+    approve_selected: Approuver la sélection
+  approved: "Requête n° %{number} approuvée : %{summary}"
+  changed: "Requête n° %{number} modifiée. Elle est toujours en attente."
+  confirm_first: "Rien n'a changé : lisez l'avertissement ci-dessous, puis cochez la case pour confirmer."
+  nothing_changed: "Rien n'a changé. %{reason}"
+  left_aside: "Requête n° %{number} laissée de côté, à ouvrir : %{reason}"
+  not_approved: "Requête n° %{number} non approuvée : %{reason}"
+  none_selected: "Aucune requête n'est cochée."
+  several_approved:
+    one: "%{count} requête approuvée : n°"
+    other: "%{count} requêtes approuvées : n°"

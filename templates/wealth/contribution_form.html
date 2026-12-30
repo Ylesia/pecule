@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{% if id.is_some() %}{{ page.t("wealth.contribution.edit") }}{% else %}{{ page.t("wealth.contribution.new") }}{% endif %} · {{ page.t("module.wealth") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  {% call wealth::back(page, page.account_address(account.id), account.name) %}{% endcall %}
+  <h1 class="page-title">{% if id.is_some() %}{{ page.t("wealth.contribution.edit") }}{% else %}{{ page.t("wealth.contribution.new") }}{% endif %}</h1>
+  <form method="post" class="panel stacked-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call fields::field("kind", page.t("wealth.field.kind"), page.t("wealth.contribution.opening_help"), form.error("kind")) %}
+    <select name="kind" id="kind" class="form-select form-select-lg" aria-describedby="kind_help">{% for kind in kinds() %}<option value="{{ kind.code() }}"{% if form.has("kind", kind.code()) %} selected{% endif %}>{{ page.contribution_kind(kind) }}</option>{% endfor %}</select>
+    {% endcall %}
+    {% call fields::field("amount", page.t("wealth.field.amount"), page.t("wealth.contribution.amount_help"), form.error("amount")) %}
+    <input type="text" name="amount" id="amount" class="form-control form-control-lg text-end" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("wealth.field.amount_placeholder") }}" required autofocus aria-describedby="amount-unit amount_help" value="{{ form.value("amount") }}">
+    <span class="unit" id="amount-unit">{{ page.unit(account.currency) }}</span>
+    {% endcall %}
+    {% call fields::field("date", page.t("wealth.field.date"), "", form.error("date")) %}
+    <input type="date" name="date" id="date" class="form-control" min="1900-01-01" max="2100-12-31" required value="{{ form.value("date") }}">
+    {% endcall %}
+    {% call fields::field("label", page.t("wealth.field.label"), "", form.error("label")) %}
+    <input type="text" name="label" id="label" class="form-control" maxlength="200" placeholder="{{ page.t("wealth.field.label_placeholder") }}" value="{{ form.value("label") }}">
+    {% endcall %}
+    <button type="submit" class="button button-primary">{{ page.t("wealth.action.save") }}</button>
+  </form>
+  {% if let Some(id) = id %}
+  <div class="form-actions"><a href="/wealth/contributions/{{ id }}/delete" class="button down-text">{{ page.icon("delete") }} {{ page.t("wealth.action.delete") }}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% call fields::field("decision_deadline", page.t("budget.field.deadline"), "", form.error("decision_deadline")) %}
+<input type="date" name="decision_deadline" id="decision_deadline" class="form-control" min="2000-01-01" max="2100-12-31" value="{{ form.value("decision_deadline") }}">
+{% endcall %}
+<p class="muted-text two-fields-help">{{ page.t("budget.field.deadline_help") }}</p>

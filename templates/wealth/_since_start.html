@@ -1,0 +1,30 @@
+{# Money put in and taken back, against the present value. Sent again with the curve, so that it
+   follows the main figure. #}
+<section class="item-block" id="since-start"{% if is_part %} hx-swap-oob="true"{% endif %}>
+  <h2 class="section-title">{{ page.t("wealth.since_start.title") }}{% if view.since_start.is_some() %} {% call info::info(page, "since-start", page.t("wealth.since_start.about"), page.t("wealth.since_start.help")) %}{% endcall %}{% endif %}</h2>
+  {% if view.is_rate_missing %}
+  <p class="edit-text mb-0">{{ page.with("wealth.since_start.no_rate", "currency", account.currency) }}</p>
+  {% else if let Some(since) = view.since_start %}
+  {% if since.gain.is_none() %}<p class="edit-text mb-0">{{ page.t("wealth.since_start.incomplete") }}</p>{% endif %}
+  <dl class="figures">
+    <div><dt>{{ page.t("wealth.since_start.contributed") }}</dt><dd>{{ page.money(since.contributed) }}</dd></div>
+    <div><dt>{{ page.t("wealth.since_start.withdrawn") }}</dt><dd>{{ page.money(since.withdrawn) }}</dd></div>
+    <div><dt>{{ page.t("wealth.since_start.invested") }}</dt><dd>{{ page.money(since.invested()) }}</dd></div>
+    <div><dt>{{ page.t("wealth.since_start.present_value") }}</dt><dd>{% call wealth::total(page, view.valued.valuation) %}{% endcall %}{% if !view.valued.valuation.is_complete() %} <span class="edit-text small-text">{{ page.t("wealth.since_start.incomplete_value") }}</span>{% endif %}</dd></div>
+    <div>
+      <dt>{{ page.t("wealth.since_start.gain") }}</dt>
+      <dd>{% if let Some(gain) = since.gain %}<span class="{{ page.gain_class(gain) }}"><span class="text-nowrap">{{ page.signed_money(gain) }}</span> <span class="text-nowrap">({% if since.percentage.is_some() %}{{ page.signed_percentage(since.percentage) }}{% else %}–{% endif %})</span></span>{% if since.percentage.is_some() %} <div class="muted-text">{{ page.with("wealth.since_start.of_contributed", "amount", page.money(since.contributed)) }}</div>{% endif %}{% else %}–{% endif %}</dd>
+    </div>
+    <div>
+      <dt>{{ page.t("wealth.yearly_return.name") }} {% call info::info(page, "yearly-return", page.t("wealth.yearly_return.about"), page.t("wealth.yearly_return.help_holdings")) %}{% endcall %}</dt>
+      <dd>{{ page.yearly_return(since.annualised_return) }}</dd>
+    </div>
+  </dl>
+  {% if !view.is_in_euros() %}<p class="muted-text mb-0">{{ page.with("wealth.since_start.converted", "currency", account.currency) }}</p>{% endif %}
+  {% else if !view.valued.contributions.is_empty() %}
+  <p class="muted-text mb-0">{{ page.t("wealth.since_start.all_upcoming") }}</p>
+  {% else %}
+  <p class="muted-text">{{ page.t("wealth.since_start.none") }}</p>
+  <a href="/wealth/accounts/{{ account.id }}/contributions/new" class="button">{{ page.icon("plus") }} <span><span class="visually-hidden">+ </span>{{ page.t("wealth.contribution.one") }}</span></a>
+  {% endif %}
+</section>

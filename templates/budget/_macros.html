@@ -1,0 +1,56 @@
+{# Parts shared by the pages of the budget. #}
+
+{% import "_fields.html" as fields %}
+{# One button for each member. #}
+{% macro member_choice(page, state, members) %}
+<div class="field">
+  <span class="field-label" aria-hidden="true">{{ page.t("budget.field.member") }}</span>
+  <div class="segments" role="group" aria-label="{{ page.t("budget.field.member") }}">
+    {% for member in members.iter() %}<input type="radio" class="btn-check" name="member" id="member_{{ member.id }}" value="{{ member.id }}"{% if state.has("member", member.id.to_string()) %} checked{% endif %}><label class="segment" for="member_{{ member.id }}">{{ page.member(member.name) }}</label>{% endfor %}
+  </div>
+  {% call fields::problem("member", state.error("member")) %}{% endcall %}
+</div>
+{% endmacro %}
+
+{% macro category_options(page, state, groups) %}
+<option value="">{{ page.t("budget.field.choose") }}</option>
+{% for (group, categories) in groups.iter() %}
+<optgroup label="{{ group }}">
+  {% for category in categories.iter() %}<option value="{{ category.id }}"{% if state.has("category", category.id.to_string()) %} selected{% endif %}>{% if category.is_active %}{{ category.name }}{% else %}{{ page.with("budget.field.archived", "name", category.name) }}{% endif %}</option>
+  {% endfor %}
+</optgroup>
+{% endfor %}
+{% endmacro %}
+
+{# Eye: hide for a moment. The hidden field is disabled, so not sent, while the item counts:
+   see app.js. #}
+{% macro eye(page, value, address, label, is_hidden) %}
+<input type="hidden" name="hidden" value="{{ value }}" autocomplete="off" data-counts="{% if is_hidden %}no{% else %}yes{% endif %}"{% if !is_hidden %} disabled{% endif %}>
+<button type="button" class="icon-button info-button eye-button" id="eye-{{ value }}" data-hide hx-get="{{ address }}"
+        title="{% if is_hidden %}{{ page.t("budget.eye.show") }}{% else %}{{ page.t("budget.eye.hide") }}{% endif %}" aria-label="{{ label }}" aria-pressed="{{ is_hidden }}">{% if is_hidden %}{{ page.icon("hidden") }}{% else %}{{ page.icon("shown") }}{% endif %}</button>
+{% endmacro %}
+
+{# Change and delete. With JavaScript, the browser asks, then HTMX sends; without it, the form
+   opens a confirmation page. #}
+{% macro entry_buttons(page, entry, return_month) %}
+<a href="/budget/entries/{{ entry.reference() }}/edit{% if !return_month.is_empty() %}?return_month={{ return_month }}{% endif %}" class="icon-button"
+   title="{{ page.t("budget.action.edit") }}" aria-label="{{ page.with("budget.entry.edit_label", "category", entry.category_name) }}">{{ page.icon("edit") }}</a>
+<form method="get" action="/budget/entries/{{ entry.reference() }}/delete" class="m-0" hx-post="/budget/entries/{{ entry.reference() }}/delete"{% if !return_month.is_empty() %} hx-disabled-elt="#month-panel button"{% endif %} hx-confirm="{{ self::delete_question(page, entry) }}">
+  {% if !return_month.is_empty() %}<input type="hidden" name="return_month" value="{{ return_month }}">{% endif %}
+  <button type="submit" class="icon-button danger-icon" title="{% if entry.is_expected() %}{{ page.t("budget.action.not_this_month") }}{% else %}{{ page.t("budget.action.delete") }}{% endif %}" aria-label="{{ page.with("budget.entry.delete_label", "category", entry.category_name) }}">{{ page.icon("delete") }}</button>
+</form>
+{% endmacro %}
+
+{% macro entry_text(page, entry) %}
+<div class="muted-text">{{ page.member(entry.member_name) }}{% if !entry.note.is_empty() %} · {{ entry.note }}{% endif %}</div>
+{% endmacro %}
+
+{# Savings rate: from red at 0 % to green from 35 %. A dash without income. #}
+{% macro rate(page, value) %}
+{% if value.is_some() %}<span class="rate-pill {{ page.rate_class(value) }}">{{ page.percentage(value) }}</span>{% else %}—{% endif %}
+{% endmacro %}
+
+{# Member filter of the subscriptions, sent back by each form. #}
+{% macro filter_field(filter) %}
+{% if let Some(member) = filter.member %}<input type="hidden" name="filter" value="{{ member.id }}">{% endif %}
+{% endmacro %}

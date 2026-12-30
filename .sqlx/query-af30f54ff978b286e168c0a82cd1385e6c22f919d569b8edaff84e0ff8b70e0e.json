@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE two_factor SET last_step = $2\n                 WHERE user_id = $1 AND confirmed_at IS NOT NULL AND last_step < $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "af30f54ff978b286e168c0a82cd1385e6c22f919d569b8edaff84e0ff8b70e0e"
+}

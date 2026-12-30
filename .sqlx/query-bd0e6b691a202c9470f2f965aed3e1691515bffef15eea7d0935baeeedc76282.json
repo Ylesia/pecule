@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT MIN(started_at) AS \"first_try: SqlTimestamp\",\n                  MAX(finished_at) FILTER (WHERE updated_count > 0 OR error_count = 0)\n                      AS \"last_success: SqlTimestamp\"\n           FROM price_update_runs WHERE category = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "first_try: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "last_success: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "bd0e6b691a202c9470f2f965aed3e1691515bffef15eea7d0935baeeedc76282"
+}

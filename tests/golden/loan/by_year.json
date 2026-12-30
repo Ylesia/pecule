@@ -1,0 +1,1697 @@
+{
+  "function": "loan::by_year",
+  "reference": "credit.calculs.par_annee",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "terms": {
+          "principal": "9752",
+          "rate": "0.0358",
+          "months": 1,
+          "monthly_payment": "3912.436",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "29.09",
+          "principal": "9752",
+          "insurance": "0",
+          "total": "9781.09",
+          "remaining_capital": "0",
+          "monthly_payment": "9781.09",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "terms": {
+          "principal": "160864",
+          "rate": "0.0366",
+          "months": 1,
+          "monthly_payment": "161354.64",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "321728"
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "490.64",
+          "principal": "160864",
+          "insurance": "91.16",
+          "total": "161445.80",
+          "remaining_capital": "0",
+          "monthly_payment": "161445.80",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "terms": {
+          "principal": "44023",
+          "rate": "0.0131",
+          "months": 1,
+          "monthly_payment": "88142.12",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "48.06",
+          "principal": "44023",
+          "insurance": "15.04",
+          "total": "44086.10",
+          "remaining_capital": "0",
+          "monthly_payment": "44086.10",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "terms": {
+          "principal": "4413",
+          "rate": "0.0568",
+          "months": 2,
+          "monthly_payment": "888.872",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 5,
+          "initial_capital": "8826"
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "37.67",
+          "principal": "4413.000",
+          "insurance": "0",
+          "total": "4450.670",
+          "remaining_capital": "0.000",
+          "monthly_payment": "888.872",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "terms": {
+          "principal": "532236",
+          "rate": "0.0398",
+          "months": 2,
+          "monthly_payment": "267442.67",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 5,
+          "initial_capital": "1064472"
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "2649.34",
+          "principal": "532236.00",
+          "insurance": "603.20",
+          "total": "535488.54",
+          "remaining_capital": "0.00",
+          "monthly_payment": "267744.27",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "terms": {
+          "principal": "16801",
+          "rate": "0.0995",
+          "months": 2,
+          "monthly_payment": "3402.052",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "33602"
+        }
+      },
+      "expected": [
+        {
+          "year": 2029,
+          "interest": "251.56",
+          "principal": "16801.000",
+          "insurance": "10.37",
+          "total": "17062.930",
+          "remaining_capital": "0.000",
+          "monthly_payment": "3407.792",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "terms": {
+          "principal": "53585",
+          "rate": "0.0298",
+          "months": 3,
+          "monthly_payment": "17950.45",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 5,
+          "initial_capital": "107170"
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "266.36",
+          "principal": "53585.00",
+          "insurance": "0",
+          "total": "53851.36",
+          "remaining_capital": "0.00",
+          "monthly_payment": "17950.45",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "terms": {
+          "principal": "4099",
+          "rate": "0.11281",
+          "months": 3,
+          "monthly_payment": "1392.10",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 27,
+          "initial_capital": "8198"
+        }
+      },
+      "expected": [
+        {
+          "year": 3,
+          "interest": "77.31",
+          "principal": "4099.00",
+          "insurance": "6.96",
+          "total": "4183.27",
+          "remaining_capital": "0.00",
+          "monthly_payment": "1394.42",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "terms": {
+          "principal": "55713",
+          "rate": "0.0662",
+          "months": 3,
+          "monthly_payment": "18776.28",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "111426"
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "615.82",
+          "principal": "55713.00",
+          "insurance": "38.15",
+          "total": "56366.97",
+          "remaining_capital": "0.00",
+          "monthly_payment": "18795.32",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "terms": {
+          "principal": "20800",
+          "rate": "0",
+          "months": 5,
+          "monthly_payment": "4160.00",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "41600"
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "0.00",
+          "principal": "20800.00",
+          "insurance": "0",
+          "total": "20800.00",
+          "remaining_capital": "0.00",
+          "monthly_payment": "4160.00",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "terms": {
+          "principal": "60",
+          "rate": "0.2054",
+          "months": 5,
+          "monthly_payment": "5.048",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "4.44",
+          "principal": "60.000",
+          "insurance": "0.10",
+          "total": "64.540",
+          "remaining_capital": "0.000",
+          "monthly_payment": "5.068",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "terms": {
+          "principal": "4430",
+          "rate": "0.09635",
+          "months": 5,
+          "monthly_payment": "907.46",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "107.28",
+          "principal": "4430.00",
+          "insurance": "4.57",
+          "total": "4541.85",
+          "remaining_capital": "0.00",
+          "monthly_payment": "908.97",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "terms": {
+          "principal": "2485",
+          "rate": "0.0216",
+          "months": 9,
+          "monthly_payment": "111.440",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 5,
+          "initial_capital": "4970"
+        }
+      },
+      "expected": [
+        {
+          "year": 2024,
+          "interest": "23.94",
+          "principal": "644.700",
+          "insurance": "0",
+          "total": "668.640",
+          "remaining_capital": "1840.300",
+          "monthly_payment": "111.440",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2025,
+          "interest": "9.35",
+          "principal": "1840.300",
+          "insurance": "0",
+          "total": "1849.650",
+          "remaining_capital": "0.000",
+          "monthly_payment": "111.440",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "terms": {
+          "principal": "3042",
+          "rate": "0.0426",
+          "months": 9,
+          "monthly_payment": "137.612",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "80.84",
+          "principal": "3042.000",
+          "insurance": "7.74",
+          "total": "3130.580",
+          "remaining_capital": "0.000",
+          "monthly_payment": "138.472",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "terms": {
+          "principal": "2284",
+          "rate": "0.0476",
+          "months": 9,
+          "monthly_payment": "258.84",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "4568"
+        }
+      },
+      "expected": [
+        {
+          "year": 2029,
+          "interest": "45.54",
+          "principal": "2284.00",
+          "insurance": "3.93",
+          "total": "2333.47",
+          "remaining_capital": "0.00",
+          "monthly_payment": "259.62",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "terms": {
+          "principal": "839064",
+          "rate": "0.14422",
+          "months": 12,
+          "monthly_payment": "151007.68",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2025,
+          "interest": "34689.12",
+          "principal": "839064.00",
+          "insurance": "0",
+          "total": "873753.12",
+          "remaining_capital": "0.00",
+          "monthly_payment": "151007.68",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "terms": {
+          "principal": "633336",
+          "rate": "0",
+          "months": 12,
+          "monthly_payment": "52778.00",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "1266672"
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "0.00",
+          "principal": "369446.00",
+          "insurance": "2512.23",
+          "total": "371958.23",
+          "remaining_capital": "263890.00",
+          "monthly_payment": "53136.89",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2,
+          "interest": "0.00",
+          "principal": "263890.00",
+          "insurance": "1794.45",
+          "total": "265684.45",
+          "remaining_capital": "0.00",
+          "monthly_payment": "53136.89",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "terms": {
+          "principal": "12210",
+          "rate": "0.0432",
+          "months": 12,
+          "monthly_payment": "1041.47",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2024,
+          "interest": "283.85",
+          "principal": "11172.32",
+          "insurance": "26.95",
+          "total": "11483.12",
+          "remaining_capital": "1037.68",
+          "monthly_payment": "1045.64",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2025,
+          "interest": "3.74",
+          "principal": "1037.68",
+          "insurance": "0.35",
+          "total": "1041.77",
+          "remaining_capital": "0.00",
+          "monthly_payment": "1041.77",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "terms": {
+          "principal": "3302",
+          "rate": "0.022",
+          "months": 14,
+          "monthly_payment": "239.11",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2025,
+          "interest": "42.97",
+          "principal": "2587.24",
+          "insurance": "0",
+          "total": "2630.21",
+          "remaining_capital": "714.76",
+          "monthly_payment": "239.11",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2026,
+          "interest": "2.62",
+          "principal": "714.76",
+          "insurance": "0",
+          "total": "717.38",
+          "remaining_capital": "0.00",
+          "monthly_payment": "239.11",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "terms": {
+          "principal": "2321",
+          "rate": "0.0162",
+          "months": 14,
+          "monthly_payment": "167.47",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "22.89",
+          "principal": "1986.75",
+          "insurance": "7.92",
+          "total": "2017.56",
+          "remaining_capital": "334.25",
+          "monthly_payment": "168.13",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2,
+          "interest": "0.68",
+          "principal": "334.25",
+          "insurance": "1.32",
+          "total": "336.25",
+          "remaining_capital": "0.00",
+          "monthly_payment": "168.13",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "terms": {
+          "principal": "419904",
+          "rate": "0.0415",
+          "months": 14,
+          "monthly_payment": "30776.91",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 5,
+          "initial_capital": "839808"
+        }
+      },
+      "expected": [
+        {
+          "year": 2025,
+          "interest": "7184.75",
+          "principal": "177476.71",
+          "insurance": "709.82",
+          "total": "185371.28",
+          "remaining_capital": "242427.29",
+          "monthly_payment": "30920.38",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2026,
+          "interest": "3787.96",
+          "principal": "242427.29",
+          "insurance": "374.24",
+          "total": "246589.49",
+          "remaining_capital": "0.00",
+          "monthly_payment": "30859.74",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "terms": {
+          "principal": "2671",
+          "rate": "0.0335",
+          "months": 18,
+          "monthly_payment": "152.36",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "62.52",
+          "principal": "1765.80",
+          "insurance": "0",
+          "total": "1828.32",
+          "remaining_capital": "905.20",
+          "monthly_payment": "152.36",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "8.87",
+          "principal": "905.20",
+          "insurance": "0",
+          "total": "914.07",
+          "remaining_capital": "0.00",
+          "monthly_payment": "152.36",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "terms": {
+          "principal": "3151",
+          "rate": "0",
+          "months": 18,
+          "monthly_payment": "175.06",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "0.00",
+          "principal": "2100.72",
+          "insurance": "10.68",
+          "total": "2111.40",
+          "remaining_capital": "1050.28",
+          "monthly_payment": "175.95",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2,
+          "interest": "0.00",
+          "principal": "1050.28",
+          "insurance": "5.34",
+          "total": "1055.62",
+          "remaining_capital": "0.00",
+          "monthly_payment": "175.95",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "terms": {
+          "principal": "400",
+          "rate": "0.18345",
+          "months": 18,
+          "monthly_payment": "25.59",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2025,
+          "interest": "50.13",
+          "principal": "231.36",
+          "insurance": "1.13",
+          "total": "282.62",
+          "remaining_capital": "168.64",
+          "monthly_payment": "25.73",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2026,
+          "interest": "10.48",
+          "principal": "168.64",
+          "insurance": "0.24",
+          "total": "179.36",
+          "remaining_capital": "0.00",
+          "monthly_payment": "25.65",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "terms": {
+          "principal": "25907",
+          "rate": "0.0303",
+          "months": 25,
+          "monthly_payment": "2141.28",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "436.11",
+          "principal": "25259.25",
+          "insurance": "0",
+          "total": "25695.36",
+          "remaining_capital": "647.75",
+          "monthly_payment": "2141.28",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2,
+          "interest": "1.64",
+          "principal": "647.75",
+          "insurance": "0",
+          "total": "649.39",
+          "remaining_capital": "0.00",
+          "monthly_payment": "649.39",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "terms": {
+          "principal": "54731",
+          "rate": "0.02",
+          "months": 25,
+          "monthly_payment": "4473.98",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 27,
+          "initial_capital": "109462"
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "524.54",
+          "principal": "35267.30",
+          "insurance": "248.08",
+          "total": "36039.92",
+          "remaining_capital": "19463.70",
+          "monthly_payment": "4504.99",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "88.05",
+          "principal": "19463.70",
+          "insurance": "155.05",
+          "total": "19706.80",
+          "remaining_capital": "0.00",
+          "monthly_payment": "4504.99",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "terms": {
+          "principal": "14975",
+          "rate": "0.20235",
+          "months": 25,
+          "monthly_payment": "295.628",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2025-02-28",
+          "already_paid": 5,
+          "initial_capital": "29950"
+        }
+      },
+      "expected": [
+        {
+          "year": 2025,
+          "interest": "1503.95",
+          "principal": "269.818",
+          "insurance": "30.48",
+          "total": "1804.248",
+          "remaining_capital": "14705.182",
+          "monthly_payment": "300.748",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2026,
+          "interest": "2919.46",
+          "principal": "628.076",
+          "insurance": "59.15",
+          "total": "3606.686",
+          "remaining_capital": "14077.106",
+          "monthly_payment": "300.648",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2027,
+          "interest": "1640.42",
+          "principal": "14077.106",
+          "insurance": "33.25",
+          "total": "15750.776",
+          "remaining_capital": "0.000",
+          "monthly_payment": "300.438",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "terms": {
+          "principal": "7535",
+          "rate": "0.02952",
+          "months": 30,
+          "monthly_payment": "260.86",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2024-02-29",
+          "already_paid": 27,
+          "initial_capital": "15070"
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "131.51",
+          "principal": "1955.37",
+          "insurance": "0",
+          "total": "2086.88",
+          "remaining_capital": "5579.63",
+          "monthly_payment": "260.86",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2027,
+          "interest": "124.28",
+          "principal": "3006.04",
+          "insurance": "0",
+          "total": "3130.32",
+          "remaining_capital": "2573.59",
+          "monthly_payment": "260.86",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "34.95",
+          "principal": "2573.59",
+          "insurance": "0",
+          "total": "2608.54",
+          "remaining_capital": "0.00",
+          "monthly_payment": "260.86",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "terms": {
+          "principal": "27131",
+          "rate": "0",
+          "months": 30,
+          "monthly_payment": "904.37",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "0.00",
+          "principal": "10852.44",
+          "insurance": "92.28",
+          "total": "10944.72",
+          "remaining_capital": "16278.56",
+          "monthly_payment": "912.06",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "0.00",
+          "principal": "10852.44",
+          "insurance": "92.28",
+          "total": "10944.72",
+          "remaining_capital": "5426.12",
+          "monthly_payment": "912.06",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2029,
+          "interest": "0.00",
+          "principal": "5426.12",
+          "insurance": "46.14",
+          "total": "5472.26",
+          "remaining_capital": "0.00",
+          "monthly_payment": "912.06",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "terms": {
+          "principal": "3444",
+          "rate": "0.08",
+          "months": 30,
+          "monthly_payment": "254.08",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "171.53",
+          "principal": "2877.43",
+          "insurance": "8.80",
+          "total": "3057.76",
+          "remaining_capital": "566.57",
+          "monthly_payment": "255.26",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2,
+          "interest": "6.32",
+          "principal": "566.57",
+          "insurance": "0.32",
+          "total": "573.21",
+          "remaining_capital": "0.00",
+          "monthly_payment": "254.27",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "terms": {
+          "principal": "659671",
+          "rate": "0",
+          "months": 36,
+          "monthly_payment": "18324.19",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "0.00",
+          "principal": "219890.28",
+          "insurance": "0",
+          "total": "219890.28",
+          "remaining_capital": "439780.72",
+          "monthly_payment": "18324.19",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "0.00",
+          "principal": "219890.28",
+          "insurance": "0",
+          "total": "219890.28",
+          "remaining_capital": "219890.44",
+          "monthly_payment": "18324.19",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2029,
+          "interest": "0.00",
+          "principal": "219890.44",
+          "insurance": "0",
+          "total": "219890.44",
+          "remaining_capital": "0.00",
+          "monthly_payment": "18324.19",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "terms": {
+          "principal": "3917",
+          "rate": "0.0889",
+          "months": 36,
+          "monthly_payment": "49.744",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": null,
+          "already_paid": 27,
+          "initial_capital": "7834"
+        }
+      },
+      "expected": [
+        {
+          "year": 3,
+          "interest": "255.54",
+          "principal": "192.156",
+          "insurance": "19.98",
+          "total": "467.676",
+          "remaining_capital": "3724.844",
+          "monthly_payment": "51.964",
+          "has_constant_payment": true
+        },
+        {
+          "year": 4,
+          "interest": "320.03",
+          "principal": "276.898",
+          "insurance": "26.64",
+          "total": "623.568",
+          "remaining_capital": "3447.946",
+          "monthly_payment": "51.964",
+          "has_constant_payment": true
+        },
+        {
+          "year": 5,
+          "interest": "294.38",
+          "principal": "302.548",
+          "insurance": "26.64",
+          "total": "623.568",
+          "remaining_capital": "3145.398",
+          "monthly_payment": "51.964",
+          "has_constant_payment": true
+        },
+        {
+          "year": 6,
+          "interest": "69.32",
+          "principal": "3145.398",
+          "insurance": "6.66",
+          "total": "3221.378",
+          "remaining_capital": "0.000",
+          "monthly_payment": "51.964",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "terms": {
+          "principal": "410157",
+          "rate": "0.0725",
+          "months": 36,
+          "monthly_payment": "25422.78",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 27,
+          "initial_capital": "820314"
+        }
+      },
+      "expected": [
+        {
+          "year": 2029,
+          "interest": "17240.81",
+          "principal": "211564.21",
+          "insurance": "975.00",
+          "total": "229780.02",
+          "remaining_capital": "198592.79",
+          "monthly_payment": "25562.92",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2030,
+          "interest": "5455.04",
+          "principal": "198592.79",
+          "insurance": "308.50",
+          "total": "204356.33",
+          "remaining_capital": "0.00",
+          "monthly_payment": "25490.63",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "terms": {
+          "principal": "4011",
+          "rate": "0.0289",
+          "months": 40,
+          "monthly_payment": "210.60",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "9.66",
+          "principal": "200.94",
+          "insurance": "0",
+          "total": "210.60",
+          "remaining_capital": "3810.06",
+          "monthly_payment": "210.60",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2027,
+          "interest": "77.85",
+          "principal": "2449.35",
+          "insurance": "0",
+          "total": "2527.20",
+          "remaining_capital": "1360.71",
+          "monthly_payment": "210.60",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "12.42",
+          "principal": "1360.71",
+          "insurance": "0",
+          "total": "1373.13",
+          "remaining_capital": "0.00",
+          "monthly_payment": "210.60",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "terms": {
+          "principal": "1378",
+          "rate": "0.00242",
+          "months": 40,
+          "monthly_payment": "34.59",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "0.28",
+          "principal": "34.31",
+          "insurance": "0.39",
+          "total": "34.98",
+          "remaining_capital": "1343.69",
+          "monthly_payment": "34.98",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2027,
+          "interest": "2.79",
+          "principal": "412.29",
+          "insurance": "4.68",
+          "total": "419.76",
+          "remaining_capital": "931.40",
+          "monthly_payment": "34.98",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "1.80",
+          "principal": "413.28",
+          "insurance": "4.68",
+          "total": "419.76",
+          "remaining_capital": "518.12",
+          "monthly_payment": "34.98",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2029,
+          "interest": "0.79",
+          "principal": "414.29",
+          "insurance": "4.68",
+          "total": "419.76",
+          "remaining_capital": "103.83",
+          "monthly_payment": "34.98",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2030,
+          "interest": "0.04",
+          "principal": "103.83",
+          "insurance": "1.17",
+          "total": "105.04",
+          "remaining_capital": "0.00",
+          "monthly_payment": "34.98",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "terms": {
+          "principal": "4400",
+          "rate": "0.21377",
+          "months": 40,
+          "monthly_payment": "154.74",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "78.38",
+          "principal": "76.36",
+          "insurance": "1.50",
+          "total": "156.24",
+          "remaining_capital": "4323.64",
+          "monthly_payment": "156.24",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2027,
+          "interest": "827.24",
+          "principal": "1029.64",
+          "insurance": "15.87",
+          "total": "1872.75",
+          "remaining_capital": "3294.00",
+          "monthly_payment": "156.22",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2028,
+          "interest": "584.23",
+          "principal": "1272.65",
+          "insurance": "11.22",
+          "total": "1868.10",
+          "remaining_capital": "2021.35",
+          "monthly_payment": "155.87",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2029,
+          "interest": "283.88",
+          "principal": "1573.00",
+          "insurance": "5.45",
+          "total": "1862.33",
+          "remaining_capital": "448.35",
+          "monthly_payment": "155.43",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2030,
+          "interest": "16.07",
+          "principal": "448.35",
+          "insurance": "0.30",
+          "total": "464.72",
+          "remaining_capital": "0.00",
+          "monthly_payment": "154.89",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "terms": {
+          "principal": "654905",
+          "rate": "0",
+          "months": 61,
+          "monthly_payment": "10736.15",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": "2027-01-31",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2027,
+          "interest": "0.00",
+          "principal": "128833.80",
+          "insurance": "0",
+          "total": "128833.80",
+          "remaining_capital": "526071.20",
+          "monthly_payment": "10736.15",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "0.00",
+          "principal": "128833.80",
+          "insurance": "0",
+          "total": "128833.80",
+          "remaining_capital": "397237.40",
+          "monthly_payment": "10736.15",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2029,
+          "interest": "0.00",
+          "principal": "128833.80",
+          "insurance": "0",
+          "total": "128833.80",
+          "remaining_capital": "268403.60",
+          "monthly_payment": "10736.15",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2030,
+          "interest": "0.00",
+          "principal": "128833.80",
+          "insurance": "0",
+          "total": "128833.80",
+          "remaining_capital": "139569.80",
+          "monthly_payment": "10736.15",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2031,
+          "interest": "0.00",
+          "principal": "128833.80",
+          "insurance": "0",
+          "total": "128833.80",
+          "remaining_capital": "10736.00",
+          "monthly_payment": "10736.15",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2032,
+          "interest": "0.00",
+          "principal": "10736.00",
+          "insurance": "0",
+          "total": "10736.00",
+          "remaining_capital": "0.00",
+          "monthly_payment": "10736.00",
+          "has_constant_payment": true
+        }
+      ]
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "terms": {
+          "principal": "353977",
+          "rate": "0.0248",
+          "months": 61,
+          "monthly_payment": "2472.940",
+          "insurance": {
+            "mode": "initial_capital",
+            "value": "0.0034"
+          },
+          "first_payment_on": "2026-12-05",
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 2026,
+          "interest": "731.55",
+          "principal": "1741.390",
+          "insurance": "100.29",
+          "total": "2573.230",
+          "remaining_capital": "352235.610",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2027,
+          "interest": "8495.76",
+          "principal": "21179.520",
+          "insurance": "1203.48",
+          "total": "30878.760",
+          "remaining_capital": "331056.090",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2028,
+          "interest": "7964.52",
+          "principal": "21710.760",
+          "insurance": "1203.48",
+          "total": "30878.760",
+          "remaining_capital": "309345.330",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2029,
+          "interest": "7419.92",
+          "principal": "22255.360",
+          "insurance": "1203.48",
+          "total": "30878.760",
+          "remaining_capital": "287089.970",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2030,
+          "interest": "6861.67",
+          "principal": "22813.610",
+          "insurance": "1203.48",
+          "total": "30878.760",
+          "remaining_capital": "264276.360",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": true
+        },
+        {
+          "year": 2031,
+          "interest": "6289.42",
+          "principal": "264276.360",
+          "insurance": "1203.48",
+          "total": "271769.260",
+          "remaining_capital": "0.000",
+          "monthly_payment": "2573.230",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "terms": {
+          "principal": "4874",
+          "rate": "0.0448",
+          "months": 61,
+          "monthly_payment": "89.49",
+          "insurance": {
+            "mode": "remaining_capital",
+            "value": "0.0041"
+          },
+          "first_payment_on": null,
+          "already_paid": 5,
+          "initial_capital": "9748"
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "121.75",
+          "principal": "504.68",
+          "insurance": "11.15",
+          "total": "637.58",
+          "remaining_capital": "4369.32",
+          "monthly_payment": "91.16",
+          "has_constant_payment": false
+        },
+        {
+          "year": 2,
+          "interest": "177.49",
+          "principal": "896.39",
+          "insurance": "16.24",
+          "total": "1090.12",
+          "remaining_capital": "3472.93",
+          "monthly_payment": "90.98",
+          "has_constant_payment": false
+        },
+        {
+          "year": 3,
+          "interest": "136.51",
+          "principal": "937.37",
+          "insurance": "12.48",
+          "total": "1086.36",
+          "remaining_capital": "2535.56",
+          "monthly_payment": "90.68",
+          "has_constant_payment": false
+        },
+        {
+          "year": 4,
+          "interest": "93.64",
+          "principal": "980.24",
+          "insurance": "8.57",
+          "total": "1082.45",
+          "remaining_capital": "1555.32",
+          "monthly_payment": "90.36",
+          "has_constant_payment": false
+        },
+        {
+          "year": 5,
+          "interest": "48.78",
+          "principal": "1025.10",
+          "insurance": "4.47",
+          "total": "1078.35",
+          "remaining_capital": "530.22",
+          "monthly_payment": "90.02",
+          "has_constant_payment": false
+        },
+        {
+          "year": 6,
+          "interest": "6.95",
+          "principal": "530.22",
+          "insurance": "0.63",
+          "total": "537.80",
+          "remaining_capital": "0.00",
+          "monthly_payment": "89.67",
+          "has_constant_payment": false
+        }
+      ]
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "terms": {
+          "principal": "38896.50",
+          "rate": "0.04",
+          "months": 6,
+          "monthly_payment": "6558.59",
+          "insurance": {
+            "mode": "amount",
+            "value": "0"
+          },
+          "first_payment_on": null,
+          "already_paid": 0,
+          "initial_capital": null
+        }
+      },
+      "expected": [
+        {
+          "year": 1,
+          "interest": "455.06",
+          "principal": "38896.50",
+          "insurance": "0",
+          "total": "39351.56",
+          "remaining_capital": "0.00",
+          "monthly_payment": "6558.59",
+          "has_constant_payment": false
+        }
+      ]
+    }
+  ]
+}

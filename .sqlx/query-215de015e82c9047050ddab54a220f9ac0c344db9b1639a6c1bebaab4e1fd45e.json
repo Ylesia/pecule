@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id AS \"account_id!\", s.date AS \"date!: SqlDate\", s.value_eur AS \"value_eur!\",\n                  s.is_complete AS \"is_complete!\"\n           FROM unnest($1::bigint[]) AS a (id)\n           CROSS JOIN LATERAL (\n               (SELECT date, value_eur, is_complete, 1 AS choice FROM snapshots\n                WHERE account_id = a.id AND date <= $2 AND date < $3 ORDER BY date DESC LIMIT 1)\n               UNION ALL\n               (SELECT date, value_eur, is_complete, 2 FROM snapshots\n                WHERE account_id = a.id AND date < $3 ORDER BY date LIMIT 1)\n               ORDER BY choice LIMIT 1\n           ) s",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "account_id!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "date!: SqlDate",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "value_eur!",
+        "type_info": "Numeric",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "is_complete!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "215de015e82c9047050ddab54a220f9ac0c344db9b1639a6c1bebaab4e1fd45e"
+}

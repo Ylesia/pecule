@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE recurring_entries SET is_active = TRUE, end_month = NULL WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d424f5f47d43d7f429c97bdccbe1718a732dc96840d61ec9a723d277f003aa14"
+}

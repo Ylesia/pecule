@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM two_factor USING users\n         WHERE users.id = two_factor.user_id AND lower(users.username) = lower($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c697a9a43577b00e7e20df2c5eca3bf08d912597fd0c17c3adecfc9d8032f11b"
+}

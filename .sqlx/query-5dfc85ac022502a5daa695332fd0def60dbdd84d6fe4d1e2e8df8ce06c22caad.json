@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE default_icons SET pictogram = $2 WHERE kind = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5dfc85ac022502a5daa695332fd0def60dbdd84d6fe4d1e2e8df8ce06c22caad"
+}

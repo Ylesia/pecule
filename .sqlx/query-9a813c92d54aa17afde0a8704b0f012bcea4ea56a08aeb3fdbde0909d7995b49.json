@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT MAX(started_at) AS \"last: SqlTimestamp\" FROM price_update_runs\n           WHERE started_by = 'button'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9a813c92d54aa17afde0a8704b0f012bcea4ea56a08aeb3fdbde0909d7995b49"
+}

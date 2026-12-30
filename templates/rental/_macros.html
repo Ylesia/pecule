@@ -1,0 +1,236 @@
+{% import "simulator/_macros.html" as sim %}
+{% import "_info.html" as info %}
+
+{# The four regimes in year 1. From 768 px on: a short table, the details folded. Phone: one
+   regime at a time, the best one first. #}
+{% macro regimes(page, r) %}
+<section class="simulator-block">
+  <h2 class="section-title">{{ page.with("rental.regimes.title", "year", r.year.to_string()) }} {% call info::info(page, "regimes", page.t("rental.regimes.about"), page.t("rental.regimes.info")) %}{% endcall %}</h2>
+
+  <div class="d-md-none">
+    <div class="choice-pills" role="tablist">
+      {% for regime in &r.regimes %}{% call sim::tab("regime", regime.code, regime.name, regime.is_chosen, "regime_view") %}{% if regime.is_best %} <span class="tag">{{ page.t("rental.best") }}</span>{% endif %}{% endcall %}{% endfor %}
+    </div>
+    {% for regime in &r.regimes %}{% let rank = loop.index0 %}
+    <div class="tab-panel" id="regime-{{ regime.code }}" role="tabpanel" aria-labelledby="tab-regime-{{ regime.code }}" tabindex="0"{% if !regime.is_chosen %} data-not-chosen{% endif %}>
+      {% if !regime.best_years.is_empty() %}<p class="text-success mb-1">{{ page.with("rental.regimes.best_in_years", "years", regime.best_years) }}</p>{% endif %}
+      {% if !regime.refusal.is_empty() %}<p class="error-text mb-1">{{ regime.refusal }}</p>{% endif %}
+      {% call sim::figure_lines(r.regime_table, rank) %}{% endcall %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="d-none d-md-block">
+    <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("rental.regimes.the_four") }}">
+      <table class="figures-table regimes-table">
+        <thead><tr><th scope="col">{{ page.t("rental.regimes.regime") }}</th><th scope="col">{{ page.t("rental.row.cash_flow_after_tax") }}</th><th scope="col">{{ page.t("rental.regimes.tax") }}</th><th scope="col">{{ page.t("rental.row.net_yield") }}</th><th scope="col">{{ page.t("rental.row.after_tax_yield") }}</th></tr></thead>
+        <tbody>
+          {% for regime in &r.ranked_regimes %}
+          <tr{% if regime.is_best %} class="best-regime"{% endif %}>
+            <th scope="row">{{ regime.name }}{% for number in &regime.best_years %} <span class="tag">{{ page.with("rental.regimes.best_in_year", "number", number.to_string()) }}</span>{% endfor %}</th>
+            {% if regime.is_allowed %}<td class="amount">{{ regime.cash_flow }}</td><td>{{ regime.tax }}</td><td>{{ regime.net_yield }}</td><td>{{ regime.after_tax_yield }}</td>{% else %}<td>{{ page.t("rental.not_applicable") }}</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td>{% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <details class="simulator-section" id="regime-details">
+      <summary><h3 class="section-title">{{ page.t("rental.regimes.details") }}</h3> <span class="muted-text">{{ page.t("rental.regimes.details_summary") }}</span></summary>
+      <div class="section-content">{% call sim::figure_table(r.regime_table) %}{% endcall %}</div>
+    </details>
+  </div>
+
+  {% if let Some(other) = &r.alternative %}
+  {# The same projection with another marginal tax rate: a narrow table, the same on a phone. #}
+  <h3 class="block-title table-title">{{ page.with("rental.alternative.title", "rate", other.rate) }}</h3>
+  <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("rental.alternative.table") }}">
+    <table class="figures-table">
+      <thead><tr><th scope="col">{{ page.t("rental.regimes.regime") }}</th><th scope="col">{{ page.t("rental.regimes.tax") }}</th><th scope="col">{{ page.t("rental.row.cash_flow_after_tax") }}</th></tr></thead>
+      <tbody>
+        {% for regime in &other.regimes %}
+        <tr{% if regime.is_best %} class="best-regime"{% endif %}>
+          <th scope="row">{{ regime.name }}{% if regime.is_best %} <span class="tag">{{ page.t("rental.best") }}</span>{% endif %}</th>
+          {% if regime.is_allowed %}<td>{{ regime.tax }}</td><td>{{ regime.cash_flow }}</td>{% else %}<td>{{ page.t("rental.not_applicable") }}</td><td>&mdash;</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted-text">{{ page.t("rental.alternative.best") }} <strong>{{ other.best }}</strong>.</p>
+  {% endif %}
+
+  {% if r.has_tax_saving %}<p class="muted-text">{{ page.t("rental.regimes.about_saving") }}</p>{% endif %}
+  <p class="muted-text">{{ page.with("rental.regimes.parameters", "year", r.year.to_string()) }}</p>
+</section>
+{% endmacro %}
+
+{# Without and with furniture. Phone: one at a time. From 768 px on: side by side. #}
+{% macro lettings(page, r) %}
+<div class="d-md-none">
+  <div class="choice-pills" role="tablist">
+    {% for letting in &r.lettings %}{% call sim::tab("letting", letting.code, letting.name, letting.is_chosen, "letting_view") %}{% endcall %}{% endfor %}
+  </div>
+  {% for letting in &r.lettings %}{% let rank = loop.index0 %}
+  <div class="tab-panel" id="letting-{{ letting.code }}" role="tabpanel" aria-labelledby="tab-letting-{{ letting.code }}" tabindex="0"{% if !letting.is_chosen %} data-not-chosen{% endif %}>{% call sim::figure_lines(r.letting_table, rank) %}{% endcall %}</div>
+  {% endfor %}
+</div>
+<div class="d-none d-md-block">{% call sim::figure_table(r.letting_table) %}{% endcall %}</div>
+{% endmacro %}
+
+{# Year by year, one button per regime. #}
+{% macro projection(page, r) %}
+<div class="choice-pills" role="tablist">
+  {% for tab in &r.projection %}{% call sim::tab("projection", tab.code, tab.name, loop.first, "") %}{% endcall %}{% endfor %}
+</div>
+{% for tab in &r.projection %}
+<div class="tab-panel" id="projection-{{ tab.code }}" role="tabpanel" aria-labelledby="tab-projection-{{ tab.code }}" tabindex="0"{% if !loop.first %} data-not-chosen{% endif %}>
+  {% if tab.is_depreciated && !r.household_cap.is_empty() %}
+  <p class="muted-text">{{ page.with("rental.projection.household_cap", "cap", r.household_cap) }} {% call info::info(page, "household-cap", page.t("rental.projection.about_cap"), page.t("rental.projection.cap_info")) %}{% endcall %}</p>
+  {% endif %}
+  <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.with("rental.projection.table", "regime", tab.name) }}">
+    <table class="figures-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ page.t("rental.projection.year") }}</th>
+          <th scope="col">{{ page.t("rental.projection.rents") }}</th>
+          <th scope="col">{{ page.t("rental.row.costs") }}</th>
+          <th scope="col">{{ page.t("rental.loans.interest") }}</th>
+          <th scope="col">{{ page.t("rental.projection.tax") }}</th>
+          {% if tab.has_depreciation_above_cap %}<th scope="col">{{ page.t("rental.projection.above_cap") }}</th>{% endif %}
+          {% if tab.has_lost_depreciation %}<th scope="col">{{ page.t("rental.projection.lost") }}</th>{% endif %}
+          <th scope="col">{{ page.t("rental.projection.cash_flow") }}</th>
+          <th scope="col">{{ page.t("rental.projection.remaining_capital") }}</th>
+          {% if r.has_property_value %}<th scope="col">{{ page.t("rental.projection.property_value") }}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for line in &tab.years %}{% let figures = &line.figures %}
+        <tr>
+          <th scope="row">{{ line.year }}{% if line.is_best %} <span class="tag" title="{{ page.t("rental.projection.best_this_year") }}">&#10003;</span>{% endif %}{% if line.is_sale %} <span class="tag" title="{{ page.t("rental.compare.sale_year") }}">{{ page.t("rental.projection.sale") }}</span>{% endif %}{% if line.is_banned %} <span class="tag edit-text" title="{{ page.with("rental.projection.banned", "class", r.energy_class) }}">{{ page.t("rental.projection.energy_class") }}</span>{% endif %}</th>
+          <td>{{ page.number(figures.rents) }}</td>
+          <td>{{ page.number(figures.costs) }}</td>
+          <td>{{ page.number(figures.interest) }}</td>
+          <td>{{ page.number(figures.total_tax) }}{% if !line.saving.is_empty() %}<div class="cell-note text-success">{{ line.saving }}</div>{% endif %}{% if !figures.is_allowed() %}<div class="cell-note down-text">{{ page.t("rental.projection.above_ceiling") }}</div>{% endif %}</td>
+          {% if tab.has_depreciation_above_cap %}<td>{{ page.number(figures.tax.depreciation_above_cap()) }}</td>{% endif %}
+          {% if tab.has_lost_depreciation %}<td>{{ page.number(figures.tax.depreciation_lost) }}</td>{% endif %}
+          <td>{{ page.number(figures.cash_flow_after_tax) }}</td>
+          <td>{{ page.number(figures.remaining_capital) }}</td>
+          {% if r.has_property_value %}<td>{{ page.number(line.property_value) }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endfor %}
+<p class="muted-text mb-0">{{ page.t("rental.projection.note") }}{% if r.has_property_value %} {{ page.t("rental.projection.note_value") }}{% endif %} {{ r.parameters_text }} {{ page.t("rental.projection.note_best") }}</p>
+{% endmacro %}
+
+{# Schedule of the new loan: a folded row per year, its months inside. #}
+{% macro repayment(page, r) %}
+<div class="choice-pills" role="tablist">
+  {% for tab in &r.repayment %}{% call sim::tab("repayment", tab.code, tab.name, loop.first, "") %}{% endcall %}{% endfor %}
+</div>
+{% for tab in &r.repayment %}
+<div class="tab-panel" id="repayment-{{ tab.code }}" role="tabpanel" aria-labelledby="tab-repayment-{{ tab.code }}" tabindex="0"{% if !loop.first %} data-not-chosen{% endif %}>
+  {% if tab.years.is_empty() %}<p class="empty-row mb-0">{{ page.t("rental.repayment.nothing_borrowed") }}</p>{% endif %}
+  {% for year in &tab.years %}
+  <details class="loan-year" id="repayment-{{ tab.code }}-{{ year.year }}">
+    <summary><strong>{{ year.year }}</strong> · {{ page.with("rental.loans.year_interest", "amount", page.money(year.sum.interest)) }} · {{ page.with("rental.loans.year_principal", "amount", page.money(year.sum.principal)) }} · {{ page.with("rental.loans.year_remaining", "amount", page.money(year.sum.remaining_capital)) }}</summary>
+    <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.with("rental.loans.year_payments", "year", year.year.to_string()) }}">
+      <table class="figures-table">
+        <thead><tr><th scope="col">{{ page.t("rental.repayment.payment") }}</th><th scope="col">{{ page.t("rental.loans.interest") }}</th><th scope="col">{{ page.t("rental.loans.principal") }}</th><th scope="col">{{ page.t("rental.loans.remaining") }}</th></tr></thead>
+        <tbody>
+          {% for payment in &year.payments %}
+          <tr><td>{{ payment.number }}</td><td>{{ page.number(payment.interest) }}</td><td>{{ page.number(payment.principal) }}</td><td>{{ page.number(payment.remaining_capital) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endmacro %}
+
+{# Loans of an owned property: all together by calendar year, then the schedule of each. #}
+{% macro existing_loans(page, loans) %}
+{% if loans.loans.is_empty() %}
+<p class="empty-row mb-0">{{ page.t("rental.loans.all_paid") }}</p>
+{% else %}
+<div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("rental.loans.summary_table") }}">
+  <table class="figures-table">
+    <caption>{{ page.t("rental.loans.caption") }} {% call info::info(page, "existing-loans", page.t("rental.loans.about"), page.t("rental.loans.info")) %}{% endcall %}</caption>
+    <thead><tr><th scope="col">{{ page.t("rental.projection.year") }}</th><th scope="col">{{ page.t("rental.loans.interest") }}</th><th scope="col">{{ page.t("rental.loans.principal") }}</th><th scope="col">{{ page.t("rental.loans.insurance") }}</th><th scope="col">{{ page.t("rental.loans.total_paid") }}</th><th scope="col">{{ page.t("rental.loans.remaining_at_year_end") }}</th></tr></thead>
+    <tbody>
+      {% for year in &loans.years %}
+      <tr><th scope="row">{{ year.year }}</th><td>{{ page.money(year.interest) }}</td><td>{{ page.money(year.principal) }}</td><td>{{ page.money(year.insurance) }}</td><td>{{ page.money(year.total()) }}</td><td>{{ page.money(year.remaining_capital) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="choice-pills" role="tablist">
+  {% for loan in &loans.loans %}{% call sim::tab("loan", loan.number, loan.name, loop.first, "") %}{% endcall %}{% endfor %}
+</div>
+{% for loan in &loans.loans %}
+<div class="tab-panel" id="loan-{{ loan.number }}" role="tabpanel" aria-labelledby="tab-loan-{{ loan.number }}" tabindex="0"{% if !loop.first %} data-not-chosen{% endif %}>
+  <p class="muted-text">{{ page.with("rental.loans.monthly_payment", "amount", page.money(loan.monthly_payment)) }}{% if let Some(date) = &loan.last_payment_on %} · {{ page.with("rental.loans.last_payment", "date", page.date(date)) }}{% endif %}</p>
+  {% if loan.years.is_empty() %}<p class="empty-row mb-0">{{ page.t("rental.loans.no_payment") }}</p>{% endif %}
+  {% for (year, payments) in &loan.years %}
+  <details class="loan-year" id="loan-{{ loan.number }}-{{ year.year }}">
+    <summary><strong>{{ year.year }}</strong> · {{ page.with("rental.loans.year_interest", "amount", page.money(year.interest)) }} · {{ page.with("rental.loans.year_principal", "amount", page.money(year.principal)) }} · {{ page.with("rental.loans.year_insurance", "amount", page.money(year.insurance)) }} · {{ page.with("rental.loans.year_remaining", "amount", page.money(year.remaining_capital)) }}</summary>
+    <div class="table-frame" tabindex="0" role="region" aria-label="{{ page.with("rental.loans.year_payments", "year", year.year.to_string()) }}">
+      <table class="figures-table">
+        <thead><tr><th scope="col">{{ page.t("rental.loans.date") }}</th><th scope="col">{{ page.t("rental.loans.interest") }}</th><th scope="col">{{ page.t("rental.loans.principal") }}</th><th scope="col">{{ page.t("rental.loans.insurance") }}</th><th scope="col">{{ page.t("rental.loans.remaining") }}</th></tr></thead>
+        <tbody>
+          {% for payment in payments.iter() %}
+          <tr><td>{{ page.date(payment.date) }}</td><td>{{ page.number(payment.interest) }}</td><td>{{ page.number(payment.principal) }}</td><td>{{ page.number(payment.insurance) }}</td><td>{{ page.number(payment.remaining_capital) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endif %}
+{% endmacro %}
+
+{# Tax on the gain of a sale, and what the whole operation earned. #}
+{% macro sale(page, sale) %}
+{% if sale.was_main_home %}<div class="alert alert-info" role="note">{{ page.t("rental.sale.was_main_home") }}</div>{% endif %}
+{% if let Some(year) = sale.missing_year %}
+<div class="alert alert-info mb-0" role="alert">{{ page.with("rental.sale.missing_year", "year", year.to_string()) }}</div>
+{% else %}
+<dl class="detail-lines">
+  <div><dt>{% if sale.is_price_typed %}{{ page.t("rental.sale.price") }}{% else %}{{ page.t("rental.sale.price_after_growth") }}{% endif %}</dt><dd>{{ page.money(sale.price) }}</dd></div>
+  <div><dt>{{ page.t("rental.field.sale_costs") }}</dt><dd>{{ page.money(sale.costs) }}</dd></div>
+  <div class="fw-semibold"><dt>{{ page.t("rental.sale.proceeds") }}</dt><dd>{{ page.money(sale.proceeds) }}</dd></div>
+  <div><dt>{{ page.with("rental.sale.purchase_price", "date", page.date(sale.purchase_date)) }}</dt><dd>{{ page.money(sale.purchase_price) }}</dd></div>
+  <div><dt>{{ page.with("rental.sale.purchase_costs", "basis", sale.purchase_costs_basis) }}</dt><dd>{{ page.money(sale.purchase_costs) }}</dd></div>
+  <div><dt>{{ page.t("rental.sale.holding_allowances") }}</dt><dd>{{ sale.allowances }}</dd></div>
+</dl>
+<div class="table-frame" tabindex="0" role="region" aria-label="{{ page.t("rental.sale.by_regime") }}">
+  <table class="figures-table">
+    <thead><tr><th scope="col">{{ page.t("rental.regimes.regime") }}</th><th scope="col">{{ page.t("rental.sale.row.total_tax") }}</th><th scope="col">{{ page.t("rental.sale.row.net_gain") }}</th><th scope="col">{{ page.t("rental.compare.irr") }}</th></tr></thead>
+    <tbody>
+      {% for regime in &sale.regimes %}
+      <tr{% if regime.is_best %} class="best-regime"{% endif %}>
+        <th scope="row">{{ regime.name }}{% if regime.is_best %} <span class="tag">{{ page.t("rental.best") }}</span>{% endif %}{% if !regime.is_allowed %}<div class="error-text">{{ page.t("rental.sale.above_ceiling") }}</div>{% endif %}</th>
+        <td>{{ regime.tax }}</td>
+        <td class="amount">{{ regime.net_gain }}</td>
+        <td>{{ regime.irr }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="muted-text">{{ page.t("rental.sale.best") }} {% if sale.best.is_empty() %}{{ page.t("rental.no_regime_applies") }}{% else %}<strong>{{ sale.best }}</strong>{% endif %}. {{ page.t("rental.sale.net_gain_text") }} {% call info::info(page, "sale", page.t("rental.sale.about"), page.t("rental.sale.info")) %}{% endcall %}</p>
+<details class="loan-year" id="sale-details">
+  <summary>{{ page.t("rental.sale.details") }}</summary>
+  <p class="muted-text">{{ page.t("rental.sale.row.works") }} {% call info::info(page, "sale-works", page.t("rental.sale.about_works"), page.t("rental.sale.works_info")) %}{% endcall %}</p>
+  {% call sim::figure_table(sale.table) %}{% endcall %}
+  <p class="muted-text mb-0">{{ page.t("rental.sale.invested_text") }}</p>
+</details>
+{% endif %}
+{% endmacro %}

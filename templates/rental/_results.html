@@ -1,0 +1,53 @@
+{# Results of the rental simulator. Nothing is saved here. #}
+{% import "simulator/_macros.html" as sim %}
+{% import "rental/_macros.html" as rental %}
+{% match &results %}
+{% when Results::Wrong(mistakes) %}
+{% call sim::mistakes(page, page.t("rental.fix"), mistakes) %}{% endcall %}
+<p class="muted-text">{{ page.t("rental.disclaimer") }}</p>
+{% when Results::Missing(reason) %}
+<div class="alert alert-info" role="alert">{{ reason }}{% if page.is_admin() %} <a href="/admin/tax-parameters">{{ page.t("tax_parameters.open") }}</a>{% endif %}</div>
+<p class="muted-text">{{ page.t("rental.disclaimer") }}</p>
+{% when Results::Done(r) %}
+{# What to know before reading the figures: never in a folded section. #}
+{% for alert in &r.alerts %}
+<div class="alert {{ alert.class }}" role="{{ alert.role }}"{% if !alert.id.is_empty() %} id="{{ alert.id }}"{% endif %}>{{ alert.text }}{% if !alert.emphasis.is_empty() %} <strong>{{ alert.emphasis }}</strong>{{ alert.after }}{% endif %}</div>
+{% endfor %}
+
+{# One main figure: the cash flow of the best regime of year 1. #}
+<section class="simulator-figure">
+  {% if let Some(best) = &r.best %}
+  <p class="muted-text">{{ page.t("rental.main.label") }}</p>
+  <p class="main-figure {{ best.class }}">{{ best.cash_flow }}</p>
+  <p>{{ page.with("rental.main.best_regime", "year", r.year.to_string()) }} <strong>{{ best.regime }}</strong></p>
+  {% endif %}
+  <p class="muted-text">{{ page.t("rental.disclaimer") }}</p>
+  {% if let Some(best) = &r.best %}
+  <dl class="figures">
+    <div><dt>{{ page.t("rental.row.net_yield") }}</dt><dd id="net-yield">{{ best.net_yield }}</dd></div>
+    <div><dt>{{ page.t("rental.row.total_cost") }}</dt><dd>{{ best.total_cost }}</dd></div>
+    <div><dt>{% if r.is_owned %}{{ page.t("rental.row.owned_capital") }}{% else %}{{ page.t("rental.row.capital") }}{% endif %}</dt><dd>{{ best.capital }}</dd></div>
+    <div><dt>{{ page.t("rental.row.monthly_payment") }}</dt><dd>{{ best.monthly_payment }}</dd></div>
+    <div><dt>{{ page.t("rental.row.gross_yield") }}</dt><dd>{{ best.gross_yield }}</dd></div>
+  </dl>
+  {% endif %}
+</section>
+
+{% call rental::regimes(page, r) %}{% endcall %}
+
+<div class="simulator-sections">
+  {% if r.is_owned %}
+  {% call sim::fold("purchase-and-loan", page.t("rental.fold.owned"), page.t("rental.fold.lettings"), false, "") %}{% call rental::lettings(page, r) %}{% endcall %}{% endcall %}
+  {% else %}
+  {% call sim::fold("purchase-and-loan", page.t("rental.fold.purchase"), page.t("rental.fold.lettings"), false, "") %}{% call rental::lettings(page, r) %}{% endcall %}{% endcall %}
+  {% endif %}
+  {% call sim::fold("projection", page.t("rental.projection.title"), page.t("rental.projection.summary"), false, "") %}{% call rental::projection(page, r) %}{% endcall %}{% endcall %}
+  {% if let Some(loans) = &r.existing_loans %}
+  {% call sim::fold("existing-loans", page.t("rental.section.loans"), loans.summary, false, "") %}{% call rental::existing_loans(page, loans) %}{% endcall %}{% endcall %}
+  {% else %}
+  {% call sim::fold("repayment", page.t("rental.repayment.title"), r.repayment_summary, false, "") %}{% call rental::repayment(page, r) %}{% endcall %}{% endcall %}
+  {% endif %}
+  {% if let Some(sale) = &r.sale %}{% call sim::fold("sale", sale.title, sale.summary, false, "") %}{% call rental::sale(page, sale) %}{% endcall %}{% endcall %}{% endif %}
+  {% if !r.rent_control.is_empty() %}{% call sim::fold("checks", page.t("rental.checks.title"), page.t("rental.checks.respected"), false, "") %}<p class="mb-0" id="rent-control">{{ r.rent_control }}</p>{% endcall %}{% endif %}
+</div>
+{% endmatch %}

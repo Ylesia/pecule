@@ -1,0 +1,1111 @@
+{
+  "function": "wealth::period_change",
+  "reference": "patrimoine.calculs.variation_periode",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": "2026-02-19"
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": false,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": "2025-01-16"
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": false,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": "2025-03-27"
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": "2024-01-28"
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": "2026-04-28"
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": "2025-04-13"
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": false,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": "2026-06-06"
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": false,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": "2024-06-10"
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": false,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": true
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": true,
+        "is_complete": true
+      }
+    },
+    {
+      "name": "case_024",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_025",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": "2026-02-19"
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_026",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-02-19",
+          "value": "8889.9",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-1568.50",
+        "percentage": "-17.6",
+        "reference_date": "2026-02-19",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_027",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_028",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": "2025-01-16"
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_029",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-01-16",
+          "value": "18141.47",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-10820.07",
+        "percentage": "-59.6",
+        "reference_date": "2025-01-16",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_030",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_031",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": "2025-03-27"
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_032",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-03-27",
+          "value": "15817.37",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-8495.97",
+        "percentage": "-53.7",
+        "reference_date": "2025-03-27",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_033",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_034",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": "2024-01-28"
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_035",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-01-28",
+          "value": "16178.97",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-8857.57",
+        "percentage": "-54.7",
+        "reference_date": "2024-01-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_036",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_037",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": "2026-04-28"
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_038",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-04-28",
+          "value": "14292.46",
+          "is_complete": false
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-6971.06",
+        "percentage": "-48.8",
+        "reference_date": "2026-04-28",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_039",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_040",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": "2025-04-13"
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_041",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2025-04-13",
+          "value": "1320.94",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "6000.46",
+        "percentage": "454.3",
+        "reference_date": "2025-04-13",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_042",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_043",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": "2026-06-06"
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_044",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2026-06-06",
+          "value": "10718.43",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-3397.03",
+        "percentage": "-31.7",
+        "reference_date": "2026-06-06",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_045",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": null
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_046",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": "2024-06-10"
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": false,
+        "is_complete": false
+      }
+    },
+    {
+      "name": "case_047",
+      "input": {
+        "current": {
+          "date": "2026-12-29",
+          "value": "7321.40",
+          "is_complete": false
+        },
+        "reference": {
+          "date": "2024-06-10",
+          "value": "13808.85",
+          "is_complete": true
+        },
+        "start": "2023-03-17"
+      },
+      "expected": {
+        "amount": "-6487.45",
+        "percentage": "-47.0",
+        "reference_date": "2024-06-10",
+        "is_fallback": true,
+        "is_complete": false
+      }
+    }
+  ]
+}

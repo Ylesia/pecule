@@ -1,0 +1,8 @@
+{# Arrows, on a computer. With JavaScript they change the month of the form, and what is already
+   typed stays (see app.js); without it they are links. Not shown while an entry is being
+   changed: they would move it. #}
+<nav id="entry-month" class="period-choice entry-month" aria-label="{{ page.t("budget.month.change") }}"{% if is_part %} hx-swap-oob="true"{% endif %}{% if list.editing.is_some() %} hidden{% endif %}>
+  <a id="month-before" class="icon-button" href="/budget?month={{ page.month_code(list.previous) }}" data-move-month="-1" title="{{ page.t("budget.month.previous") }}" aria-label="{{ page.with("budget.month.previous_label", "month", page.month_year(list.previous)) }}">{{ page.icon("back") }}</a>
+  <span class="period-title">{{ page.month_title(list.month) }}</span>
+  <a id="month-after" class="icon-button" href="/budget?month={{ page.month_code(list.next) }}" data-move-month="1" title="{{ page.t("budget.month.next") }}" aria-label="{{ page.with("budget.month.next_label", "month", page.month_year(list.next)) }}">{{ page.icon("next") }}</a>
+</nav>

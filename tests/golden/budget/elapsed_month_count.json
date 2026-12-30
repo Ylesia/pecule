@@ -1,0 +1,199 @@
+{
+  "function": "budget::elapsed_month_count",
+  "reference": "budget.calculs.nb_mois_ecoules",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "year": 2025,
+        "today": "2026-01-01"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "year": 2025,
+        "today": "2026-01-31"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "year": 2025,
+        "today": "2026-02-28"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "year": 2025,
+        "today": "2026-12-29"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "year": 2025,
+        "today": "2027-01-14"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "year": 2025,
+        "today": "2028-02-29"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "year": 2025,
+        "today": "2028-03-01"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "year": 2025,
+        "today": "2030-12-31"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_008",
+      "input": {
+        "year": 2026,
+        "today": "2026-01-01"
+      },
+      "expected": 1
+    },
+    {
+      "name": "case_009",
+      "input": {
+        "year": 2026,
+        "today": "2026-01-31"
+      },
+      "expected": 1
+    },
+    {
+      "name": "case_010",
+      "input": {
+        "year": 2026,
+        "today": "2026-02-28"
+      },
+      "expected": 2
+    },
+    {
+      "name": "case_011",
+      "input": {
+        "year": 2026,
+        "today": "2026-12-29"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_012",
+      "input": {
+        "year": 2026,
+        "today": "2027-01-14"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_013",
+      "input": {
+        "year": 2026,
+        "today": "2028-02-29"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_014",
+      "input": {
+        "year": 2026,
+        "today": "2028-03-01"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_015",
+      "input": {
+        "year": 2026,
+        "today": "2030-12-31"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_016",
+      "input": {
+        "year": 2027,
+        "today": "2026-01-01"
+      },
+      "expected": 0
+    },
+    {
+      "name": "case_017",
+      "input": {
+        "year": 2027,
+        "today": "2026-01-31"
+      },
+      "expected": 0
+    },
+    {
+      "name": "case_018",
+      "input": {
+        "year": 2027,
+        "today": "2026-02-28"
+      },
+      "expected": 0
+    },
+    {
+      "name": "case_019",
+      "input": {
+        "year": 2027,
+        "today": "2026-12-29"
+      },
+      "expected": 0
+    },
+    {
+      "name": "case_020",
+      "input": {
+        "year": 2027,
+        "today": "2027-01-14"
+      },
+      "expected": 1
+    },
+    {
+      "name": "case_021",
+      "input": {
+        "year": 2027,
+        "today": "2028-02-29"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_022",
+      "input": {
+        "year": 2027,
+        "today": "2028-03-01"
+      },
+      "expected": 12
+    },
+    {
+      "name": "case_023",
+      "input": {
+        "year": 2027,
+        "today": "2030-12-31"
+      },
+      "expected": 12
+    }
+  ]
+}

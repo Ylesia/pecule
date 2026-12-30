@@ -1,0 +1,591 @@
+{
+  "function": "income_tax::add_rental",
+  "reference": "impots.calculs.ajouter_location",
+  "reference_commit": "7e9062ad304994689224390433daeba07a44f4aa",
+  "cases": [
+    {
+      "name": "case_000",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "6918.84",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "3610.69",
+              "dividends": "0",
+              "interest": "6364.81",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 0,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "2581.04",
+          "social_contributions": "1581.08",
+          "withheld_tax": "19538.02",
+          "credit_advances": "132.88",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "foncier_reel",
+          "base": "9334.22",
+          "deficit_on_income": "0",
+          "social_contributions": "21.97",
+          "revenue": "245.19",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "6918.84",
+            "overtime": "0",
+            "actual_work_expenses": null,
+            "other_income": "3610.69",
+            "dividends": "0",
+            "interest": "6364.81",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 0,
+        "rental_income": "9334.22",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "0",
+        "other_deductions": "0",
+        "reductions": "0",
+        "credits": "2581.04",
+        "social_contributions": "1603.05",
+        "withheld_tax": "19538.02",
+        "credit_advances": "132.88",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_001",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "7300",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "1341.79",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "5657.75",
+          "per": "2953.32",
+          "support_paid": "0",
+          "deductible_csg": "505.5",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "1132.56",
+          "withheld_tax": "0",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "foncier_reel",
+          "base": "14770.89",
+          "deficit_on_income": "0",
+          "social_contributions": "990.24",
+          "revenue": "3880.14",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "0",
+            "overtime": "7300",
+            "actual_work_expenses": null,
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          },
+          {
+            "taxable_salary": "1341.79",
+            "overtime": "7300",
+            "actual_work_expenses": "0",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 3,
+        "rental_income": "20428.64",
+        "per": "2953.32",
+        "support_paid": "0",
+        "deductible_csg": "505.5",
+        "other_deductions": "0",
+        "reductions": "0",
+        "credits": "0",
+        "social_contributions": "2122.80",
+        "withheld_tax": "0",
+        "credit_advances": "0",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_002",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "16634.93",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "2843.25",
+          "credits": "0",
+          "social_contributions": "1975.19",
+          "withheld_tax": "11969.47",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "foncier_reel",
+          "base": "0",
+          "deficit_on_income": "4276.5",
+          "social_contributions": "1612.66",
+          "revenue": "11057.31",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "16634.93",
+            "overtime": "0",
+            "actual_work_expenses": null,
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 3,
+        "rental_income": "-4276.5",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "0",
+        "other_deductions": "0",
+        "reductions": "2843.25",
+        "credits": "0",
+        "social_contributions": "3587.85",
+        "withheld_tax": "11969.47",
+        "credit_advances": "0",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_003",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "0",
+              "actual_work_expenses": "4044.84",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "6753.56",
+              "capital_tax_withheld": "830.51"
+            },
+            {
+              "taxable_salary": "14719.17",
+              "overtime": "0",
+              "actual_work_expenses": "6839.19",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "8242.1",
+              "capital_tax_withheld": "1497.93"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "801.47",
+          "reductions": "0",
+          "credits": "1033.53",
+          "social_contributions": "1809.98",
+          "withheld_tax": "19626.11",
+          "credit_advances": "0",
+          "is_capital_under_brackets": true
+        },
+        "rental": {
+          "regime": "micro_foncier",
+          "base": "1032.25",
+          "deficit_on_income": "0",
+          "social_contributions": "315.06",
+          "revenue": "5559.25",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "0",
+            "overtime": "0",
+            "actual_work_expenses": "4044.84",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "6753.56",
+            "capital_tax_withheld": "830.51"
+          },
+          {
+            "taxable_salary": "14719.17",
+            "overtime": "0",
+            "actual_work_expenses": "6839.19",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "8242.1",
+            "capital_tax_withheld": "1497.93"
+          }
+        ],
+        "children": 3,
+        "rental_income": "1032.25",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "0",
+        "other_deductions": "801.47",
+        "reductions": "0",
+        "credits": "1033.53",
+        "social_contributions": "2125.04",
+        "withheld_tax": "19626.11",
+        "credit_advances": "0",
+        "is_capital_under_brackets": true
+      }
+    },
+    {
+      "name": "case_004",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "0",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "4191.58",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 5,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "194.81",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "0",
+          "social_contributions": "392.88",
+          "withheld_tax": "10618.13",
+          "credit_advances": "196.6",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "micro_bic",
+          "base": "7696.86",
+          "deficit_on_income": "0",
+          "social_contributions": "171.41",
+          "revenue": "11846.91",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "0",
+            "overtime": "0",
+            "actual_work_expenses": "0",
+            "other_income": "4191.58",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 5,
+        "rental_income": "7696.86",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "194.81",
+        "other_deductions": "0",
+        "reductions": "0",
+        "credits": "0",
+        "social_contributions": "564.29",
+        "withheld_tax": "10618.13",
+        "credit_advances": "196.6",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_005",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "218323.19",
+              "overtime": "7300",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "6473.73",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 1,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "2637.45",
+          "credits": "0",
+          "social_contributions": "0",
+          "withheld_tax": "0",
+          "credit_advances": "735.29",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "micro_bic",
+          "base": "2233.11",
+          "deficit_on_income": "0",
+          "social_contributions": "333.1",
+          "revenue": "6888.75",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "218323.19",
+            "overtime": "7300",
+            "actual_work_expenses": "0",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          },
+          {
+            "taxable_salary": "6473.73",
+            "overtime": "0",
+            "actual_work_expenses": "0",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 1,
+        "rental_income": "2233.11",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "0",
+        "other_deductions": "0",
+        "reductions": "2637.45",
+        "credits": "0",
+        "social_contributions": "333.1",
+        "withheld_tax": "0",
+        "credit_advances": "735.29",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_006",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "2566.4",
+              "overtime": "0",
+              "actual_work_expenses": "0",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "1802.05"
+            }
+          ],
+          "children": 2,
+          "rental_income": "0",
+          "per": "0",
+          "support_paid": "0",
+          "deductible_csg": "341.73",
+          "other_deductions": "0",
+          "reductions": "0",
+          "credits": "1430.16",
+          "social_contributions": "0",
+          "withheld_tax": "1127.85",
+          "credit_advances": "315.25",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "foncier_reel",
+          "base": "3150.69",
+          "deficit_on_income": "0",
+          "social_contributions": "342.08",
+          "revenue": "11699.46",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "2566.4",
+            "overtime": "0",
+            "actual_work_expenses": "0",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "1802.05"
+          }
+        ],
+        "children": 2,
+        "rental_income": "3150.69",
+        "per": "0",
+        "support_paid": "0",
+        "deductible_csg": "341.73",
+        "other_deductions": "0",
+        "reductions": "0",
+        "credits": "1430.16",
+        "social_contributions": "342.08",
+        "withheld_tax": "1127.85",
+        "credit_advances": "315.25",
+        "is_capital_under_brackets": false
+      }
+    },
+    {
+      "name": "case_007",
+      "input": {
+        "household": {
+          "filers": [
+            {
+              "taxable_salary": "92871.7",
+              "overtime": "0",
+              "actual_work_expenses": null,
+              "other_income": "5184.69",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            },
+            {
+              "taxable_salary": "251716.76",
+              "overtime": "8703.45",
+              "actual_work_expenses": "8819.41",
+              "other_income": "0",
+              "dividends": "0",
+              "interest": "0",
+              "capital_tax_withheld": "0"
+            }
+          ],
+          "children": 3,
+          "rental_income": "0",
+          "per": "4826.56",
+          "support_paid": "0",
+          "deductible_csg": "0",
+          "other_deductions": "0",
+          "reductions": "446.31",
+          "credits": "1657.4",
+          "social_contributions": "0",
+          "withheld_tax": "8605.49",
+          "credit_advances": "0",
+          "is_capital_under_brackets": false
+        },
+        "rental": {
+          "regime": "lmnp_reel",
+          "base": "3717.41",
+          "deficit_on_income": "0",
+          "social_contributions": "1443.73",
+          "revenue": "13000.97",
+          "deficit_carried": "0",
+          "exceeded_ceiling": null
+        }
+      },
+      "expected": {
+        "filers": [
+          {
+            "taxable_salary": "92871.7",
+            "overtime": "0",
+            "actual_work_expenses": null,
+            "other_income": "5184.69",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          },
+          {
+            "taxable_salary": "251716.76",
+            "overtime": "8703.45",
+            "actual_work_expenses": "8819.41",
+            "other_income": "0",
+            "dividends": "0",
+            "interest": "0",
+            "capital_tax_withheld": "0"
+          }
+        ],
+        "children": 3,
+        "rental_income": "3717.41",
+        "per": "4826.56",
+        "support_paid": "0",
+        "deductible_csg": "0",
+        "other_deductions": "0",
+        "reductions": "446.31",
+        "credits": "1657.4",
+        "social_contributions": "1443.73",
+        "withheld_tax": "8605.49",
+        "credit_advances": "0",
+        "is_capital_under_brackets": false
+      }
+    }
+  ]
+}

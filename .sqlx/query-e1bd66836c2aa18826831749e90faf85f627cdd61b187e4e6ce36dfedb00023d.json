@@ -1,0 +1,131 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.id, e.month AS \"month: SqlDate\", c.name AS category_name, e.amount,\n                  m.name AS \"member_name?\", e.status AS \"status: Status\", e.source, e.note,\n                  u.username AS \"created_by?\"\n           FROM budget_entries e JOIN categories c ON c.id = e.category_id\n           JOIN members m ON m.id = e.member_id LEFT JOIN users u ON u.id = e.created_by\n           WHERE ($1::date IS NULL OR e.month = $1) AND ($2::bigint IS NULL OR c.id = $2)\n             AND ($3::bigint IS NULL OR m.id = $3) AND ($4 = '' OR e.status = $4)\n             AND ($5 = '' OR e.source = $5)\n             AND ($6 = '' OR strpos(lower(e.note), lower($6)) > 0\n                  OR strpos(lower(c.name), lower($6)) > 0)\n           ORDER BY e.month DESC, e.created_at DESC, e.id DESC LIMIT $7 OFFSET $8",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "month: SqlDate",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "month"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "category_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "categories",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount",
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "amount"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "member_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "members",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "status: Status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "budget_entries",
+            "name": "note"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "created_by?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e1bd66836c2aa18826831749e90faf85f627cdd61b187e4e6ce36dfedb00023d"
+}

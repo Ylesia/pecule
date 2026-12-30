@@ -1,0 +1,103 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.changed_at AS \"changed_at: SqlTimestamp\", u.username AS \"username?\",\n                  c.action AS \"action: Action\", c.subject, c.object_name, c.fields, c.row_count\n           FROM admin_changes c LEFT JOIN users u ON u.id = c.user_id\n           WHERE ($1 = '' OR c.subject = $1) AND ($2::bigint IS NULL OR c.user_id = $2)\n           ORDER BY c.changed_at DESC, c.id DESC LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "changed_at: SqlTimestamp",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "changed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "username?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "username"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "action: Action",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "action"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "subject",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "subject"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "object_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "object_name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "fields",
+        "type_info": "TextArray",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "fields"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "row_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "admin_changes",
+            "name": "row_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "9cd6522e5da8cec87c71d10e7c05daba1e8fb3a37db6b647fcc248fe7d1f1f92"
+}

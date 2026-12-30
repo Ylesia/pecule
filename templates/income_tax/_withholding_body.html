@@ -1,0 +1,45 @@
+{# Results of the withholding page. Nothing is saved here. #}
+{% import "simulator/_macros.html" as sim %}
+{% import "income_tax/_macros.html" as tax %}
+{% match &results %}
+{% when Results::Wrong(mistakes) %}
+{% call sim::mistakes(page, page.t("income_tax.fix"), mistakes) %}{% endcall %}
+{% when Results::Missing(reason) %}
+<div class="alert alert-info" role="alert">{{ reason }}{% if page.is_admin() %} <a href="/admin/tax-parameters">{{ page.t("tax_parameters.open") }}</a>{% endif %}</div>
+{% when Results::Done(r) %}
+{% call tax::alerts(r.alerts) %}{% endcall %}
+{% if !r.taken.is_empty() %}<p class="muted-text" id="taken">{{ r.taken }}</p>{% endif %}
+{% if !r.estimate.is_empty() %}<p class="edit-text"><span class="tag" id="estimate">{{ page.t("income_tax.main.estimate") }}</span> {{ r.estimate }}</p>{% endif %}
+
+<div class="two-choices">
+  {% for choice in &r.choices %}
+  <section class="panel" id="choice-{{ choice.id }}">
+    <h2 class="block-title">{{ choice.title }}</h2>
+    <dl class="detail-lines">
+      {% for partner in &choice.partners %}
+      <div><dt>{{ partner.rate_label }}</dt><dd>{{ partner.rate }}</dd></div>
+      <div><dt>{{ partner.month_label }}</dt><dd>{{ partner.month }}</dd></div>
+      {% endfor %}
+      <div class="fw-semibold"><dt>{{ page.t("income_tax.effect.total") }}</dt><dd>{{ choice.total }}</dd></div>
+      <div class="fw-semibold"><dt>{{ choice.balance_label }}</dt><dd{% if choice.is_refund %} class="text-success"{% endif %}>{{ choice.balance }}</dd></div>
+    </dl>
+  </section>
+  {% endfor %}
+</div>
+
+<section class="simulator-block">
+  <p class="muted-text">{{ r.about_month }}</p>
+  <h2 class="block-title">{{ page.t("withholding.balance_title") }}</h2>
+  {% for text in &r.balance_texts %}<p{% if !loop.first %} class="muted-text"{% endif %}>{{ text }}</p>{% endfor %}
+</section>
+
+<section class="simulator-block">
+  <h2 class="block-title">{{ page.t("withholding.to_know") }}</h2>
+  <ul class="bullet-list">{% for text in &r.to_know %}<li>{{ text }}</li>{% endfor %}</ul>
+  <p class="muted-text">{{ page.t("withholding.disclaimer") }}</p>
+</section>
+
+<div class="simulator-sections">
+  {% call sim::fold("rate-steps", page.t("income_tax.fold.steps"), "", false, "") %}{% call tax::steps(r.steps) %}{% endcall %}{% endcall %}
+</div>
+{% endmatch %}

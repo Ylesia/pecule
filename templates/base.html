@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang.code() }}" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %} · Pécule</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  {# Filled by theme.js with the background colour of the theme. #}
+  <meta name="theme-color" content="">
+  <link rel="icon" href="{{ page.asset("brand/favicon-32.png") }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ page.asset("brand/favicon-16.png") }}" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="{{ page.asset("brand/apple-touch-icon.png") }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pécule">
+  {# The security policy forbids styles and code written in a page: htmx must not add any. #}
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  <link rel="stylesheet" href="{{ page.asset("vendor/bootstrap/bootstrap.min.css") }}">
+  {# Colours: after Bootstrap, which they adjust, and before app.css, which uses them. #}
+  <link rel="stylesheet" href="{{ page.asset("css/theme.css") }}">
+  <link rel="stylesheet" href="{{ page.asset("css/app.css") }}">
+  {# No "defer": the theme is set before the first display, so the page does not flash. #}
+  <script src="{{ page.asset("js/theme.js") }}"></script>
+  <script src="{{ page.asset("vendor/htmx/htmx.min.js") }}" defer></script>
+  <script src="{{ page.asset("js/app.js") }}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body{% if page.user.is_some() %} class="has-menu"{% endif %} hx-headers='{"X-CSRF-Token": "{{ page.csrf_token }}"}'>
+  {% if page.user.is_some() %}{% include "_menu.html" %}{% endif %}
+  <main class="container py-4">
+    {% include "_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

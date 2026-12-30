@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{{ view.held.asset.name }} · {{ page.t("module.wealth") }}{% endblock %}
+{% block scripts %}{% include "wealth/_scripts.html" %}{% endblock %}
+{% block content %}
+{% let held = &view.held %}
+{% let asset = &held.asset %}
+{# Back to the account when there is only one. #}
+{% if held.holdings.len() == 1 %}{% for only in held.holdings.iter() %}{% call wealth::back(page, page.account_address(only.account_id), only.account_name) %}{% endcall %}{% endfor %}{% else %}{% call wealth::back(page, "/wealth", page.t("module.wealth")) %}{% endcall %}{% endif %}
+
+{% include "wealth/_asset_top.html" %}
+
+<section class="panel item-block">
+  <h2 class="section-title">{{ page.t("wealth.asset.held") }}</h2>
+  {% if held.holdings.is_empty() %}
+  <p class="muted-text mb-0">{{ page.t("wealth.asset.not_held") }}</p>
+  {% else %}
+  <dl class="figures">
+    <div><dt>{{ page.t("wealth.field.quantity") }}</dt><dd>{{ page.quantity(held.quantity) }}</dd></div>
+    <div><dt>{% if held.holdings.len() > 1 %}{{ page.t("wealth.asset.mean_cost") }}{% else %}{{ page.t("wealth.average_cost") }}{% endif %}</dt><dd>{% if let Some(cost) = held.average_cost %}{{ page.price_in(cost, asset.currency) }}{% else %}–{% endif %}</dd></div>
+    <div><dt>{{ page.t("wealth.value") }}</dt><dd>{% if let Some(value) = held.value %}{{ page.money_in(value, asset.currency) }}{% if !view.is_in_euros() %}<div class="muted-text">{% if let Some(euros) = held.value_eur %}≈ {{ page.money(euros) }}{% else %}{{ page.t("wealth.asset.not_converted") }}{% endif %}</div>{% endif %}{% else %}–{% endif %}</dd></div>
+    <div><dt>{{ page.t("wealth.unrealised_gain") }}</dt><dd>{% if let Some(gain) = held.gain %}{% call wealth::gain_text(page, gain, asset.currency) %}{% endcall %}{% else %}–{% endif %}</dd></div>
+  </dl>
+  <ul class="plain-list">
+    {% for holding in held.holdings.iter() %}
+    <li><a href="/wealth/accounts/{{ holding.account_id }}">{{ holding.account_name }}</a> ({{ page.member(holding.owner_name) }}){{ page.t("wealth.colon") }} {{ page.quantity(holding.quantity) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

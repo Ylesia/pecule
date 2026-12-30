@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ self.number() }} · {{ page.subject_name("agent_proposals") }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+<a class="back-link" href="/admin/agent-proposals">{{ page.icon("back") }} {{ page.subject_name("agent_proposals") }}</a>
+<h1 class="page-title">{{ self.number() }}</h1>
+<section class="panel stacked-form mb-3">
+  <p class="mb-0"><strong>{{ proposal.summary }}</strong></p>
+  <p class="mb-0">{{ page.lang.text_with("agent.proposed_by", [("agent", proposal.agent_name.as_str()), ("date", page.date_time(proposal.created_at).as_str())].as_slice()) }}
+    {% if let Some(date) = &proposal.processed_at %}{% if let Some(approver) = &approver %}{{ page.lang.text_with("agent.approved_by", [("date", page.date_time(date).as_str()), ("user", approver.as_str())].as_slice()) }}{% else %}{{ page.with("agent.approved_on", "date", page.date_time(date)) }}{% endif %}{% else %}{{ page.t("agent.waiting") }}{% endif %}</p>
+  <p class="mb-0 kept-lines">{% if proposal.reason.is_empty() %}{{ page.t("agent.no_reason") }}{% else %}{{ page.with("agent.reason", "reason", proposal.reason) }}{% endif %}</p>
+  {% if let Some(address) = &object_address %}<p class="mb-0"><a href="{{ address }}">{{ page.t("agent.see_object") }}</a></p>{% endif %}
+</section>
+{% if !problems.is_empty() %}
+<section class="panel mb-3" role="alert">
+  <p class="error-text">{{ page.t("agent.cannot_approve") }}</p>
+  <ul class="mb-0">{% for problem in problems.iter() %}<li>{{ problem }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="panel admin-table-frame mb-3">
+{% if lines.is_empty() %}
+<p class="mb-0">{{ page.t("agent.no_field") }}</p>
+{% else %}
+<table class="admin-table">
+  <thead><tr><th scope="col">{{ page.t("agent.table.field") }}</th><th scope="col">{% if proposal.is_waiting() %}{{ page.t("agent.table.present") }}{% else %}{{ page.t("agent.table.before") }}{% endif %}</th><th scope="col">{{ page.t("agent.table.proposed") }}</th></tr></thead>
+  <tbody>
+    {% for line in lines.iter() %}
+    <tr><td data-label="{{ page.t("agent.table.field") }}"><span>{{ line.label }}</span></td><td data-label="{% if proposal.is_waiting() %}{{ page.t("agent.table.present") }}{% else %}{{ page.t("agent.table.before") }}{% endif %}"><span class="kept-lines">{{ line.present }}</span></td><td data-label="{{ page.t("agent.table.proposed") }}"><strong class="kept-lines">{{ line.proposed }}</strong></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% if let Some(remark) = &remark %}<p class="mb-0">{{ page.with("agent.also", "remark", remark) }}</p>{% endif %}
+</section>
+{% if !defaults.is_empty() %}
+<section class="panel admin-table-frame mb-3">
+  <h2 class="section-title">{{ page.t("agent.defaults") }}</h2>
+  <table class="admin-table">
+    <thead><tr><th scope="col">{{ page.t("agent.table.field") }}</th><th scope="col">{{ page.t("agent.table.value") }}</th></tr></thead>
+    <tbody>{% for (label, value) in defaults.iter() %}<tr><td data-label="{{ page.t("agent.table.field") }}"><span>{{ label }}</span></td><td data-label="{{ page.t("agent.table.value") }}"><span>{{ value }}</span></td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+{% if proposal.is_waiting() && problems.is_empty() %}
+<form method="post" action="/admin/agent-proposals/{{ proposal.id }}/approve" id="approve">
+  <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+  {% if !warnings.is_empty() %}
+  <section class="panel stacked-form mb-3">
+    <h2 class="section-title">{{ page.t("agent.warning.title") }}</h2>
+    <ul class="mb-0">{% for text in warnings.texts(page) %}<li>{{ text }}</li>{% endfor %}</ul>
+    {% if !warnings.similar.is_empty() %}
+    <ul class="mb-0">{% for entry in warnings.similar.iter() %}<li>{{ self.similar_entry(entry) }}</li>{% endfor %}</ul>
+    <p class="mb-0">{{ page.t("agent.warning.adds") }}</p>
+    {% endif %}
+    <div class="form-check"><input type="checkbox" class="form-check-input" name="confirmed" id="confirmed" value="{{ warnings.fingerprint() }}"{% if is_confirmed %} checked{% endif %}><label class="form-check-label" for="confirmed">{{ page.t("agent.warning.confirm") }}</label></div>
+  </section>
+  {% endif %}
+  {% if let Some(question) = &question %}
+  <section class="panel mb-3">
+  {% include "budget/_duplicate_question.html" %}
+  </section>
+  {% endif %}
+</form>
+{% endif %}
+<div class="form-actions">
+  {% if proposal.is_waiting() %}
+  {% if problems.is_empty() %}<button type="submit" class="button button-primary" form="approve">{{ page.t("agent.action.approve") }}</button>{% endif %}
+  <a class="button" href="/admin/agent-proposals/{{ proposal.id }}/edit">{{ page.t("agent.action.edit") }}</a>
+  {% endif %}
+  <a class="button down-text" href="/admin/agent-proposals/{{ proposal.id }}/delete">{{ page.icon("delete") }} {{ page.t("wealth.action.delete") }}</a>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_fields.html" as fields %}
+{% import "wealth/_macros.html" as wealth %}
+{% block title %}{{ page.with("wealth.price.title", "name", asset.name) }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  {% call wealth::back(page, back_address(), page.t("wealth.action.back")) %}{% endcall %}
+  <h1 class="page-title">{{ page.with("wealth.price.title", "name", asset.name) }}</h1>
+  <p class="muted-text">{{ latest() }}</p>
+  <form method="post" class="panel stacked-form" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ page.csrf_token }}">
+    {% call fields::field("price", page.t("wealth.price.new"), page.t("wealth.price.new_help"), form.error("price")) %}
+    <input type="text" name="price" id="price" class="form-control form-control-lg text-end" inputmode="decimal" autocomplete="off" placeholder="{{ page.t("wealth.field.amount_placeholder") }}" required autofocus aria-describedby="price-unit price_help" value="{{ form.value("price") }}">
+    <span class="unit" id="price-unit">{{ page.unit(asset.currency) }}</span>
+    {% endcall %}
+    <button type="submit" class="button button-primary">{{ page.t("wealth.action.save") }}</button>
+  </form>
+</div>
+{% endblock %}
