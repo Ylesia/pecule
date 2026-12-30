@@ -12,6 +12,8 @@ The interface is in English or in French; the administrator chooses.
 
 All the figures of these pictures are invented.
 
+New here? [First steps](docs/tutorial.md): from the installation to a first budget, in about ten minutes.
+
 **The simulations are indicative.** Rental property, income tax and loans follow French law as this program knows it, with simplifications. They are not tax, legal or investment advice, and they can be wrong or out of date. Only the tax office, your bank or a professional can confirm a figure before you decide. The authors accept no liability: see [LICENSE](LICENSE).
 
 ## Try it (dev)
